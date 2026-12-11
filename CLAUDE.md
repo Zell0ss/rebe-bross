@@ -1,0 +1,40 @@
+# Rebe Bros
+
+Plataformas 2D **original** protagonizado por Rebeca y Josem, para la consola «Penny Arcade»
+(Anbernic RG35XX 2024, H700, 640×480, muOS + PortMaster).
+
+## Reglas esenciales
+
+- **Original de verdad.** Nada de assets, sprites, sonidos, niveles, nombres ni enemigos de Mario
+  ni de ningún otro juego. Ver `docs/vision.md` → "Qué no entra".
+- **Roles:** convención arquitecto–programador del vault
+  (`99-meta/arquitecto-programador/arquitecto-programador.md`). Arquitecto = Opus, programador = Sonnet.
+  Buzón en `docs/fase<n>/`. Josem aprueba, juega en la consola y hace los merges.
+- **Sin prueba no está terminado.** Código: test que falla antes y pasa después (GUT o gdUnit4, headless).
+  Arte: hoja de la escena estudio con tres versiones. Rendimiento: cifra antes/después en la consola.
+- **La obra son datos.** Física y parámetros en `.tres`, niveles en ASCII (`niveles/*.txt`),
+  paleta en `mundo/paleta.*`. Nada de números mágicos en scripts.
+- **Determinismo:** `RandomNumberGenerator` con semilla por sistema; nunca `randf()` global en gameplay.
+- **Arte de fuera** (Grok, packs CC0) entra solo normalizado: escala, paleta y licencia. Ver `docs/rutinas/sprites-con-grok.md`.
+
+## Técnica
+
+- Godot 4.x, renderer **Compatibility**, resolución lógica 320×240 escalada ×2 (entero, sin filtrado).
+- Exporta `.pck` arm64; en la consola lo arranca PortMaster con su runtime Godot (FRT).
+  La versión del editor debe coincidir con un runtime que exista en PortMaster (ver D2).
+- Controles de la RG35XX: cruceta, A/B/X/Y, L1/R1/L2/R2, Start, Select. Nada de ratón ni táctil.
+
+## Memoria del proyecto (cada archivo, un trabajo)
+
+| Archivo | Para qué |
+|---|---|
+| `docs/vision.md` | Pilares, alcance, qué entra y qué no |
+| `docs/estilo.md` | Reglas de estilo como datos (se escribe al elegir propuesta) |
+| `docs/decisiones.md` | D<n> con su porqué, y `## Rechazado` |
+| `docs/status.md` | Dónde estamos y siguiente paso |
+| `docs/errores.md` | Error → regla que lo evita |
+| `docs/rutinas/` | Procedimientos repetibles |
+
+## Comandos
+
+_(se rellenan en la fase 1: export, tests headless, copia a la SD)_

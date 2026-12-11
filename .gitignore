@@ -1,0 +1,10 @@
+# Godot
+.godot/
+export/
+*.pck
+# Salidas desechables
+render/
+revision/tmp/
+# Sistema
+Thumbs.db
+.DS_Store

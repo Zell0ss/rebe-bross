@@ -1,0 +1,96 @@
+# Mecánicas
+
+Estado: **propuesta del claudesigner, 2026-12-14. Falta el «sí» de Josem.**
+Los números son puntos de partida para el gimnasio, no medidas. 1 tile = 16 px; los héroes miden 2 de alto.
+
+## 1. Controles
+
+| Botón | Qué hace |
+|---|---|
+| Cruceta | Moverse. Una sola velocidad, sin botón de correr |
+| B | Saltar. Más alto cuanto más se mantiene |
+| A | Carga, solo con Josem |
+| R1 | Cambiar de héroe |
+| Start | Pausa |
+
+## 2. Los dos héroes
+
+Corren igual y su salto normal es el mismo. Cambia lo que cada uno añade:
+
+| | Rebeca | Josem |
+|---|---|---|
+| Habilidad | Segundo salto en el aire | Carga: embestida corta hacia delante |
+| Sirve para | Llegar alto, cruzar huecos largos, corregir una caída | Romper bizcocho agrietado, empujar cosas pesadas, tumbar enemigos de frente |
+| Límite | Uno por cada vez que despega | Solo desde el suelo, para que no sustituya al doble salto |
+| Punto de partida | Salto normal: 3 tiles de alto. Con el doble: 5 | 4 tiles de recorrido |
+
+**Cambio de héroe**
+- Instantáneo, en el sitio y sin límite, también en el aire. Durante la carga, espera a que acabe.
+- Cambiar en el aire no devuelve el segundo salto si ya se ha gastado.
+- Como siempre están los dos disponibles, ningún reto puede dejar atascado por llevar al héroe equivocado.
+
+## 3. Daño y volver a intentarlo
+
+- **Tres corazones compartidos.** Tras un golpe, 1,5 segundos de parpadeo sin recibir más.
+- **Caer al caramelo** quita un corazón y devuelve al último suelo firme.
+- **Sin corazones**, se vuelve al último banco con los tres. No hay vidas ni fin de partida.
+- **El banco** es el punto de control: al pasar, los dos quedan apuntados. Uno a mitad de cada nivel.
+- Al volver al banco, los bloques, plataformas y enemigos se colocan de nuevo. Lo recogido no se pierde.
+
+## 4. Enemigos
+
+Se vencen cayéndoles encima, con cualquiera de los dos y con un rebote, o con la carga de Josem. Tocarlos de lado hace daño.
+
+| Enemigo | Qué hace | Entrega |
+|---|---|---|
+| **Croissant** | Anda y se da la vuelta en los bordes | 25 |
+| **Palmera** | Rueda como una rueda hasta chocar y se queda mareada. No se esconde ni sirve de proyectil | Reyes |
+| **Donut** | Vuela en una ruta fija | Reyes |
+| **Cupcake** | Lanza gominolas en arco | Reyes |
+
+## 5. Cosas que se recogen
+
+- **Lo que pierden los sobrinos:** tres por nivel, cada una distinta y escondida en un desvío. No hacen falta para acabar. En el final se ven en la mazmorra las que se han encontrado.
+- **El paraguas (P2):** aguanta un golpe, se da la vuelta y sale volando. Lo comparten los dos. No sirve para planear.
+- No hay monedas, puntos ni vidas extra. Si al jugar se echa en falta algo que guíe el camino, se revisa.
+
+## 6. La cebolla y el final (Reyes)
+
+**La pelea.** La cebolla tiene tres capas y cada una es una fase. En todas hacen falta los dos héroes: Rebeca esquiva con el doble salto y Josem arranca la capa con la carga cuando la cebolla se para a bostezar.
+
+| Capa | Ataque nuevo | Pista de que está agotada |
+|---|---|---|
+| 1 | Golpea el suelo y sale una onda que se salta | Bosteza |
+| 2 | Barre con una rama, que pide el doble salto | Ojeras |
+| 3 | Llora y caen lágrimas con su sombra marcada en el suelo | Se duerme de pie |
+
+Las fases se acumulan, pero cada capa perdida la hace más lenta: nunca aprieta más de lo que se ha enseñado. Si se pierde, se repite desde la puerta, no desde el nivel.
+
+**El final.** Sin capas, la cebolla se sienta y señala la puerta. En la mazmorra están los sobrinos jugando a la consola, tan tranquilos, con sus cosas perdidas alrededor. No quieren irse.
+Propuesta: la consola es una Penny Arcade y en su pantalla se ve este mismo juego.
+
+## 7. El gimnasio
+
+Una sala con cajas que debe contestar, en este orden:
+1. ¿Da gusto correr, saltar y parar?
+2. ¿Se nota la diferencia entre los dos y sale solo cambiar de uno a otro?
+3. ¿La carga se siente fuerte sin descontrolarse?
+
+Necesita escalones de 1 a 6 tiles de alto, huecos de 2 a 10 de largo, un bizcocho agrietado, un croissant y una zona de caramelo. Con los sonidos provisionales de `sonidos.md`.
+
+**Medidas aprobadas:** _(vacío hasta que Josem lo juegue)_
+
+| Medida | Josem | Rebeca |
+|---|---|---|
+| Altura máxima que sube | | |
+| Hueco máximo que cruza | | |
+| Recorrido de la carga | | no tiene |
+
+## Viabilidad
+
+_(la rellena el claudquitecto)_
+
+Preguntas para el claudquitecto:
+1. ¿Qué de lo marcado para el 25 es caro o arriesgado?
+2. ¿Cuánto cuesta que bloques y plataformas vuelvan a su sitio al volver al banco?
+3. Para Reyes o después: el visor de niveles en scroll y el futuro editor que pide `docs/vision.md`. ¿Condicionan ya el formato del mapa?

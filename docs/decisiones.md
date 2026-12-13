@@ -45,19 +45,16 @@ Formato: **D<n> (fecha) — decisión.** Por qué. Quién.
 - **D12 (2026-12-14) — Dos entregas: un nivel para el 25 de diciembre y tres o cuatro en total para Reyes.** Josem.
   Concreta el alcance de `docs/vision.md`. El primer nivel mide cuánto cuesta cada uno y decide si en Reyes son
   tres o cuatro. La consola aún no ha llegado (se espera esta semana), así que la prueba técnica de D8 sigue pendiente.
+- **D13 (2026-12-14) — Historia: el rescate de los sobrinos** (antes P1). Idea y aprobación de Josem. Cumple el pilar «Somos nosotros».
+  - Se han llevado a los sobrinos y Rebeca y Josem van a buscarlos. **Brote** (`sprites/sketches/brote/`) espera al
+    final de cada nivel y avisa de que ya no están allí, cada vez más sospechoso.
+  - **Coleccionable:** las cosas que los sobrinos pierden por el camino.
+  - **Final:** hay pelea con la cebolla. Después se entra en su mazmorra y los sobrinos están allí jugando a la
+    consola, tan tranquilos. La cebolla era la víctima: la tienen agotada y no quieren volver a casa.
+  - **Arte:** las caricaturas de los sobrinos las hace Josem.
 
 ## Propuestas (sin aprobar)
 
-- **P1 (2026-12-13) — Historia: el rescate de los sobrinos.** Se han llevado a los sobrinos y Rebeca y
-  Josem van a buscarlos. Idea de Josem; desarrollo de Claude.
-  - **Brote** (`sprites/sketches/brote/`) espera al final de cada nivel y avisa de que ya no están allí,
-    con un mensaje propio cada vez, cada vez más sospechoso.
-  - **Giro final:** la secuestradora, la cebolla malvada, es la verdadera víctima. Los sobrinos la tienen
-    agotada y no quieren volver a casa.
-  - **Coleccionable posible:** cosas que los sobrinos pierden por el camino (un calcetín, un cromo, un juguete).
-  - **Arte:** las caricaturas de los sobrinos las hace Josem.
-  - **Por qué:** da motivo a la aventura y cumple el pilar «Somos nosotros».
-  - **Si se aprueba:** pasa a ser una decisión D<n> y cierra el coleccionable pendiente.
 - **P2 (2026-12-14) — Escudo en vez de crecer: un paraguas o algo así.** Idea de Josem; desarrollo del claudesigner.
   - Se recoge y aguanta un golpe sin perder corazón; al recibirlo se da la vuelta y sale volando. Lo comparten los dos héroes.
   - **Por qué:** se entiende a la primera y no cambia el tamaño del personaje, así que no toca los huecos ni obliga a redibujarlo.
@@ -66,7 +63,7 @@ Formato: **D<n> (fecha) — decisión.** Por qué. Quién.
 
 ## Pendientes
 
-- Tema del mundo y coleccionable.
+- Tema del mundo (los sketches y los retos propuestos apuntan al Mundo Dulce).
 - Nombre definitivo del juego (provisional: Rebe Bros).
 
 ## Rechazado

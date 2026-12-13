@@ -181,7 +181,7 @@ El cambio del punto 6 costó mover unas letras de un mapa. Después del arte hab
 
 ## 8. Por dónde empezamos
 
-1. **Claudesigner:** mecánicas y catálogo de retos, partiendo de la visión, de la propuesta P1 (el rescate de los sobrinos) y de los sketches.
+1. **Claudesigner:** mecánicas y catálogo de retos, partiendo de la visión, de la historia (D13, el rescate de los sobrinos) y de los sketches.
 2. **En paralelo, Josem:** la prueba técnica en la consola, que ya está preparada en `pruebas/smoke/`.
 3. **Claudquitecto y claudcoder:** el gimnasio. Para probar el motor bastan los sprites que ya hay, Rebe corriendo y el croissant.
 

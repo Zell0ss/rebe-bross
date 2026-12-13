@@ -7,9 +7,9 @@ Plataformas 2D **original** protagonizado por Rebeca y Josem, para la consola «
 
 - **Original de verdad.** Nada de assets, sprites, sonidos, niveles, nombres ni enemigos de Mario
   ni de ningún otro juego. Ver `docs/vision.md` → "Qué no entra".
-- **Roles:** convención arquitecto–programador del vault
-  (`99-meta/arquitecto-programador/arquitecto-programador.md`). Arquitecto = Opus, programador = Sonnet.
-  Buzón en `docs/fase<n>/`. Josem aprueba, juega en la consola y hace los merges.
+- **Flujo y roles:** `docs/flujo.md`. Cuatro roles, cada uno con su skill en `.claude/skills/`: `/claudesigner`,
+  `/claudquitecto`, `/claudcoder` y `/claudartist`. Josem aprueba, juega en la consola y hace los merges.
+- **El juego manda sobre el arte.** Primero se juega con cajas; solo se dibuja lo que sobrevive.
 - **Sin prueba no está terminado.** Código: test que falla antes y pasa después (GUT o gdUnit4, headless).
   Arte: hoja de la escena estudio con tres versiones. Rendimiento: cifra antes/después en la consola.
 - **La obra son datos.** Física y parámetros en `.tres`, niveles en ASCII (`niveles/*.txt`),
@@ -28,6 +28,7 @@ Plataformas 2D **original** protagonizado por Rebeca y Josem, para la consola «
 
 | Archivo | Para qué |
 |---|---|
+| `docs/flujo.md` | Quién hace qué, en qué orden y cómo se pasa el trabajo |
 | `docs/vision.md` | Pilares, alcance, qué entra y qué no |
 | `docs/estilo.md` | Reglas de estilo como datos (se escribe al elegir propuesta) |
 | `docs/decisiones.md` | D<n> con su porqué, y `## Rechazado` |

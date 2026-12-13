@@ -30,6 +30,10 @@ Formato: **D<n> (fecha) — decisión.** Por qué. Quién.
     vistas giradas. Probado con Rebe corriendo (`sprites/personajes/rebe/dibujar.py`).
   - Los retoques a mano (GIMP o Python) van en script o capa aparte, nunca encima de un PNG generado.
   - Concreta D4: Grok da la referencia de Rebeca y Josem, no los fotogramas. Josem, a propuesta de Claude.
+- **D10 (2026-12-13) — Flujo con cuatro roles de Claude** (`docs/flujo.md`): claudesigner, claudquitecto,
+  claudcoder y claudartist. El diseño del juego va antes que el arte, hay un gimnasio con cajas para fijar el
+  salto y los sprites salen de los niveles ya jugados. Las skills viven en este repo porque son a medida del
+  juego. Amplía D6. Josem, a propuesta de los dos.
 
 ## Propuestas (sin aprobar)
 

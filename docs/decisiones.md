@@ -42,6 +42,9 @@ Formato: **D<n> (fecha) — decisión.** Por qué. Quién.
   - **Lotes:** todos los sprites de un reto juntos, para ver si encajan. Rebeca y Josem, primero y aparte.
   - **Música y sonido:** sin quinto rol, que sería mucho para tan poco trabajo. El claudesigner hace la lista, el claudcoder genera y
     monta, y Josem elige de oído. Si hace falta, se buscan sonidos y músicas de fuera, solo CC0 o dominio público.
+- **D12 (2026-12-14) — Dos entregas: un nivel para el 25 de diciembre y tres o cuatro en total para Reyes.** Josem.
+  Concreta el alcance de `docs/vision.md`. El primer nivel mide cuánto cuesta cada uno y decide si en Reyes son
+  tres o cuatro. La consola aún no ha llegado (se espera esta semana), así que la prueba técnica de D8 sigue pendiente.
 
 ## Propuestas (sin aprobar)
 

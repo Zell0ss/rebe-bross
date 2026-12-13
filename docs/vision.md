@@ -27,6 +27,8 @@ en la Penny Arcade.
 - **Un mundo: cuatro niveles y un final.** Partida completa en 20-30 minutos.
 - Menú de título, pausa, guardado automático al acabar cada nivel.
 - Sonido: efectos generados o CC0, una música por nivel (CC0 o generada).
+- visor de nivel sin jugar, en scroll para ver como queda montado. puede ser completo o "compilado" del juego para el emulador con solo consola
+- creacion de niveles orientada a futuro editor. 
 
 ## Qué entra
 
@@ -36,8 +38,5 @@ en la Penny Arcade.
 
 ## Qué no entra
 
-- Nada de Mario ni de otro juego concreto: ni sprites, ni sonidos, ni músicas, ni niveles copiados,
-  ni sus elementos reconocibles (tuberías verdes, setas que hacen crecer, bloques con interrogación,
-  tortugas con caparazón, castillo y mástil final, monedas doradas con ese sonido…).
-- Multijugador, online, editor de niveles, más de un mundo en la v1.
+- Multijugador, online, más de un mundo en la v1.
 - 3D, shaders caros, resoluciones distintas a 320×240 lógicas.

@@ -1,12 +1,12 @@
 # Rebe Bros
 
-Plataformas 2D **original** protagonizado por Rebeca y Josem, para la consola «Penny Arcade»
+Plataformas 2D **original** protagonizado por Rebeca y Josem, para la consola «Penny Arcade». es su regalo de navidad, no para comercializar, por eso saldran hasta mis sobrinos.
 (Anbernic RG35XX 2024, H700, 640×480, muOS + PortMaster).
 
 ## Reglas esenciales
 
 - **Original de verdad.** Nada de assets, sprites, sonidos, niveles, nombres ni enemigos de Mario
-  ni de ningún otro juego. Ver `docs/vision.md` → "Qué no entra".
+  ni de ningún otro juego.
 - **Flujo y roles:** `docs/flujo.md`. Cuatro roles, cada uno con su skill en `.claude/skills/`: `/claudesigner`,
   `/claudquitecto`, `/claudcoder` y `/claudartist`. Josem aprueba, juega en la consola y hace los merges.
 - **El juego manda sobre el arte.** Primero se juega con cajas; solo se dibuja lo que sobrevive.

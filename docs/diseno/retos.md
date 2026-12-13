@@ -1,6 +1,6 @@
 # Catálogo de retos
 
-Estado: **propuesta del claudesigner, 2026-12-14. Falta el «sí» de Josem.**
+Estado: **R1 a R8 aprobados por Josem el 2026-12-14 (D14).** Falta la viabilidad del claudquitecto.
 Sin medidas ni mapas hasta que se juegue el gimnasio (`mecanicas.md` §7). Ningún reto está probado.
 
 ## Para el nivel del 25

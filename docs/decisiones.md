@@ -52,18 +52,22 @@ Formato: **D<n> (fecha) — decisión.** Por qué. Quién.
   - **Final:** hay pelea con la cebolla. Después se entra en su mazmorra y los sobrinos están allí jugando a la
     consola, tan tranquilos. La cebolla era la víctima: la tienen agotada y no quieren volver a casa.
   - **Arte:** las caricaturas de los sobrinos las hace Josem.
+- **D14 (2026-12-14) — Mecánicas y retos del primer nivel aprobados** (`docs/diseno/mecanicas.md` y `retos.md`). Josem, a propuesta del claudesigner.
+  - **Tema: Mundo Dulce**, el de los sketches.
+  - **La pelea con la cebolla y el final, para Reyes.** El nivel del 25 acaba con Brote y un «continuará».
+  - **Escudo en vez de crecer** (antes P2, idea de Josem): un paraguas que aguanta un golpe y sale volando. No cambia
+    el tamaño del personaje, así que no toca los huecos ni obliga a redibujarlo. No sirve para planear, porque le
+    quitaría valor al doble salto. El objeto definitivo está por cerrar.
+  - Los números son puntos de partida: las medidas las fija Josem jugando el gimnasio.
 
 ## Propuestas (sin aprobar)
 
-- **P2 (2026-12-14) — Escudo en vez de crecer: un paraguas o algo así.** Idea de Josem; desarrollo del claudesigner.
-  - Se recoge y aguanta un golpe sin perder corazón; al recibirlo se da la vuelta y sale volando. Lo comparten los dos héroes.
-  - **Por qué:** se entiende a la primera y no cambia el tamaño del personaje, así que no toca los huecos ni obliga a redibujarlo.
-  - **Fuera:** planear con él, porque le quitaría valor al doble salto de Rebeca.
-  - **Por cerrar:** el objeto definitivo. Se desarrolla en `docs/diseno/mecanicas.md`.
+_(ninguna)_
 
 ## Pendientes
 
-- Tema del mundo (los sketches y los retos propuestos apuntan al Mundo Dulce).
+- Objeto definitivo del escudo (provisional: un paraguas).
+- Rosa del donut y el cupcake: cambian ellos o cambia la paleta. Antes de sus fichas.
 - Nombre definitivo del juego (provisional: Rebe Bros).
 
 ## Rechazado

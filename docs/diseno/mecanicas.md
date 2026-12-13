@@ -1,6 +1,6 @@
 # Mecánicas
 
-Estado: **propuesta del claudesigner, 2026-12-14. Falta el «sí» de Josem.**
+Estado: **aprobadas por Josem el 2026-12-14 (D14).** Falta la viabilidad del claudquitecto.
 Los números son puntos de partida para el gimnasio, no medidas. 1 tile = 16 px; los héroes miden 2 de alto.
 
 ## 1. Controles

@@ -34,6 +34,14 @@ Formato: **D<n> (fecha) — decisión.** Por qué. Quién.
   claudcoder y claudartist. El diseño del juego va antes que el arte, hay un gimnasio con cajas para fijar el
   salto y los sprites salen de los niveles ya jugados. Las skills viven en este repo porque son a medida del
   juego. Amplía D6. Josem, a propuesta de los dos.
+- **D11 (2026-12-14) — Cerradas las cuatro preguntas abiertas del flujo** (`docs/flujo.md`, §5 y §9). Josem, a propuesta del claudesigner.
+  - **Estilo:** el claudesigner filtra y Josem aprueba. Así a Josem no le llegan las versiones fallidas, pero el
+    «sí» es suyo, también para cambiar `docs/estilo.md`.
+  - **Intentos por sprite:** tres, y cinco para Rebeca, Josem y los sobrinos, porque tienen que reconocerse y la
+    cara ocupa unos 8 px. Solo cuentan las hojas que llegan a revisión.
+  - **Lotes:** todos los sprites de un reto juntos, para ver si encajan. Rebeca y Josem, primero y aparte.
+  - **Música y sonido:** sin quinto rol, que sería mucho para tan poco trabajo. El claudesigner hace la lista, el claudcoder genera y
+    monta, y Josem elige de oído. Si hace falta, se buscan sonidos y músicas de fuera, solo CC0 o dominio público.
 
 ## Propuestas (sin aprobar)
 
@@ -47,6 +55,11 @@ Formato: **D<n> (fecha) — decisión.** Por qué. Quién.
   - **Arte:** las caricaturas de los sobrinos las hace Josem.
   - **Por qué:** da motivo a la aventura y cumple el pilar «Somos nosotros».
   - **Si se aprueba:** pasa a ser una decisión D<n> y cierra el coleccionable pendiente.
+- **P2 (2026-12-14) — Escudo en vez de crecer: un paraguas o algo así.** Idea de Josem; desarrollo del claudesigner.
+  - Se recoge y aguanta un golpe sin perder corazón; al recibirlo se da la vuelta y sale volando. Lo comparten los dos héroes.
+  - **Por qué:** se entiende a la primera y no cambia el tamaño del personaje, así que no toca los huecos ni obliga a redibujarlo.
+  - **Fuera:** planear con él, porque le quitaría valor al doble salto de Rebeca.
+  - **Por cerrar:** el objeto definitivo. Se desarrolla en `docs/diseno/mecanicas.md`.
 
 ## Pendientes
 

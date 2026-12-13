@@ -1,7 +1,7 @@
 # Flujo de trabajo de Rebe Bros
 
 Cómo se reparten el juego Josem y cuatro roles de Claude: quién hace qué, en qué orden, cómo se pasan el
-trabajo y dónde aprueba Josem. Adoptado el 2026-12-13 (D10). Los puntos del apartado 9 siguen abiertos.
+trabajo y dónde aprueba Josem. Adoptado el 2026-12-13 (D10). Los puntos que quedaron abiertos se cerraron el 2026-12-14 (D11).
 
 Para el código sigue valiendo entera la convención arquitecto–programador del vault
 (`99-meta/arquitecto-programador/arquitecto-programador.md`). El resto bebe de dos artículos de la gaceta,
@@ -18,16 +18,17 @@ Rebe corriendo. Lo que sale de una prueba nuestra se dice; lo demás está por p
 |---|---|
 | Código | Pasa una prueba, y el claudquitecto lo revisa |
 | Arte | Un script mide lo medible, el claudesigner lo compara con la ficha y Josem lo mira a tamaño real |
+| Sonido | Un script mide duración y volumen, y Josem lo aprueba de oído |
 | Que sea divertido | Josem lo juega. Ningún Claude puede certificarlo |
 
 ## 2. Los roles
 
 | Rol | Hace | No hace |
 |---|---|---|
-| **Josem** | Decide, pide los bocetos a Grok, juega y aprueba | |
-| **Claudesigner** | Mecánicas, retos, niveles, fichas de sprite, prompts para Grok. Guarda la coherencia del estilo | Código. Dibujar |
+| **Josem** | Decide, pide los bocetos a Grok, elige la música, juega y aprueba | |
+| **Claudesigner** | Mecánicas, retos, niveles, fichas de sprite, prompts para Grok, lista de sonidos. Filtra el estilo antes de que lo vea Josem | Código. Dibujar |
 | **Claudquitecto** | Arquitectura, formatos de datos, plan técnico, revisión del código. Dice cuánto cuesta cada idea | Decidir si algo es divertido. Código de producto |
-| **Claudcoder** | Motor, herramientas, pruebas, montaje de niveles y sprites en el juego | Decisiones de diseño: las escala |
+| **Claudcoder** | Motor, herramientas, pruebas, montaje de niveles, sprites y sonido en el juego | Decisiones de diseño: las escala |
 | **Claudartist** | Sprites, animaciones, tiles y fondos, en Blender, Python o GIMP | Cambiar la ficha. Aprobar lo suyo |
 
 **Son roles, no cuatro ventanas abiertas.** Se abre la sesión que toca y se cierra al entregar. Lo normal será tener una o dos.
@@ -87,6 +88,7 @@ docs/
   diseno/
     mecanicas.md        qué puede hacer cada personaje, y las medidas del gimnasio
     retos.md            catálogo de retos
+    sonidos.md          lista de sonidos y ambiente de cada música
     niveles/N1.md       la cadena de retos, la intención y los resultados de jugarlo
   arte/fichas/          una ficha por sprite
   fase<n>/              el buzón claudquitecto–claudcoder de siempre
@@ -124,7 +126,7 @@ sprite: croissant
 estado: lista
 tecnica: blender        # blender | codigo | mixta
 tamano: 24x24
-intentos: 0
+intentos: 0             # tope: 3; 5 si es Rebeca, Josem o un sobrino
 ---
 ## Para qué sirve      reto y nivel donde aparece, qué debe entender el jugador al verlo
 ## Rasgos              3 o 4. A 24 px no sobreviven más
@@ -144,7 +146,11 @@ intentos: 0
 
 GIMP sirve para retoques, siempre en una capa o archivo aparte: si se pinta sobre el PNG generado, se pierde al regenerarlo.
 
-**Tres intentos como máximo.** Al tercero sin aprobar, el claudartist para y lo devuelve: casi seguro que falla la ficha, el boceto o la técnica. El tope sale del croissant, que necesitó tres versiones.
+**Tres intentos como máximo, y cinco para Rebeca, Josem y los sobrinos**, que tienen que reconocerse. Solo cuenta la hoja que llega a `revision`; lo que no pasa el control automático no gasta intento. Al llegar al tope, el claudartist para y lo devuelve: casi seguro que falla la ficha, el boceto o la técnica. El claudesigner revisa la ficha y Josem decide si se cambia el boceto, se cambia la técnica o se acepta la mejor versión. El tope de tres sale del croissant, que necesitó tres versiones; el de cinco no está medido.
+
+**Un lote por reto.** Josem aprueba juntos todos los sprites de un reto, para verlos como saldrán en pantalla. Rebeca y Josem van en su propio lote y los primeros, porque marcan la escala del resto. Si falla una pieza, solo vuelve esa, y se revisa junto a las ya aprobadas.
+
+**Quién guarda el estilo.** El claudesigner compara cada hoja con la ficha y con `docs/estilo.md`, y devuelve lo que falle; a Josem solo le llega lo que pasa ese filtro, y la aprobación final es suya. Las reglas de `docs/estilo.md` solo cambian con su «sí».
 
 **Control automático antes de enseñar nada:** tamaño, colores dentro de la paleta, pies en la línea del suelo y número de fotogramas.
 
@@ -180,15 +186,23 @@ El cambio del punto 6 costó mover unas letras de un mapa. Después del arte hab
 3. **Claudquitecto y claudcoder:** el gimnasio. Para probar el motor bastan los sprites que ya hay, Rebe corriendo y el croissant.
 
 **Avisos para el claudesigner al usar los sketches**
-- Hay elementos demasiado parecidos a los de Mario: bloques con interrogación, tuberías, la palmera con caparazón y crecer al comer. Necesitan otra idea, no solo otro dibujo.
+- Hay elementos demasiado parecidos a los de Mario: bloques con interrogación, tuberías y la palmera con caparazón. Necesitan otra idea, no solo otro dibujo.
+- Conseguir poderes con objetos sí vale: es una mecánica general del género. Lo que se evita es la combinación reconocible de Mario (seta que sale de un bloque, dobla la altura y encoge al recibir daño).
 - El cupcake y el donut son rosas, y la paleta elegida no tiene rosa. O cambian ellos o cambia la paleta, y eso se decide antes de dibujarlos.
 
-## 9. Para decidir juntos
+## 9. Música y sonido
 
-1. **¿Quién guarda el estilo?** Aquí es el claudesigner. La alternativa es que lo haga solo Josem, con más revisiones para él.
-2. **¿Tres intentos por sprite** es buen tope?
-3. **¿Lotes de qué tamaño?** Propongo aprobar todos los sprites de un reto juntos, para verlos en conjunto.
-4. **Música y sonido** no tienen dueño en este flujo.
+Ningún Claude puede oír si algo suena bien: el juez es el oído de Josem.
+
+| Quién | Qué hace |
+|---|---|
+| **Claudesigner** | `docs/diseno/sonidos.md`: cada sonido, qué transmite y en qué reto suena, y el ambiente de la música de cada nivel |
+| **Claudcoder** | Genera los efectos por código, iguala volúmenes y los monta. Si hace falta, busca sonidos y músicas libres |
+| **Josem** | Elige la música entre las candidatas y aprueba los efectos |
+
+- **De fuera, solo CC0 o dominio público.** «Gratis» o «sin royalties» no basta. Junto al archivo se apuntan autor, enlace y licencia.
+- **Cuándo:** salto, golpe y daño entran en el gimnasio (paso 2), aunque sean provisionales, porque influyen en si da gusto moverse. El resto y la música, en el montaje (paso 8).
+- **Lo que falte no frena el juego:** sigue en silencio, igual que el arte que falta sigue con la caja.
 
 ## 10. Las skills
 

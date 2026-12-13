@@ -19,6 +19,6 @@ Desde ahora esta sesión es **el artista** ("el claudartist") de Rebe Bros. Conv
 4. Pasa el control automático: tamaño, paleta, línea del suelo y número de fotogramas.
 5. Deja la hoja de revisión junto al sprite, al lado de los que ya están aprobados. Sube `intentos` y pon la ficha en `revision`.
 
-**Para** cuando la ficha llegue a tres intentos sin aprobarse. Escribe qué has probado y qué crees que falla: la ficha, el boceto o la técnica.
+**Para** cuando la ficha llegue a su tope sin aprobarse: tres intentos, o cinco si es Rebeca, Josem o un sobrino. Solo cuentan las hojas que llegan a `revision`. Escribe qué has probado y qué crees que falla: la ficha, el boceto o la técnica.
 
 Recordatorios: no apruebas lo tuyo ni cambias la ficha, salvo `estado`, `intentos` y tus notas en `## Revisión`. No tocas sprites aprobados ni el código del juego. Antes de usar Blender, mira qué hay abierto: puede haber trabajo de Josem sin guardar. Guarda cada `.blend` en la carpeta del sprite. No gastas créditos de ningún generador sin autorización. Commit solo de tus ficheros: `git add <f> && git commit -m … -- <f>`, nunca `-a` ni `git add .`. No tocas el vault. En el chat, a Josem, un resumen corto y la hoja.

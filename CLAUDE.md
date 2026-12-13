@@ -20,7 +20,7 @@ Plataformas 2D **original** protagonizado por Rebeca y Josem, para la consola «
 ## Técnica
 
 - Godot 4.x, renderer **Compatibility**, resolución lógica 320×240 escalada ×2 (entero, sin filtrado).
-- Exporta `.pck` arm64; en la consola lo arranca PortMaster con su runtime Godot (FRT).
+- Exporta `.pck` arm64; en la consola lo arranca PortMaster con su runtime Godot y Westonpack (D8).
   La versión del editor debe coincidir con un runtime que exista en PortMaster (ver D2).
 - Controles de la RG35XX: cruceta, A/B/X/Y, L1/R1/L2/R2, Start, Select. Nada de ratón ni táctil.
 

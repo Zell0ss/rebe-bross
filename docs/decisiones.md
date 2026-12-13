@@ -16,13 +16,33 @@ Formato: **D<n> (fecha) — decisión.** Por qué. Quién.
   de carga. Josem, a propuesta de Claude.
 - **D6 (2026-12-11) — Repo en `D:\data\rebe.bross` con GitHub; dos sesiones de Claude Code:
   arquitecto Opus, programador Sonnet**, según la convención del vault. Josem.
+- **D7 (2026-12-13) — Estilo A, «Tarde de domingo»**, con su paleta de 32 colores en `mundo/paleta.hex`
+  y las reglas en `docs/estilo.md`. Es la más legible y la que mejor sienta al croissant de prueba. Josem.
+- **D8 (2026-12-13) — Smoke test con el editor Godot 4.7.2; si va mal, directos a la 4.3.** Concreta la
+  condición de D2: PortMaster no tiene runtime 4.7.2, pero sí 4.7.1 (arm64), y solo cambia el parche.
+  Los Godot 4 recientes no arrancan con FRT, sino con **Westonpack** (`weston_pkg_0.2`). Prueba en
+  `pruebas/smoke/`. Josem.
+
+## Propuestas (sin aprobar)
+
+- **P1 (2026-12-13) — Historia: el rescate de los sobrinos.** Se han llevado a los sobrinos y Rebeca y
+  Josem van a buscarlos. Idea de Josem; desarrollo de Claude.
+  - **Brote** (`sprites/sketches/brote/`) espera al final de cada nivel y avisa de que ya no están allí,
+    con un mensaje propio cada vez, cada vez más sospechoso.
+  - **Giro final:** la secuestradora, la cebolla malvada, es la verdadera víctima. Los sobrinos la tienen
+    agotada y no quieren volver a casa.
+  - **Coleccionable posible:** cosas que los sobrinos pierden por el camino (un calcetín, un cromo, un juguete).
+  - **Arte:** las caricaturas de los sobrinos las hace Josem.
+  - **Por qué:** da motivo a la aventura y cumple el pilar «Somos nosotros».
+  - **Si se aprueba:** pasa a ser una decisión D<n> y cierra el coleccionable pendiente.
 
 ## Pendientes
 
-- Propuesta de estilo (A, B o C de `estilo-propuestas.md`).
 - Tema del mundo y coleccionable.
 - Nombre definitivo del juego (provisional: Rebe Bros).
 
 ## Rechazado
 
 _(lo que se propuso y no se quiere volver a oír)_
+
+- Estilos B «Bolsillo» y C «Noche de recreativa» (2026-12-13): se eligió el A (D7).

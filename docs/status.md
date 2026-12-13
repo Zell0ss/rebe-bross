@@ -1,13 +1,16 @@
 # Estado
 
-**Fase 0 (visión, sin código)** — en curso, 2026-12-11.
+**Fase 0 (visión, sin código)** — en curso, 2026-12-13.
 
-Hecho: visión, decisiones D1-D6, tres propuestas de estilo, rutina de sprites con Grok.
+Hecho: visión, decisiones D1-D7, estilo A elegido (`docs/estilo.md`, `mundo/paleta.hex`), rutina de
+sprites con Grok, hojas de prueba en `sprites/sketches/` y un enemigo de prueba hecho con Blender
+(`sprites/enemigos/croissant/`, método en `sprites/sketches/automation.md`).
 
 Falta para cerrar la fase 0:
-1. Josem elige estilo (A/B/C) → el arquitecto escribe `docs/estilo.md` y `mundo/paleta`.
-2. Josem decide tema del mundo y coleccionable.
-3. Josem genera las hojas de Rebeca y Josem con Grok (`docs/rutinas/sprites-con-grok.md`).
+1. Josem decide tema del mundo y coleccionable.
+2. Josem elige la hoja definitiva de Rebeca y Josem (hay una de prueba en `sprites/sketches/`).
+
+Preparado: smoke test en `pruebas/smoke/` (D8), pendiente de probar en la consola.
 
 Siguiente: **fase 1, prueba de lo difícil** — un cuadrado que salta, exportado y corriendo en la
 Penny Arcade a 60 fps con sus botones. Necesita la consola con muOS + PortMaster y comprobar qué

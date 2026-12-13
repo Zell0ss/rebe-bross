@@ -1,0 +1,35 @@
+# Smoke test de la fase 1
+
+Prueba desechable: ¿corre Godot a 60 fps en la Penny Arcade y responden los botones? No es código del juego.
+
+Desde esta carpeta, con el Godot 4.7.2 de consola:
+
+    <godot> --headless --path . --import
+    <godot> --headless --path . -- --auto          # test: salta sola y sale con 0 o 1
+    <godot> --headless --path . --export-pack "Consola arm64" <repo>/export/smoke/ports/rebesmoke/smoke.pck
+
+## Copia a la SD
+
+| De `export/smoke/` | A la SD |
+|---|---|
+| `ports/rebesmoke/` | `ports/rebesmoke/` |
+| `ports/RebeSmoke.sh` | `ROMS/Ports/` (por confirmar el nombre de la carpeta en la consola) |
+| `PortMaster-libs/*.squashfs` | `MUOS/PortMaster/libs/` |
+
+El lanzador y `ports/rebesmoke/` van en la **misma tarjeta**: PortMaster deduce la ruta del juego a partir
+de dónde está el lanzador. Los runtimes van siempre en la SD1 (`/mnt/mmc`).
+
+## Comprobado en el PC (2026-12-13)
+
+El `.pck` exportado con Godot 4.7.2 carga y pasa el test en Godot 4.7.1 (Windows), sin ventana y con
+Compatibility. No dice nada del rendimiento ni de los botones en la consola.
+
+## En la consola
+
+Cruceta mueve, A o B saltan, R1 añade 50 sprites, L1 los quita, Start+Select sale.
+
+1. Jugar un minuto sin sprites. 2. Pulsar cada botón y ver qué número sale. 3. Pulsar R1 hasta que baje de 60 fps.
+4. Salir y traer `ports/rebesmoke/log.txt`.
+
+**Pasa** si mantiene unos 60 fps sin sprites y con 50, arranca en un tiempo razonable y los botones responden.
+**Si no pasa,** se prueba con Godot 4.3 (D8).

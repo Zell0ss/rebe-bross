@@ -11,10 +11,10 @@ Método probado el 2026-12-13 con el croissant (`../enemigos/croissant/`). El bo
 |---|---|---|
 | Enemigos, proyectiles | Blender | Formas simples, varios fotogramas |
 | Objetos que giran, plataformas | Blender | El giro sale gratis y sin deformarse |
-| Rebeca y Josem | Grok + limpieza a mano | El parecido depende de detalles caros en 3D |
+| Rebeca, Josem y otras personas | Píxeles por código (`../personajes/rebe/dibujar.py`) | La cara ocupa unos 8 px y en un render reducido se emborrona |
 | Destellos, partículas, texto | A mano o por código | El 3D no aporta nada |
 
-Solo el croissant está probado; el resto de la tabla es la previsión.
+Probados: el croissant (Blender) y Rebe corriendo (código). El resto de la tabla es la previsión. Ver D9.
 
 ## Los bocetos
 

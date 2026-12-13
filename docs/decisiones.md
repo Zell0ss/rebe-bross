@@ -22,6 +22,14 @@ Formato: **D<n> (fecha) — decisión.** Por qué. Quién.
   condición de D2: PortMaster no tiene runtime 4.7.2, pero sí 4.7.1 (arm64), y solo cambia el parche.
   Los Godot 4 recientes no arrancan con FRT, sino con **Westonpack** (`weston_pkg_0.2`). Prueba en
   `pruebas/smoke/`. Josem.
+- **D9 (2026-12-13) — Dos vías para los sprites, según lo que sean.** Las hojas de Grok fijan el diseño en ambas.
+  - **Blender + `normalizar.py`:** enemigos, objetos que giran y plataformas. Da volumen y giros coherentes;
+    su punto débil son las caras. Probado con el croissant.
+  - **Píxeles por código (Python + Pillow):** Rebeca, Josem y otras personas. A 24×32 la cara ocupa unos
+    8 px de ancho y cada uno cuenta; retocar es cambiar una letra. Su punto débil son los volúmenes y las
+    vistas giradas. Probado con Rebe corriendo (`sprites/personajes/rebe/dibujar.py`).
+  - Los retoques a mano (GIMP o Python) van en script o capa aparte, nunca encima de un PNG generado.
+  - Concreta D4: Grok da la referencia de Rebeca y Josem, no los fotogramas. Josem, a propuesta de Claude.
 
 ## Propuestas (sin aprobar)
 

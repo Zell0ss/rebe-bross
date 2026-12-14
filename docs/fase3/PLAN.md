@@ -124,13 +124,14 @@ Lo que falta por dibujar, con el nombre y el lienzo con que el juego lo buscará
 ### Tarea 6: música y sonidos
 
 - [ ] Buscar **tres candidatas** para el nivel, solo CC0 o dominio público, con el ambiente de `sonidos.md` («tarde de domingo, tranquila y con algo de pillería»). Dejarlas en `musica/candidatas/`, con autor, enlace y licencia en `musica/LICENCIAS.md`. Elige Josem, de oído.
-- [ ] La elegida, en `.ogg`, en bucle sin corte, por debajo de los efectos. No se reinicia al perder los corazones; baja en pausa y se calla en el «Continuará...». Las otras dos no van al `.pck`.
+- [ ] La elegida, en `.ogg`, en bucle sin corte, por debajo de los efectos. No se reinicia al perder los corazones; baja en pausa y se calla en el «Continuará...». La C no va al `.pck`.
 - [ ] Josem escucha los 14 efectos y dice cuáles cambiar.
 
 ### Tarea 7: la portada
 
 - [ ] El nombre es **«Rebe Bross»**, con dos eses (D23): en la portada y en `config/name` de `project.godot`.
 - [ ] Una pantalla con el nombre del juego, el fondo del nivel moviéndose despacio y Rebeca y Josem corriendo. B empieza. Después del «Continuará...» se vuelve aquí. Con `--auto` se salta.
+- [ ] Música propia en la portada, en bucle: la candidata B (Josem, 2026-12-14). En el nivel suena la A. Las dos van en el `.pck`.
 
 ### Tarea 8: el paquete
 

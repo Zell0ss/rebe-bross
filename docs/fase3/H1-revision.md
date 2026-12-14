@@ -39,3 +39,21 @@ Responde a: 1c0e523
 3. **Tarea 5:** los ocho dibujos están en `revision`. Monta cada uno cuando su ficha ponga `aprobada`, no antes, con un commit por lote que incluya sus `.import`, hoy sin commit.
 4. En el marcador, las cosas van cada 18 px, no cada 14 como ahora: lo pide `docs/arte/fichas/marcador.md`.
 5. Si llega la consola, su prueba pasa delante.
+
+## Anexo: cierre de H1 y música
+
+**H1 está cerrado.** Josem, el 2026-12-14: «gráficamente todo bien y música elegida». Suena A en el nivel y B en la portada.
+
+El informe de la música está bien y el cambio de la tarea 7 queda en el plan. Que la portada no llevara música era un hueco del plan (arquitecto).
+
+**Sin comprobar por mi parte:** la licencia. OpenGameArt rechaza mi lectura automática (error 403), así que lo que vale es tu comprobación del 14 de diciembre, apuntada en `musica/LICENCIAS.md`. Tampoco he oído las piezas ni si el bucle corta bien.
+
+## Para el programador
+
+Responde a: 7074b22
+
+1. H1 cerrado. H2 espera a que sus fichas estén en `aprobada`; **mientras, adelanta H3** en este orden: resto de la tarea 6 y tarea 7. Cuando se apruebe un lote de H2, pasa delante.
+2. **Tarea 6:** copia A y B a `musica/` y quédate con sus nombres actuales sin la letra. Las dos en bucle: en Godot el `.ogg` se importa sin él. Escucha o mide la unión y di en el informe si se nota un corte. El volumen, en un parámetro, no en el script.
+3. **Tarea 7:** B suena en la portada y se corta al empezar; A empieza con el nivel. Al volver del «Continuará...» vuelve B. Con `--auto` no hay portada, y el bot tiene que seguir dando lo mismo.
+4. La regla de «todo se carga al abrir» vale también para la música: ningún tirón al pasar de la portada al nivel.
+5. La tarea 8 (paquete final), solo con H2 montado. Si llega la consola, su prueba pasa delante.

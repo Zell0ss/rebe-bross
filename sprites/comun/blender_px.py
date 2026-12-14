@@ -11,8 +11,11 @@ def lineal(h):
     return (*(f(int(h[i:i+2],16)/255) for i in (0,2,4)),1.0)
 
 def escena(an,al):
-    global AN,AL;AN,AL=an,al
-    bpy.ops.wm.read_factory_settings(use_empty=True);s=bpy.context.scene
+    bpy.ops.wm.read_factory_settings(use_empty=True);camara(an,al)
+
+def camara(an,al):
+    """Cámara, sol y ajustes de render sobre la escena abierta, para un lienzo de an x al píxeles."""
+    global AN,AL;AN,AL=an,al;s=bpy.context.scene
     cam=bpy.data.cameras.new('Camara');cam.type='ORTHO';cam.ortho_scale=max(an,al)*U
     o=bpy.data.objects.new('Camara',cam);o.location=(an*U/2,-20,al*U/2);o.rotation_euler=(math.pi/2,0,0)
     s.collection.objects.link(o);s.camera=o

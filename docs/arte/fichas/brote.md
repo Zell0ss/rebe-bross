@@ -1,9 +1,9 @@
 ---
 sprite: brote
-estado: lista
+estado: revision
 tecnica: blender
 tamano: 24x32
-intentos: 0             # tope: 3
+intentos: 1             # tope: 3
 ---
 Lote 3 de la fase 3 (H2).
 
@@ -43,4 +43,7 @@ Modelo de Josem: `sprites/sketches/brote/brote.blend`, con su imagen en `brote.p
 A tamaño real (×2), en la columna 412 de `niveles/N1.txt`, con el terreno y el fondo aprobados, Rebeca a un lado y Josem al otro. Detrás tiene colinas oliva: las hojas se tienen que separar de ellas. Además, `hablar` en movimiento.
 
 ## Revisión
-_(vacío)_
+**Intento 1, 2026-12-14 (claudartist).** Hojas: `sprites/personajes/brote/hoja_brote.png` y `hoja_brote.gif` (quieto y hablar en movimiento). Pasa el control: 24×32, paleta, pies en la penúltima fila.
+
+- Mixta: cuerpo, barriga, pies y aletas salen de una copia de tu modelo (`modelo.py` → `brote.blend`); hojas, ojos, boca y coloretes, por código (`dibujar.py`), porque a 24 px no se leían.
+- Los coloretes caben, con 2 px.

@@ -41,10 +41,10 @@ def tramo(c0,c1,f0,f1,sobre=(),quita=()):
     viejo=T.MAPA
     T.MAPA=[''.join('.' if (x+1,y) in quita else c for x,c in enumerate(f)) for y,f in enumerate(viejo)]
     cx,cy=(c0-1)*N,f0*N;an,al=(c1-c0+1)*N,(f1-f0)*N;lienzo=Image.new('RGB',(an,al))
+    cam=min(90,cy)                                   # la altura de la cámara del juego, para que el fondo caiga donde caerá
+    cam=max(cam,f1*N-240)
     for ox in range(0,an,320):
-        for oy in range(0,al,240):
-            v=F.escena(cx+ox,min(cy+oy,len(T.MAPA)*N-240),terreno=True)
-            dy=(cy+oy)-min(cy+oy,len(T.MAPA)*N-240);lienzo.paste(v.crop((0,dy,320,240)),(ox,oy))
+        lienzo.paste(F.escena(cx+ox,cam,terreno=True).crop((0,cy-cam,320,cy-cam+al)),(ox,0))
     T.MAPA=viejo
     for im,x,y in sobre:lienzo.paste(im,(x-cx,y-cy),im)
     return lienzo

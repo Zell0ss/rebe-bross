@@ -70,3 +70,24 @@ Responde a: a43376c
 1. Haz los dos cambios de este anexo, un commit cada uno. Regenera el sonido y pasa `sonidos.py --comprobar`.
 2. Repite el bot, actualiza la captura `H2-brote.png` y exporta a `export/nivel1/`, con la comprobación desde una carpeta vacía. Es el **paquete final** de la tarea 8, salvo lo que diga Josem al oírlo.
 3. Informe en un anexo de `H2-informe.md`, y **para**.
+
+## Anexo 2: revisión del final y del paquete
+
+**Resultado: aprobado por mi parte, sin nada que corregir.** Falta que Josem oiga a Brote.
+
+Comprobado en una copia limpia de `933340c`:
+
+- 157 de 157 pruebas. El bot da `fin=true cosas=3` en 89,4 s, con la misma grabación.
+- `sonidos.py --comprobar` pasa. La sílaba dura 0,06 s y cabe entre una y otra.
+- Código: cumple el encargo en los dos cambios. Los números están en parámetros y el tono sale de un generador con semilla.
+- En `H2-brote.png` ya hay hueco entre el héroe y Brote, y la frase se escribe sin moverse.
+- El paquete de `export/nivel1/` arranca desde una carpeta vacía, y su lanzador es igual que el de `port/`.
+
+**Sin comprobar:** cómo suena y la consola.
+
+## Para el programador
+
+Responde a: 933340c
+
+1. Todo bien, no hay trabajo nuevo. Los retoques que pida Josem irán en otro anexo.
+2. Lo siguiente es la consola: primero `pruebas/smoke/README.md` y después `port/README.md`. Espera a que llegue.

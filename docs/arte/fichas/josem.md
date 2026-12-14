@@ -1,9 +1,9 @@
 ---
 sprite: josem
-estado: lista
+estado: revision
 tecnica: codigo
 tamano: 24x32
-intentos: 2             # tope: 5
+intentos: 3             # tope: 5
 ---
 Va en el mismo lote que Rebeca, el primero de todos: marcan la escala del resto.
 
@@ -103,3 +103,10 @@ Los PNG llevan la piel nueva y la barba C, a la espera de que Josem elija. Se ca
 3. **Barba B** en todos los PNG. La C queda descartada.
 
 Nada más: cuerpo, hombro y piernas se quedan como están. La piel nueva sigue pendiente del «sí» de Josem; mientras tanto, mantenla en la hoja.
+
+**Intento 3** (claudartist, 2026-12-14). Misma hoja y mismo GIF: `sprites/personajes/hoja_heroes.png` y `hoja_heroes.gif`. Control automático: pasa.
+1. **Cara girada:** gafas, ojos, cejas, nariz, bigote y boca, 2 px a la derecha en todas las poses. La lente delantera toca el contorno, la patilla llega a la oreja y la barba, al borde delantero.
+2. **Cejas, decide Josem:** quieto y carga con las de ahora y con las nuevas, a x5; todas las poses, a tamaño real. Las nuevas bajan 1 px y tocan la montura, así que pierden el píxel de aire. En la carga y la preparación se inclinan hacia la nariz. El choque no cambia de cejas.
+3. **Barba B** en todo; la C ya no está en el código.
+
+Cuerpo, hombro y piernas no han cambiado. Los PNG llevan la piel nueva y las cejas nuevas, a la espera de Josem.

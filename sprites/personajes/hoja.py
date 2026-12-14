@@ -36,10 +36,10 @@ def hoja():
     def pon(s,x,y,k=2,negro=False):
         b=s.resize((s.width*k,s.height*k),0);h.paste(K if negro else b,(x,y),b)
     def suelo(x0,x1,y):d.rectangle((x0,y,x1,y+9),fill=C('FFF4DC'));d.rectangle((x0,y+10,x1,y+26),fill=C('C97A28'))
-    d.text((20,10),'Rebeca y Josem, intento 2. A tamaño real (x2), junto al croissant aprobado',font=f,fill=K)
+    d.text((20,10),'Josem, intento 3. Rebeca, intento 2 sin cambios. A tamaño real (x2), junto al croissant aprobado',font=f,fill=K)
     cr=Image.open(RAIZ/'sprites/enemigos/croissant/croissant_andar_1.png').convert('RGBA')
     V=[('rebe','piel de ahora',R.animaciones('crema')),('rebe','piel nueva',R.animaciones('cielo')),
-       ('josem','piel nueva, barba B',J.animaciones('B')),('josem','piel nueva, barba C',J.animaciones('C'))]
+       ('josem','cejas de ahora',J.animaciones(cejas='altas')),('josem','cejas nuevas',J.animaciones())]
     for fila,(n,titulo,A) in enumerate(V):
         y=74+fila*124;suelo(20,an-20,y+AL*2-2);x=24
         d.text((an-165,y-18),titulo,font=g,fill=K)
@@ -47,14 +47,13 @@ def hoja():
             d.text((x+8,y-18),NOMBRE[a],font=g,fill=K)
             for s in A[a]:pon(s,x,y);x+=86
         pon(cr,an-90,y+AL*2-cr.height*2)
-    y=572;d.text((20,y),'Juntos, ampliado x5: piel de ahora  |  piel nueva, barba B  |  piel nueva, barba C',font=f,fill=K)
-    jun=[(R.animaciones('crema'),None),(R.animaciones('cielo'),J.animaciones('B')),(R.animaciones('cielo'),J.animaciones('C'))]
-    x=10
-    for re,jo in jun:
-        pon(re['quieto'][0],x,y+20,5);x+=150
-        if jo:pon(jo['quieto'][0],x,y+20,5);x+=150;pon(jo['correr'][0],x,y+20,5);x+=190
-        else:x+=60
-    y=785;d.text((20,y),'Josem, ampliado x5 (barba C): salto, preparación, carga A, carga B, choque, golpe',font=f,fill=K)
+    y=572;d.text((20,y),'Juntos, ampliado x5: piel de ahora  |  piel nueva',font=f,fill=K)
+    for i,p in enumerate(('crema','cielo')):
+        for j,s in enumerate((R.animaciones(p)['quieto'][0],J.animaciones(p)['quieto'][0])):pon(s,10+i*350+j*150,y+20,5)
+    d.text((760,y),'Cejas x5: las de ahora  |  nuevas',font=f,fill=K)
+    for i,c in enumerate(('altas','bajas')):
+        A=J.animaciones(cejas=c);pon(A['quieto'][0],720+i*370,y+20,5);pon(A['carga'][0],860+i*370,y+20,5)
+    y=785;d.text((20,y),'Josem, ampliado x5 (cejas nuevas): salto, preparación, carga A, carga B, choque, golpe',font=f,fill=K)
     A=V[3][2];L=[A['salto'][0],A['carga_prep'][0],*A['carga'],A['choque'][0],A['golpe'][0]]
     for i,s in enumerate(L):pon(s,20+i*215,y+20,5)
     y=1000;d.text((20,y),'Rebeca, ampliado x5 (piel nueva): salto, 2.º salto, caída, golpe',font=f,fill=K)

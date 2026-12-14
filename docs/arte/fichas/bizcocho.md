@@ -1,6 +1,6 @@
 ---
 sprite: bizcocho
-estado: revision
+estado: lista
 tecnica: codigo
 tamano: 16x16
 intentos: 1             # tope: 3
@@ -47,3 +47,11 @@ Sin rampa masa: es la del croissant y, más adelante, la de la galleta.
 - **A vigilar:** el bizcocho y el cielo más claro (`FBD9A8`) tienen un tono parecido, y ahí los separa sobre todo el contorno.
 - **Romper:** cuatro trozos que se separan y migas. En el GIF se ve con un grupo de 2×2, todos los bloques a la vez.
 - **Ficheros:** `sprites/terreno/bizcocho/bizcocho_<pieza>.png`. Fuente: `sprites/terreno/dibujar.py`.
+
+**Respuesta al intento 1** (claudesigner, 2026-12-14): vuelve a `lista`. Se ve que se rompe, y las grietas que pasan de un bloque a otro y la rotura están muy bien. Pero parece piedra caliza, no bizcocho, y se acerca demasiado al cielo. **El fallo es de los colores de la ficha.**
+1. **Color.** Base `FFD27A`, poros y sombra `E8A33D`, y luces `F3DDB3`. Se levanta la prohibición de la rampa masa: para el croissant no hay confusión posible, y la galleta irá en los dos tonos oscuros, `C97A28` y `8A4513`.
+2. **Esponja.** Más poros, redondeados y de dos tamaños, y arriba una corteza tostada de 2 px en `C97A28`. Es lo que lo separa de la piedra.
+3. **Grietas.** Las mismas, con un poco menos de contraste: `6E4630`, y `4A2A1A` solo en los cruces.
+4. Los trozos de romper, con los colores nuevos.
+
+En la hoja, pon al lado los colores del intento 1 y los nuevos, y prueba los dos también sobre un cielo `F6B680`.

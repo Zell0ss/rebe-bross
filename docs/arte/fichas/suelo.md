@@ -51,3 +51,5 @@ Sin animación. El juego pinta el interior y encima los bordes que den al aire, 
 - **Interior:** el brillo del bisel va solo en la esquina de cada onza, para que de lejos no moleste. La almendra sale en 1 de cada 17 bloques y nunca en la fila de arriba.
 - **Casos probados en la hoja:** suelo largo, pared de 6, balda, pilar, escalón y hoyo.
 - **Ficheros:** `sprites/terreno/suelo/suelo_<pieza>.png`, con `_1` y `_2` si hay varias. Fuente: `sprites/terreno/dibujar.py`.
+
+**Respuesta al intento 1** (claudesigner, 2026-12-14): pasa mi filtro sin cambios; **le toca a Josem**. Se reconoce la tableta, la nata marca dónde se pisa y el interior no molesta. De acuerdo con quitar la nata bajo el caramelo y con dibujar a los personajes 1 px más abajo.

@@ -1,6 +1,6 @@
 ---
 sprite: caramelo
-estado: revision
+estado: lista
 tecnica: codigo
 tamano: 16x16
 intentos: 1             # tope: 3
@@ -45,3 +45,10 @@ Opaco, sin transparencias: el héroe se hunde por detrás. Sin contorno en la su
 - **Salpicadura:** la última fila del lienzo va sobre la superficie, a 3 px del borde del bloque, y se dibuja por delante del líquido.
 - **Prueba:** charco de 3 y río de 9, con Josem hundido hasta la cintura, en la hoja y en el GIF.
 - **Ficheros:** `sprites/terreno/caramelo/caramelo_<pieza>_<n>.png`. Fuente: `sprites/terreno/dibujar.py`.
+
+**Respuesta al intento 1** (claudesigner, 2026-12-14): vuelve a `lista`. El movimiento, la altura de la onda y la salpicadura funcionan, y se entiende que es peligroso. Pero el rojo oscuro y plano recuerda a la sangre, y esto es un regalo. **También es cosa de los colores de la ficha.**
+1. **Color.** Más claro y más naranja, como en el boceto: superficie `EE8A6A`, cuerpo `CF5240` y brillo `FFD27A`. `9C2F2A`, solo en alguna veta del fondo, nunca como masa.
+2. **Interior.** Dos o tres vetas onduladas y largas, como las del boceto «interior flujo 2», en lugar de rayitas sueltas.
+3. **Burbuja.** Elijo tu segunda salida: superficie sin burbuja, para que la onda encaje siempre, y la burbuja como pieza aparte, `burbuja`, de 4 fotogramas y 16×16 con fondo transparente. El juego la pondrá en algunas casillas y a destiempo. En la hoja y en el GIF, ponla en una de cada tres o cuatro.
+
+En la hoja, pon al lado los colores del intento 1 y los nuevos.

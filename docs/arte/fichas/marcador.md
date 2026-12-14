@@ -1,9 +1,9 @@
 ---
 sprite: marcador
-estado: lista
+estado: revision
 tecnica: codigo
 tamano: 12x12
-intentos: 0             # tope: 3
+intentos: 1             # tope: 3
 ---
 Lote 6 de la fase 3 (H2), con `banco.md`.
 
@@ -44,4 +44,7 @@ A tamaño real (×2), la franja entera de 320×16 con tres, dos y un corazón, y
 **Para el claudcoder, al montarlo:** las cosas miden 16 de ancho y hoy los huecos van cada 14 px; hacen falta 18.
 
 ## Revisión
-_(vacío)_
+**Intento 1, 2026-12-14 (claudartist).** Hoja: `sprites/objetos/marcador/hoja_marcador.png`. Fuente: `sprites/objetos/marcador/dibujar.py`. Pasa el control: 12×12, paleta y la misma silueta en los dos corazones.
+
+- En grises, lleno y vacío se distinguen por el relleno (claro frente a oscuro con borde) y el brillo; es la diferencia más justa del lote.
+- Para el claudcoder: la franja de la hoja está montada con las cosas cada 18 px y los corazones cada 14.

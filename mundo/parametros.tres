@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="Parametros" format=3]
+
+[ext_resource type="Script" path="res://nucleo/parametros.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+velocidad = 7.5
+tiempo_arranque = 0.08
+tiempo_frenada = 0.06
+altura_salto = 3.3
+tiempo_subida = 0.36
+altura_segundo_salto = 2.0
+multiplicador_caida = 1.3
+caida_maxima = 20.0
+corte_salto = 0.45
+coyote = 0.08
+buffer_salto = 0.1
+recorrido_carga = 4.0
+duracion_carga = 0.22
+espera_carga = 0.3
+hundimiento_caramelo = 0.5
+corazones = 3
+invulnerable = 1.5
+altura_rebote = 1.5
+rebote_devuelve_segundo_salto = true
+velocidad_croissant = 3.125

@@ -1,0 +1,65 @@
+class_name Parametros extends Resource
+## Los números del juego, en tiles y segundos. Los que se juegan están en mundo/parametros.tres;
+## los de aquí son el punto de partida que usan las pruebas.
+
+@export var velocidad := 7.5                # tiles/s
+@export var tiempo_arranque := 0.08         # s, de parado a tope
+@export var tiempo_frenada := 0.06          # s, de tope a parado
+@export var altura_salto := 3.3             # tiles
+@export var tiempo_subida := 0.36           # s hasta lo más alto
+@export var altura_segundo_salto := 2.0     # tiles que suma
+@export var multiplicador_caida := 1.3      # gravedad al caer, respecto a la de subir
+@export var caida_maxima := 20.0            # tiles/s
+@export var corte_salto := 0.45             # velocidad que queda al soltar B subiendo
+@export var coyote := 0.08                  # s
+@export var buffer_salto := 0.1             # s
+@export var recorrido_carga := 4.0          # tiles
+@export var duracion_carga := 0.22          # s
+@export var espera_carga := 0.3             # s
+@export var hundimiento_caramelo := 0.5     # tiles que hay que hundirse para que queme
+@export var corazones := 3
+@export var invulnerable := 1.5             # s
+@export var altura_rebote := 1.5            # tiles
+@export var rebote_devuelve_segundo_salto := true
+@export var velocidad_croissant := 3.125    # tiles/s
+
+const MAS_QUE_CERO: Array[StringName] = [
+	&"velocidad", &"tiempo_arranque", &"tiempo_frenada", &"altura_salto", &"tiempo_subida",
+	&"multiplicador_caida", &"caida_maxima", &"recorrido_carga", &"duracion_carga", &"corazones",
+]
+## Aquí el cero vale: apaga esa regla.
+const CERO_O_MAS: Array[StringName] = [
+	&"altura_segundo_salto", &"corte_salto", &"coyote", &"buffer_salto", &"espera_carga",
+	&"hundimiento_caramelo", &"invulnerable", &"altura_rebote", &"velocidad_croissant",
+]
+## Tiles por segundo. A partir de aquí algo avanzaría un tile por paso y atravesaría paredes.
+const VELOCIDAD_LIMITE := 60.0
+
+
+## Un texto por cada número no válido, con el nombre del campo.
+func errores() -> PackedStringArray:
+	var lista := PackedStringArray()
+	for campo in MAS_QUE_CERO:
+		if not get(campo) > 0:
+			lista.append("%s tiene que ser mayor que cero" % campo)
+	for campo in CERO_O_MAS:
+		if not get(campo) >= 0:
+			lista.append("%s no puede ser negativo" % campo)
+	if not lista.is_empty():
+		return lista
+	var velocidades := {
+		"velocidad": velocidad,
+		"caida_maxima": caida_maxima,
+		"velocidad_croissant": velocidad_croissant,
+		"recorrido_carga / duracion_carga": recorrido_carga / duracion_carga,
+		"altura_salto / tiempo_subida": 2 * altura_salto / tiempo_subida,
+	}
+	for nombre in velocidades:
+		if velocidades[nombre] >= VELOCIDAD_LIMITE:
+			lista.append("%s es demasiado: %.0f tiles por segundo" % [nombre, velocidades[nombre]])
+	if lista.is_empty():
+		var gravedad := 2 * altura_salto / (tiempo_subida * tiempo_subida)
+		for campo in [&"altura_segundo_salto", &"altura_rebote"]:
+			if sqrt(2 * gravedad * get(campo)) >= VELOCIDAD_LIMITE:
+				lista.append("%s es demasiado alto" % campo)
+	return lista

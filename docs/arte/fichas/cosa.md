@@ -1,0 +1,44 @@
+---
+sprite: cosa
+estado: lista
+tecnica: blender
+tamano: 16x16
+intentos: 0             # tope: 3
+---
+Lote 2 de la fase 3 (H2).
+
+## Para qué sirve
+Las tres cosas que han perdido los sobrinos, escondidas en R4, antes de R5 y en R7. El jugador tiene que pensar «eso es de ellos» y querer cogerlo. También salen en el marcador al encontrarlas.
+
+## Rasgos
+1. **Fútbol:** balón crema con manchas oscuras. Una entera en el centro y trozos en el borde.
+2. **Baloncesto:** balón naranja con líneas oscuras: una cruz y dos curvas.
+3. **Consola:** apaisada, pantalla en el centro y un mando a cada lado, rojo el izquierdo y teal el derecho. Es la Switch de los sobrinos a nuestra manera: sin logotipo ni letras.
+
+## Animaciones
+| Nombre | Fotogramas |
+|---|---|
+| `futbol` | 1 |
+| `baloncesto` | 1 |
+| `consola` | 1 |
+
+Sin giro y sin brillo alrededor: una moneda dando vueltas es de otro juego. El flotar lo hace el juego. Los balones, del mismo tamaño, unos 14 px; la consola, 16×10, centrada en el lienzo. Aquí no hay línea del suelo.
+
+## Colores
+| Parte | Colores |
+|---|---|
+| Fútbol | `FFF4DC`, sombra `DDB98A`, manchas `2E2038` |
+| Baloncesto | `C8604A`, luz `E88A5A`, líneas `2B1408` |
+| Consola | pantalla `16343A` con un reflejo `7DB8A8`; mandos `CF5240` y `3C8582` |
+| Contorno | `2B1408` |
+
+Si un balón a 14 px sale sucio en Blender, se pasa a código sin preguntar: son círculos.
+
+## Boceto
+No hace falta: son objetos conocidos. De `sprites/sketches/1797085913336.png` no se usa nada.
+
+## Prueba
+A tamaño real (×2), cada una en su sitio de `niveles/N1.txt` con el terreno y el fondo aprobados: columnas 132, 173 y 322. Y las tres juntas sobre la franja del marcador, `2E2038`, que es casi el color de las manchas del balón: ahí se tiene que seguir leyendo.
+
+## Revisión
+_(vacío)_

@@ -1,0 +1,47 @@
+---
+sprite: marcador
+estado: lista
+tecnica: codigo
+tamano: 12x12
+intentos: 0             # tope: 3
+---
+Lote 6 de la fase 3 (H2), con `banco.md`.
+
+## Para qué sirve
+La franja de arriba, siempre a la vista: cuántos corazones quedan y cuántas cosas faltan. Se tiene que leer de reojo.
+
+## Rasgos
+1. Corazón de mermelada, gordito, con un solo brillo arriba a la izquierda.
+2. Corazón vacío: el mismo, solo el hueco.
+3. Hueco de cosa: un círculo de puntos, como un sitio guardado. Sin interrogación.
+
+## Animaciones
+De un fotograma cada una.
+
+| Nombre | Qué es |
+|---|---|
+| `corazon` | Un corazón que queda |
+| `corazon_vacio` | Uno perdido. Hoy no se dibuja nada; así se ve cuántos había |
+| `cosa_vacia` | Una cosa sin encontrar. Al encontrarla, el juego pone en su sitio el sprite de `cosa.md` |
+
+Corazones de unos 11×10, con la misma silueta los dos. Centrados en el lienzo: aquí no hay línea del suelo.
+
+## Colores
+La franja es `2E2038`, oscura: el contorno `2B1408` casi no se ve ahí, así que no cuenta para la silueta.
+
+| Parte | Colores |
+|---|---|
+| Corazón | `CF5240`, sombra `9C2F2A`, brillo `FFF4DC` |
+| Corazón vacío | borde `85607F`, dentro `553A5C` |
+| Hueco de cosa | `B893A4` |
+
+## Boceto
+No hace falta. El «corazón de fondant» de `sprites/sketches/1797085913336.png` no se usa: es rosa y lleva un «1UP».
+
+## Prueba
+A tamaño real (×2), la franja entera de 320×16 con tres, dos y un corazón, y con ninguna, una y las tres cosas encontradas, sobre un trozo del nivel. También en grises: lleno y vacío se distinguen sin el color.
+
+**Para el claudcoder, al montarlo:** las cosas miden 16 de ancho y hoy los huecos van cada 14 px; hacen falta 18.
+
+## Revisión
+_(vacío)_

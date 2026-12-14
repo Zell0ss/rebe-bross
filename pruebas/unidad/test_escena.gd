@@ -151,7 +151,8 @@ func _suenan() -> Array:
 
 
 func test_cada_evento_de_sonido_tiene_su_voz() -> void:
-	for evento in [&"salto", &"salto_doble", &"carga", &"bizcocho", &"cambio_rebeca", &"cambio_josem", &"golpe", &"croissant"]:
+	for evento in [&"salto", &"salto_doble", &"carga", &"bizcocho", &"cambio_rebeca", &"cambio_josem", &"golpe", &"croissant",
+			&"caramelo", &"banco", &"cosa", &"brote", &"tarta_cae", &"empuje"]:
 		assert_true(escena.voces.has(evento), evento)
 
 
@@ -328,3 +329,8 @@ func test_unos_textos_con_errata_se_ensenan() -> void:
 	n.cargar("res://niveles/N1.txt", Parametros.new(), "res://niveles/no_existe.txt")
 	assert_null(n.partida)
 	assert_string_contains(_textos_de(n), "no_existe")
+
+
+func test_el_caramelo_suena_en_lugar_del_golpe() -> void:
+	escena.sonar([&"caramelo", &"golpe"] as Array[StringName])
+	assert_eq(_suenan(), [&"caramelo"])

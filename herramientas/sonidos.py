@@ -84,6 +84,37 @@ def golpe():
     return mezcla((0, 1.0, tono(440, 300, 0.14, (1.0, 0.0, 0.3))), (0.13, 0.9, tono(290, 170, 0.22, (1.0, 0.0, 0.3))))
 
 
+def caramelo():
+    azar = random.Random(4)
+    return mezcla((0, 1.0, tono(260, 70, 0.38, (1.0, 0.4), ataque=0.03)), (0.02, 0.35, ruido(0.3, 0.95, azar)))
+
+
+def banco():
+    return mezcla((0, 0.9, tono(523, 523, 0.14, (1.0, 0.2))), (0.11, 1.0, tono(784, 784, 0.24, (1.0, 0.2))))
+
+
+def cosa():
+    notas = (659, 880, 1319)
+    return mezcla(*[(0.045 * i, 0.8 + 0.1 * i, tono(f, f, 0.12, (1.0, 0.15))) for i, f in enumerate(notas)])
+
+
+def brote():
+    azar = random.Random(5)
+    silabas = [(0.065 * i, 0.9, tono(f, f * azar.uniform(0.85, 1.2), 0.06, (1.0, 0.6, 0.4)))
+               for i, f in enumerate((azar.uniform(230, 380) for _ in range(6)))]
+    return mezcla(*silabas)
+
+
+def tarta_cae():
+    azar = random.Random(6)
+    return mezcla((0, 1.0, tono(150, 55, 0.2, (1.0, 0.3))), (0, 0.5, ruido(0.12, 0.92, azar)))
+
+
+def empuje():
+    azar = random.Random(7)
+    return mezcla((0, 1.0, ruido(0.3, 0.88, azar, 0.6)), (0, 0.4, tono(90, 80, 0.3, (1.0, 0.7))))
+
+
 SONIDOS = {
     "salto": salto,
     "salto_doble": lambda: salto(1.5),
@@ -93,6 +124,12 @@ SONIDOS = {
     "cambio_josem": lambda: cambio(440, 330),
     "golpe": golpe,
     "croissant": croissant,
+    "caramelo": caramelo,
+    "banco": banco,
+    "cosa": cosa,
+    "brote": brote,
+    "tarta_cae": tarta_cae,
+    "empuje": empuje,
 }
 
 

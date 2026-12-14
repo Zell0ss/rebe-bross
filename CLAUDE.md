@@ -38,7 +38,7 @@ Plataformas 2D **original** protagonizado por Rebeca y Josem, para la consola «
 
 ## Comandos
 
-En Git Bash, desde la raíz. Para jugar en el PC, doble clic en `jugar.bat`.
+En Git Bash, desde la raíz. Para jugar en el PC, doble clic en `jugar.bat` (el nivel 1); `jugar.bat gimnasio` abre la sala de pruebas.
 
 ```bash
 GODOT="/c/Program Files/godot/Godot_v4.7.2-stable_win64_console.exe"
@@ -60,13 +60,13 @@ GODOT="/c/Program Files/godot/Godot_v4.7.2-stable_win64_console.exe"
 python herramientas/sonidos.py
 python herramientas/sonidos.py --comprobar
 
-# Exportar a export/gimnasio/
-mkdir -p export/gimnasio/ports/rebebros
-"$GODOT" --headless --path . --export-pack "Consola arm64" export/gimnasio/ports/rebebros/rebebros.pck
-cp port/RebeBros.sh export/gimnasio/ports/
+# Exportar a export/nivel1/
+mkdir -p export/nivel1/ports/rebebros
+"$GODOT" --headless --path . --export-pack "Consola arm64" export/nivel1/ports/rebebros/rebebros.pck
+cp port/RebeBros.sh export/nivel1/ports/
 
 # Comprobar el .pck desde una carpeta vacía: con el editor no se nota si falta un fichero
-PCK="$(pwd -W)/export/gimnasio/ports/rebebros/rebebros.pck"
+PCK="$(pwd -W)/export/nivel1/ports/rebebros/rebebros.pck"
 (cd "$(mktemp -d)" && "$GODOT" --headless --main-pack "$PCK" -- --auto)
 ```
 

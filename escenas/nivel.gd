@@ -7,6 +7,7 @@ const RUTA_PALETA := "res://mundo/paleta.hex"
 const RUTA_SONIDO := "res://sonidos/%s.wav"
 const SONIDOS: Array[StringName] = [
 	&"salto", &"salto_doble", &"carga", &"bizcocho", &"cambio_rebeca", &"cambio_josem", &"golpe", &"croissant",
+	&"caramelo", &"banco", &"cosa", &"brote", &"tarta_cae", &"empuje",
 ]
 const PANTALLA := Vector2(320, 240)
 const TILE := Mapa.TILE
@@ -146,6 +147,8 @@ func avance_auto() -> float:
 ## Toca lo que tenga voz. Lo demás es silencio, no un error.
 func sonar(eventos: Array[StringName]) -> void:
 	for evento in eventos:
+		if evento == &"golpe" and &"caramelo" in eventos:
+			continue                        # el caramelo suena en su lugar
 		if voces.has(evento):
 			voces[evento].play()
 

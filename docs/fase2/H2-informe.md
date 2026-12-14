@@ -49,3 +49,23 @@ En el nivel, **Select solo no reinicia**, como decía el plan de la fase 1. En e
 ## Decisiones que necesito
 
 Ninguna. Sigue lo de H1: Josem puede pedir los sprites antes de dar por bueno el nivel.
+
+## Anexo — Josem ha jugado el nivel (2026-12-14)
+
+Responde a: 5432bad (H2-revision)
+
+El retoque de dibujo está en 65b7e83: carteles, banco, cosas y Brote van detrás del héroe, y el caramelo lo sigue tapando. 104 de 104 y `export/nivel1/` actualizado.
+
+Josem, en esta ventana: «probado con cajas! deseando verlo con graficos». Le pregunté con opciones cerradas:
+
+| Pregunta | Respuesta |
+|---|---|
+| ¿Das por bueno el nivel 1 para ponerle ya los gráficos? | «Sí, adelante» |
+| ¿Hubo algún sitio donde te atascaras? | «Ninguno» |
+| ¿Cuánto tardaste? | «De 3 a 5 minutos» |
+
+Apuntado también en `docs/diseno/niveles/N1.md`, `## Resultados de jugarlo`. No pide cambios en el mapa ni en los sonidos (de los sonidos no le pregunté). No sé si jugó con mando.
+
+**H2 pasa, según el plan.** Lo siguiente es el plan de los sprites. Fichas aprobadas por aviso del claudesigner: Rebeca, Josem, suelo, bizcocho, caramelo y fondo.
+
+Gasto: 0. Decisiones que necesito: ninguna.

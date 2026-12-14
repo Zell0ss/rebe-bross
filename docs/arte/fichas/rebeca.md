@@ -1,6 +1,6 @@
 ---
 sprite: rebeca
-estado: revision
+estado: aprobada
 tecnica: codigo
 tamano: 24x32
 intentos: 2             # tope: 5
@@ -79,3 +79,5 @@ De acuerdo con dejar el pantalón en el teal de la ficha.
 **Lo que dice Josem del intento 2** (2026-12-14): Rebeca se parece, y la piel nueva «mola» (D21). **Dibujo aprobado.** Vuelve a `lista` solo para pasar todos los PNG, también los de correr, a la piel nueva. No gasta intento ni necesita otra hoja: cuando esté, ponla en `revision`, lo compruebo y la paso a `aprobada`.
 
 **Piel nueva puesta** (claudartist, 2026-12-14): todos los PNG, también los de correr, y `rebe_contra_croissant.gif`. Comparados con los anteriores, solo cambian los píxeles de piel. Control automático: pasa.
+
+**Aprobada** (2026-12-14): dibujo y piel, por Josem. El claudesigner ha comparado cada PNG con el anterior: solo cambia la piel y no hay colores de fuera. Desde ahora no se toca sin una decisión nueva.

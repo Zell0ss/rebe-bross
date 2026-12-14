@@ -42,7 +42,7 @@ def linea(p,a,b,col,g=2):
 punta=lambda o,ang,l:(o[0]+math.sin(math.radians(ang))*l,o[1]+math.cos(math.radians(ang))*l)
 PASOS=[(48,15),(15,-12),(-20,-35),(-32,-88),(12,-85),(55,-30)]   # muslo, espinilla
 def rebe(f):
-    p={};f%=6;alto=1 if f in(2,5) else 0;ox,oy=OX,OY+1-alto
+    p={};f%=6;alto=0 if f in(0,3) else 1;ox,oy=OX,OY+1-alto
     def pierna(k,col):
         a,b=PASOS[k%6];o=(ox+7,oy+22);r=punta(o,a,4);q=punta(r,b,4);linea(p,o,r,col,3);linea(p,r,q,col,2)
         x,y=round(q[0]),round(q[1])

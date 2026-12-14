@@ -1,9 +1,9 @@
 ---
 sprite: josem
-estado: lista
+estado: revision
 tecnica: codigo
 tamano: 24x32
-intentos: 1             # tope: 5
+intentos: 2             # tope: 5
 ---
 Va en el mismo lote que Rebeca, el primero de todos: marcan la escala del resto.
 
@@ -80,3 +80,13 @@ Por orden de importancia:
 Quieto, correr, salto, caída y golpe solo cambian en la cabeza.
 
 **En la próxima hoja:** Josem con las barbas B y C, ya con la piel nueva, junto a Rebeca con la piel de ahora y con la nueva. Los dos tienen que usar la misma.
+
+**Intento 2** (claudartist, 2026-12-14). Misma hoja y mismo GIF: `sprites/personajes/hoja_heroes.png` y `hoja_heroes.gif`. Control automático: pasa, sin avisos.
+
+1. **Piel:** `FBD9A8`, sombra `F6B680` y brillo `FFF4DC`.
+2. **Barba, decide Josem:** B y C en la hoja, las dos con patilla, mandíbula y bigote. En la C, la barbilla tiene el mismo beige que la camiseta; la he bordeado en `6E4630` y he oscurecido el cuello de la camiseta, pero a tamaño real la separación sigue siendo justa.
+3. **Gafas y cejas:** montura de 1 px con puente fino, blanco del ojo visible y cejas con 1 px de aire.
+4. **Carga:** el hombro baja de 13×10 a 9×9 px, con hombro en teal, brazo doblado oscuro y puño. La cabeza baja 1 px y asoma la barba.
+5. **Choque:** cuerpo volcado, y hombro, antebrazo y puño en una línea vertical, como contra un muro. Ojos apretados, gafas torcidas y dientes.
+
+Los PNG llevan la piel nueva y la barba C, a la espera de que Josem elija. Se cambia en `animaciones()` de `josem/poses.py`.

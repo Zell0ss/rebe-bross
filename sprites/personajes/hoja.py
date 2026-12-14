@@ -29,45 +29,48 @@ def control():
     return mal,avisos
 NOMBRE=dict(quieto='quieto',correr='correr',salto='salto',caida='caída',carga_prep='prep.',carga='carga',choque='choque',golpe='golpe',segundo_salto='2.º salto')
 def hoja():
-    an,al=1500,1290;h=Image.new('RGB',(an,al),C('F6B680'));d=ImageDraw.Draw(h)
+    an,al=1500,1440;h=Image.new('RGB',(an,al),C('F6B680'));d=ImageDraw.Draw(h)
     try:f,g=(ImageFont.truetype('arial.ttf',k) for k in(17,13))
     except OSError:f=g=ImageFont.load_default(15)
     K=PAL[0]
     def pon(s,x,y,k=2,negro=False):
         b=s.resize((s.width*k,s.height*k),0);h.paste(K if negro else b,(x,y),b)
     def suelo(x0,x1,y):d.rectangle((x0,y,x1,y+9),fill=C('FFF4DC'));d.rectangle((x0,y+10,x1,y+26),fill=C('C97A28'))
-    d.text((20,10),'Rebeca y Josem, intento 1. A tamaño real (x2), junto al croissant aprobado',font=f,fill=K)
+    d.text((20,10),'Rebeca y Josem, intento 2. A tamaño real (x2), junto al croissant aprobado',font=f,fill=K)
     cr=Image.open(RAIZ/'sprites/enemigos/croissant/croissant_andar_1.png').convert('RGBA')
-    for fila,n in enumerate(('rebe','josem')):
-        y=60+fila*130;suelo(20,an-20,y+AL*2-2);x=24
-        for a,t in PIDE[n].items():
-            d.text((x+8,y-20),NOMBRE[a],font=g,fill=K)
-            for s in leer(n,a,t):pon(s,x,y);x+=86
-        pon(cr,an-90,y+AL*2-2-cr.height*2+2)
-    y=330;d.text((20,y),'Siluetas (x2): Rebeca salto, 2.º salto (2), caída   |   Josem correr (2), carga (2)',font=f,fill=K)
-    L=leer('rebe','salto',1)+leer('rebe','segundo_salto',2)+leer('rebe','caida',1)
-    for i,s in enumerate(L):pon(s,24+i*90,y+28,2,True)
-    q=leer('josem','correr',6)
-    for i,s in enumerate([q[0],q[3]]+leer('josem','carga',2)):pon(s,450+i*90,y+28,2,True)
-    y=450;d.text((20,y),'Ampliado x5',font=f,fill=K)
-    G=[('rebe','quieto',0),('rebe','salto',0),('rebe','segundo_salto',0),('rebe','segundo_salto',1),('rebe','caida',0),('rebe','golpe',0)]
-    for i,(n,a,k) in enumerate(G):pon(leer(n,a,PIDE[n][a])[k],20+i*205,y+22,5)
-    G=[('josem','quieto',0),('josem','salto',0),('josem','carga_prep',0),('josem','carga',0),('josem','carga',1),('josem','choque',0),('josem','golpe',0)]
-    for i,(n,a,k) in enumerate(G):pon(leer(n,a,PIDE[n][a])[k],20+i*205,y+212,5)
-    y=865;d.text((20,y),'Barba: ¿A (85607F B893A4, la de la ficha) o B (6E4630 94684A)?',font=f,fill=K)
-    for k,b in enumerate(('gris','castana')):
-        A=J.animaciones(b);L=[A['quieto'][0],A['correr'][0],A['carga'][0],A['choque'][0]];x=20+k*740
-        d.text((x,y+30),'AB'[k],font=f,fill=K)
-        for i,s in enumerate(L):pon(s,x+20+i*80,y+30)
-        for i,s in enumerate(L[:2]):pon(s,x+345+i*180,y+20,5)
-    y=1085;d.text((20,y),'Bocetos',font=f,fill=K)
+    V=[('rebe','piel de ahora',R.animaciones('crema')),('rebe','piel nueva',R.animaciones('cielo')),
+       ('josem','piel nueva, barba B',J.animaciones('B')),('josem','piel nueva, barba C',J.animaciones('C'))]
+    for fila,(n,titulo,A) in enumerate(V):
+        y=74+fila*124;suelo(20,an-20,y+AL*2-2);x=24
+        d.text((an-165,y-18),titulo,font=g,fill=K)
+        for a in PIDE[n]:
+            d.text((x+8,y-18),NOMBRE[a],font=g,fill=K)
+            for s in A[a]:pon(s,x,y);x+=86
+        pon(cr,an-90,y+AL*2-cr.height*2)
+    y=572;d.text((20,y),'Juntos, ampliado x5: piel de ahora  |  piel nueva, barba B  |  piel nueva, barba C',font=f,fill=K)
+    jun=[(R.animaciones('crema'),None),(R.animaciones('cielo'),J.animaciones('B')),(R.animaciones('cielo'),J.animaciones('C'))]
+    x=10
+    for re,jo in jun:
+        pon(re['quieto'][0],x,y+20,5);x+=150
+        if jo:pon(jo['quieto'][0],x,y+20,5);x+=150;pon(jo['correr'][0],x,y+20,5);x+=190
+        else:x+=60
+    y=785;d.text((20,y),'Josem, ampliado x5 (barba C): salto, preparación, carga A, carga B, choque, golpe',font=f,fill=K)
+    A=V[3][2];L=[A['salto'][0],A['carga_prep'][0],*A['carga'],A['choque'][0],A['golpe'][0]]
+    for i,s in enumerate(L):pon(s,20+i*215,y+20,5)
+    y=1000;d.text((20,y),'Rebeca, ampliado x5 (piel nueva): salto, 2.º salto, caída, golpe',font=f,fill=K)
+    A=V[1][2];L=[A['salto'][0],*A['segundo_salto'],A['caida'][0],A['golpe'][0]]
+    for i,s in enumerate(L):pon(s,20+i*215,y+20,5)
+    d.text((1120,y),'Siluetas (x2): correr, carga, choque',font=f,fill=K)
+    A=V[3][2]
+    for i,s in enumerate([A['correr'][0],*A['carga'],A['choque'][0]]):pon(s,1120+i*88,y+40,2,True)
+    y=1225;d.text((20,y),'Bocetos',font=f,fill=K)
     k=Image.open(RAIZ/'sprites/sketches/1797071910301.png').convert('RGB')
     h.paste(k.crop((145,562,593,700)),(20,y+28));h.paste(k.crop((145,292,593,430)),(480,y+28))
     k=Image.open(RAIZ/'sprites/sketches/jose charge.jpeg').convert('RGB').crop((30,160,1330,600));h.paste(k.resize((500,169)),(950,y+22))
     h.save(AQUI/'hoja_heroes.png')
 def gif():
     """Cada animación a la velocidad de la ficha, a x3. Un fotograma del GIF son 2 pasos de 1/60 s (40 ms: algo más lento)."""
-    fr=[];A={n:{a:leer(n,a,t) for a,t in v.items()} for n,v in PIDE.items()}
+    fr=[];A=dict(rebe=R.animaciones('cielo'),josem=J.animaciones())
     for n in range(60):
         t=n/30;im=Image.new('RGB',(AN*7,AL*2+8),C('F6B680'))
         for fila,h in enumerate(('rebe','josem')):

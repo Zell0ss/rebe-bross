@@ -1,9 +1,9 @@
 ---
 sprite: rebeca
-estado: lista
+estado: revision
 tecnica: codigo
 tamano: 24x32
-intentos: 1             # tope: 5
+intentos: 2             # tope: 5
 ---
 Va en el mismo lote que Josem, el primero de todos: marcan la escala del resto.
 
@@ -68,3 +68,8 @@ Los que ya usa `sprites/personajes/rebe/dibujar.py`.
 2. **Piel:** enseña también una versión con `FBD9A8` y sombra `F6B680`. Es la prueba que se hace con Josem, y los dos tienen que usar la misma. Si Josem prefiere la de ahora, no se cambia nada.
 
 De acuerdo con dejar el pantalón en el teal de la ficha.
+
+**Intento 2** (claudartist, 2026-12-14). Misma hoja y mismo GIF: `sprites/personajes/hoja_heroes.png` y `hoja_heroes.gif`. Control automático: pasa, sin avisos.
+
+1. **Correr 2 y 5:** subidos 1 px, con el contorno de abajo recuperado. Cambiado en `dibujar.py`, que también regenera `rebe_contra_croissant.gif`.
+2. **Piel, decide Josem:** en la hoja están la de ahora y la nueva. En Rebeca la diferencia es pequeña. Los PNG siguen con la de ahora; si gana la nueva, hay que cambiarla en `dibujar.py` y en `poses.py`.

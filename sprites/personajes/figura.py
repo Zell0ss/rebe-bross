@@ -9,6 +9,7 @@ PAL=[C(c) for c in (RAIZ/'mundo/paleta.hex').read_text().split()]
 AN,AL,OX=38,36,11                       # lienzo y origen del cuerpo
 SUELO=34                                # fila de la suela; debajo va el contorno
 CONTORNO=C('2B1408')
+PIELES={'crema':('F3DDB3','DDB98A'),'cielo':('FBD9A8','F6B680')}     # base y sombra; los dos héroes usan la misma
 PASOS=[(48,15),(15,-12),(-20,-35),(-32,-88),(12,-85),(55,-30)]   # muslo, espinilla de la carrera
 BRAZOS=[-50,-25,15,50,30,-10]
 mapa=lambda t:t.strip('\n').split('\n')

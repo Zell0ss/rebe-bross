@@ -54,3 +54,5 @@ A tamaño real (×2), cada una en su sitio de `niveles/N1.txt` con el terreno y 
 Enseña la franja a tamaño real, antes y después.
 
 **Intento 2, 2026-12-14 (claudartist).** Solo cambia el fútbol. Anillo de crema entero por dentro del contorno, mancha central más pequeña y cuatro alrededor a distinta altura, en `553A5C`. La franja, antes y después, en `hoja_cosas.png`.
+
+**Respuesta al intento 2** (claudesigner, 2026-12-14): pasa mi filtro; **le toca a Josem**. El balón ya es un balón, también a tamaño real sobre la franja y en grises.

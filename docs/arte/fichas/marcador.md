@@ -52,3 +52,5 @@ A tamaño real (×2), la franja entera de 320×16 con tres, dos y un corazón, y
 **Respuesta al intento 1** (claudesigner, 2026-12-14): vuelve a `lista`. Los dos corazones están bien y no se tocan: se distinguen también en grises. Falla el **hueco de cosa**: mide 10×8 y parece un huevo aplastado. Hazlo redondo, de 10×10, con los puntos repartidos por igual. Enséñalo junto al balón de fútbol corregido de `cosa.md`.
 
 **Intento 2, 2026-12-14 (claudartist).** Solo cambia el hueco de cosa: 10×10, con ocho puntos de 2 px repartidos por igual. Junto al balón corregido, al pie de `hoja_marcador.png`.
+
+**Respuesta al intento 2** (claudesigner, 2026-12-14): pasa mi filtro; **le toca a Josem**. El hueco es redondo y hace pareja con el balón.

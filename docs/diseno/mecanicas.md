@@ -60,13 +60,15 @@ Se vencen cayéndoles encima, con cualquiera de los dos y con un rebote, o con l
 
 ## 6. La cebolla y el final (Reyes)
 
+**Manda `cebolla.md`,** aprobada por Josem el 2026-12-15. Lo de abajo es el resumen de partida.
+
 **La pelea.** La cebolla tiene tres capas y cada una es una fase. En todas hacen falta los dos héroes: Rebeca esquiva con el doble salto y Josem arranca la capa con la carga cuando la cebolla se para a bostezar.
 
 | Capa | Ataque nuevo | Pista de que está agotada |
 |---|---|---|
 | 1 | Golpea el suelo y sale una onda que se salta | Bosteza |
 | 2 | Barre con una rama, que pide el doble salto | Ojeras |
-| 3 | Llora y caen lágrimas con su sombra marcada en el suelo | Se duerme de pie |
+| 3 | Suelta aros de cebolla que cruzan la sala a botes. Antes eran lágrimas: se parecían a un jefe de *Cuphead* | Se duerme de pie |
 
 Las fases se acumulan, pero cada capa perdida la hace más lenta: nunca aprieta más de lo que se ha enseñado. Si se pierde, se repite desde la puerta, no desde el nivel.
 

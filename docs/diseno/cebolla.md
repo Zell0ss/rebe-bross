@@ -1,6 +1,6 @@
 # La cebolla y el final
 
-Estado: **propuesta del claudesigner, 2026-12-15.** Falta el «sí» de Josem y, después, la viabilidad.
+Estado: **aprobada por Josem el 2026-12-15:** la pelea, los textos y el final. Falta la viabilidad.
 Nivel 3 de tres (D24). Desarrolla `mecanicas.md` §6 y cambia una cosa de allí: las lágrimas (ver «Originalidad»).
 
 ## Intención
@@ -45,7 +45,7 @@ Los avisos se alargan con cada capa: 0,6, 0,7 y 0,8 segundos. Aprieta por varied
 
 ## Lo que dice
 
-Frases de 30 letras como mucho, con el mismo sistema que Brote. Falta el «sí» de Josem.
+Frases de 30 letras como mucho, con el mismo sistema que Brote.
 
 **Al entrar:**
 1. ¡De aquí no pasa nadie!

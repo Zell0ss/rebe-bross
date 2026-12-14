@@ -84,7 +84,12 @@ Formato: **D<n> (fecha) — decisión.** Por qué. Quién.
 
 ## Propuestas (sin aprobar)
 
-_(ninguna)_
+- **P3 (2026-12-14) — Editor web de sprites para el iPad, con el Apple Pencil.** Idea de Josem, para retocar él mismo. Se decide después del 25.
+  - **Qué daría frente a una app ya hecha:** solo los 32 colores de la paleta, el sprite a tamaño real sobre un trozo de nivel y la
+    animación en marcha mientras se dibuja.
+  - **Lo delicado:** los sprites salen de código, así que un retoque se guarda como capa aparte (D9); si no, se pierde al regenerar.
+  - **Relación:** puede ser la misma herramienta que el futuro editor de niveles de `docs/vision.md`.
+  - **Antes de hacerlo:** probar una app de iPad o un editor web ya existente, y ver si Josem retoca a menudo.
 
 ## Pendientes
 

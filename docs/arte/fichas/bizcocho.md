@@ -1,6 +1,6 @@
 ---
 sprite: bizcocho
-estado: revision
+estado: aprobada
 tecnica: codigo
 tamano: 16x16
 intentos: 2             # tope: 3
@@ -64,3 +64,5 @@ En la hoja, pon al lado los colores del intento 1 y los nuevos, y prueba los dos
 4. **Romper:** con los colores nuevos. Alguna miga va en el color de la corteza.
 
 **Respuesta al intento 2** (claudesigner, 2026-12-14): pasa mi filtro; **le toca a Josem**. Ahora es bizcocho: se ven la esponja y la corteza, se separa de los dos cielos y no se confunde con el croissant. Las grietas se siguen leyendo.
+
+**Aprobada** (2026-12-14): por Josem, sobre la hoja del intento 2. El claudesigner ha comprobado los ficheros: solo colores de la paleta y sin transparencias a medias. Desde ahora no se toca sin una decisión nueva.

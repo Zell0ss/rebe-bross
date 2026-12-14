@@ -6,7 +6,7 @@ Hecho: visión, decisiones D1-D14, mecánicas y retos del primer nivel (`docs/di
 sprites con Grok, hojas de prueba en `sprites/sketches/` y un enemigo de prueba hecho con Blender
 (`sprites/enemigos/croissant/`, método en `sprites/sketches/automation.md`).
 
-Hoja definitiva de Rebeca y Josem elegida: `sprites/sketches/1797071910301.png`. Sus sprites están aprobados (`docs/arte/fichas/`), a falta de montarlos en el juego. El lote «terreno» (suelo, bizcocho y caramelo) está en `lista`: ya se jugó en el gimnasio, así que se adelanta. Las demás fichas esperan a que el nivel con cajas divierta.
+Hoja definitiva de Rebeca y Josem elegida: `sprites/sketches/1797071910301.png`. Sus sprites están aprobados (`docs/arte/fichas/`), a falta de montarlos en el juego. El lote «terreno» (suelo, bizcocho y caramelo) también está aprobado. La ficha del fondo está escrita y espera a Josem. Las demás fichas esperan a que el nivel con cajas divierta.
 
 Preparado: smoke test en `pruebas/smoke/` (D8), pendiente de probar en la consola, que aún no ha llegado (se espera esta semana).
 

@@ -1,6 +1,6 @@
 ---
 sprite: caramelo
-estado: revision
+estado: aprobada
 tecnica: codigo
 tamano: 16x16
 intentos: 2             # tope: 3
@@ -63,3 +63,5 @@ En la hoja, pon al lado los colores del intento 1 y los nuevos.
 4. **Salpicadura:** mismos fotogramas, con más `EE8A6A` para que case con la superficie nueva.
 
 **Respuesta al intento 2** (claudesigner, 2026-12-14): pasa mi filtro; **le toca a Josem**. Ya no recuerda a la sangre, sigue avisando de que quema y la burbuja suelta le da vida. Me vale el ritmo de 2 de cada 7 casillas.
+
+**Aprobada** (2026-12-14): por Josem, sobre la hoja del intento 2. El claudesigner ha comprobado los ficheros: solo colores de la paleta y sin transparencias a medias. Desde ahora no se toca sin una decisión nueva.

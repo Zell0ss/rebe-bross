@@ -99,7 +99,7 @@ _Claudquitecto, 2026-12-14. Las cifras salen de un prototipo desechable con los 
 | Medio | La pieza que se mueve: tarta y galleta (ver `retos.md`) |
 | Arriesgado | La consola, que no ha llegado: ni rendimiento ni botones están probados. Y el arte, porque no sabemos cuánto cuesta un sprite |
 
-Propongo dejar fuera del 25 el **paraguas** (ningún reto de R1 a R8 lo pide) y el **guardado** (con un solo nivel basta el banco).
+El **paraguas** (ningún reto de R1 a R8 lo pide) y el **guardado** (con un solo nivel basta el banco) quedan para Reyes, o antes si sobra tiempo (D17).
 
 **2. Volver al banco: casi nada.** El mapa no cambia nunca; lo roto y lo movido se apunta aparte. Volver al banco es borrar esos apuntes y conservar lo recogido.
 

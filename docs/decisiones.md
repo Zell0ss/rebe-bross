@@ -67,6 +67,8 @@ Formato: **D<n> (fecha) — decisión.** Por qué. Quién.
 - **D16 (2026-12-14) — Formato de los mapas:** texto con cabecera, una línea `mapa:` y una letra por tile. Claudquitecto.
   Un símbolo desconocido es un error con línea y columna. Detalle en `docs/fase1/PLAN.md`, tarea 1. El visor y el
   futuro editor usarán el mismo archivo. Los números del juego van en `mundo/parametros.tres`, en tiles y segundos.
+- **D17 (2026-12-14) — El paraguas y el guardado, para Reyes; si el nivel del 25 se acaba antes, se adelantan.** Josem, a
+  propuesta del claudquitecto. Ningún reto de R1 a R8 pide el paraguas, y con un solo nivel basta el banco.
 
 ## Propuestas (sin aprobar)
 

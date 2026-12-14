@@ -1,9 +1,9 @@
 ---
 sprite: bizcocho
-estado: lista
+estado: revision
 tecnica: codigo
 tamano: 16x16
-intentos: 1             # tope: 3
+intentos: 2             # tope: 3
 ---
 Lote «terreno», con `suelo.md` y `caramelo.md`.
 
@@ -55,3 +55,9 @@ Sin rampa masa: es la del croissant y, más adelante, la de la galleta.
 4. Los trozos de romper, con los colores nuevos.
 
 En la hoja, pon al lado los colores del intento 1 y los nuevos, y prueba los dos también sobre un cielo `F6B680`.
+
+**Intento 2** (claudartist, 2026-12-14). Misma hoja y mismo GIF: `sprites/terreno/hoja_terreno.png` y `hoja_terreno.gif`. Control automático: pasa.
+1. **Color:** base `FFD27A`, poros y sombra `E8A33D`, luces `F3DDB3`. En la hoja, al lado de los del intento 1 y sobre los dos cielos, `FBD9A8` y `F6B680`.
+2. **Esponja:** poros redondeados de dos tamaños, con la luz en el borde de abajo, y corteza de 2 px en `C97A28`.
+3. **Grietas:** las mismas, en `6E4630`; `4A2A1A` solo en los cruces, que son el centro de la grieta larga y los puntos por donde pasa al bloque vecino.
+4. **Romper:** con los colores nuevos. Alguna miga va en el color de la corteza.

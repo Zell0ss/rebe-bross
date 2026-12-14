@@ -1,9 +1,9 @@
 ---
 sprite: caramelo
-estado: lista
+estado: revision
 tecnica: codigo
 tamano: 16x16
-intentos: 1             # tope: 3
+intentos: 2             # tope: 3
 ---
 Lote «terreno», con `suelo.md` y `bizcocho.md`.
 
@@ -52,3 +52,11 @@ Opaco, sin transparencias: el héroe se hunde por detrás. Sin contorno en la su
 3. **Burbuja.** Elijo tu segunda salida: superficie sin burbuja, para que la onda encaje siempre, y la burbuja como pieza aparte, `burbuja`, de 4 fotogramas y 16×16 con fondo transparente. El juego la pondrá en algunas casillas y a destiempo. En la hoja y en el GIF, ponla en una de cada tres o cuatro.
 
 En la hoja, pon al lado los colores del intento 1 y los nuevos.
+
+**Intento 2** (claudartist, 2026-12-14). Misma hoja y mismo GIF: `sprites/terreno/hoja_terreno.png` y `hoja_terreno.gif`. Control automático: pasa.
+1. **Color:** superficie `EE8A6A`, cuerpo `CF5240` y brillo `FFD27A`. `9C2F2A` queda solo en una veta corta del interior. En la hoja, al lado de los del intento 1.
+2. **Interior:** dos vetas claras que cruzan toda la casilla y encajan con la vecina, más la oscura, que va suelta.
+3. **Burbuja:** pieza aparte, `caramelo_burbuja_<n>.png`, de 4 fotogramas: asoma, se hincha, redonda y estalla. La superficie ya no lleva ninguna.
+   - **Colocación:** el lienzo va 8 px por encima de la casilla de superficie, porque la burbuja sobresale. Se dibuja por delante del líquido.
+   - **Ritmo en la hoja y el GIF:** en 2 de cada 7 casillas, a 6 por segundo, con 8 fotogramas de descanso entre una y otra y el turno desfasado por columna.
+4. **Salpicadura:** mismos fotogramas, con más `EE8A6A` para que case con la superficie nueva.

@@ -1,14 +1,24 @@
 """Control automático, montaje de prueba y hoja del lote «terreno». `python hoja.py` escribe hoja_terreno.png y .gif."""
 from pathlib import Path
-import sys
+import io,subprocess,sys
 AQUI=Path(__file__).resolve().parent;sys.path.insert(0,str(AQUI))
 from PIL import Image,ImageDraw,ImageFont
 from dibujar import piezas,N,C
 from figura import PAL,RAIZ
 P=piezas()
 PIDE=dict(suelo=dict(interior=2,arriba=2,arriba_fin_izquierda=1,arriba_fin_derecha=1,abajo=1,izquierda=1,derecha=1),
-          bizcocho=dict(interior=2,arriba=1,abajo=1,izquierda=1,derecha=1,romper=4),caramelo=dict(superficie=4,interior=2,salpicadura=4))
+          bizcocho=dict(interior=2,arriba=1,abajo=1,izquierda=1,derecha=1,romper=4),caramelo=dict(superficie=4,interior=2,burbuja=4,salpicadura=4))
 GRANDE=('romper','salpicadura')
+def viejas(commit='bd70c31'):
+    """Las piezas del intento 1, sacadas de su commit, para comparar."""
+    V={'suelo':P['suelo']}
+    for n in('bizcocho','caramelo'):
+        V[n]={}
+        for p,t in PIDE[n].items():
+            if p=='burbuja':continue
+            F=[f'sprites/terreno/{n}/{n}_{p}_{i+1}.png' if t>1 else f'sprites/terreno/{n}/{n}_{p}.png' for i in range(t)]
+            V[n][p]=[Image.open(io.BytesIO(subprocess.check_output(['git','show',f'{commit}:{f}'],cwd=RAIZ))).convert('RGBA') for f in F]
+    return V
 def control():
     mal=[]
     for n,v in PIDE.items():
@@ -29,7 +39,7 @@ def control():
         if not all(q[k][:3]==g for k in((5,0),(5,15),(0,9),(15,9))):mal.append('bizcocho: la grieta no casa con el vecino')
     return mal
 def azar(x,y,n):return (x*73856093^y*19349663)%n
-def montar(filas,paso=0,detras=(),delante=(),cielo='FBD9A8',ox=0):
+def montar(filas,paso=0,detras=(),delante=(),cielo='FBD9A8',ox=0,P=P):
     """Pinta un mapa con la regla del juego: interior y, encima, los bordes hacia lo que no sea del mismo material.
     Bajo el caramelo el suelo no lleva nata: ahí no se pisa.
     paso: pasos de 1/60 s. detras/delante: (sprite, x, y) en px. ox: columna del mapa, para el tablero."""
@@ -50,6 +60,12 @@ def montar(filas,paso=0,detras=(),delante=(),cielo='FBD9A8',ox=0):
                     if o(-1,0):pon(v['arriba_fin_izquierda'][0],x,y)
                     if o(1,0):pon(v['arriba_fin_derecha'][0],x,y)
             if c=='~':pon(P['caramelo']['superficie'][paso//10%4] if L(x,y-1)!='~' else P['caramelo']['interior'][paso//20%2],x,y)
+    if 'burbuja' in P['caramelo']:                # en una de cada cuatro casillas más o menos, y a destiempo
+        for y in range(al):
+            for x in range(an):
+                k=(paso//10+(x+ox)*5)%12
+                if L(x,y)=='~' and L(x,y-1)!='~' and (x+ox)%7 in(1,4) and k<4:
+                    s=P['caramelo']['burbuja'][k];im.paste(s,(x*N,y*N-8),s)
     for s,x,y in delante:im.paste(s,(x,y),s)
     return im
 def heroe(n,a):return Image.open(RAIZ/f'sprites/personajes/{n}/{n}_{a}.png').convert('RGBA')
@@ -62,31 +78,38 @@ def trozo(c0,c1,f0,f1):
 RIO=MAPA[16].index('~',184)+1                                # primer caramelo desde R5, en columnas del mapa
 CASOS=['........................','...#..........####......','...#....................','...#...#...........%....','...#...#..%%..%%%%.%....',
        '...#...#..%%..%%%%......','...#...#.%%%%.%%%%...#..','##########%%#.%%%%..##..','##########%%#######.###.','###################..###']
-def rio(paso,n,ondas=0):
+def rio(paso,n,ondas=0,P=P):
     """Un charco o río de n, con Josem hundido hasta la cintura."""
     f=['.'*(n+6)]*3+['###'+'~'*n+'###']*2;m=3+n//2
     sal=[]
     if ondas is not None:
         s=P['caramelo']['salpicadura'][ondas];sal=[(s,m*N-8,3*N+3-31)]
-    return montar(f,paso,[sobre(heroe('josem','golpe_1'),m,3,17)],sal+[sobre(heroe('rebe','quieto_1'),1,3)])
+    return montar(f,paso,[sobre(heroe('josem','golpe_1'),m,3,17)],sal+[sobre(heroe('rebe','quieto_1'),1,3)],P=P)
+PB=70                                        # paso en el que se ven burbujas en la hoja
 def hoja():
-    an,al=1544,2100;h=Image.new('RGB',(an,al),C('B893A4'));d=ImageDraw.Draw(h);T=PAL[0]
+    an,al=1544,2500;h=Image.new('RGB',(an,al),C('B893A4'));d=ImageDraw.Draw(h);T=PAL[0]
     try:f,g=(ImageFont.truetype('arial.ttf',k) for k in(17,13))
     except OSError:f=g=ImageFont.load_default(15)
     def pon(s,x,y,k):
         b=s.resize((s.width*k,s.height*k),0);h.paste(b,(x,y),b if b.mode=='RGBA' else None)
-    d.text((20,10),'Lote «terreno», intento 1. Todo a tamaño real (x2) salvo donde se dice',font=f,fill=T)
+    d.text((20,10),'Lote «terreno», bizcocho y caramelo, intento 2; suelo, sin cambios. Todo a tamaño real (x2) salvo donde se dice',font=f,fill=T)
     d.text((20,38),'R4, columnas 116 a 162 de N1.txt. Lo que aún no tiene dibujo no sale',font=f,fill=T)
     r4=montar(trozo(116,162,7,20),0,[sobre(heroe('rebe','correr_1'),2,9),sobre(heroe('josem','carga_1'),12,9),sobre(CRO,30,9),sobre(heroe('rebe','salto_1'),22,6)],ox=115)
     pon(r4,20,62,2)
     y=62+r4.height*2+14;c0=RIO-5;r5f=trozo(c0,c0+17,9,20)
     d.text((20,y),f'R5, el río (columnas {c0} a {c0+17})',font=f,fill=T);d.text((620,y),'Casos: pared de 6, pilar de 1, baldas, bizcochos de 1x2 a 4x4, escalón y hoyo',font=f,fill=T)
-    pon(montar(r5f,0,[sobre(heroe('rebe','segundo_salto_1'),8,5),sobre(heroe('josem','quieto_1'),2,7)],ox=c0-1),20,y+24,2)
+    pon(montar(r5f,PB,[sobre(heroe('rebe','segundo_salto_1'),8,5),sobre(heroe('josem','quieto_1'),2,7)],ox=c0-1),20,y+24,2)
     casos=montar(CASOS,0,[sobre(heroe('josem','quieto_1'),5,7),sobre(CRO,1,7)]);pon(casos,620,y+24,2)
     y+=24+max(len(r5f),len(CASOS))*32+14
     d.text((20,y),'Charco de 3 y río de 9, con Josem hundido hasta la cintura (en movimiento, en el GIF)',font=f,fill=T);d.text((1000,y),'En grises',font=f,fill=T)
-    pon(rio(0,3,1),20,y+24,2);pon(rio(20,9,2),340,y+24,2)
+    pon(rio(PB,3,1),20,y+24,2);pon(rio(PB,9,2),340,y+24,2)
     G=montar(['..........','..%%..##..','..%%......','..%%...###','####~~####','####~~####']).convert('L').convert('RGB');pon(G,1000,y+24,2)
+    y+=24+6*32+14;d.text((20,y),'Colores: intento 1 y nuevos, sobre los dos cielos',font=f,fill=T);y+=24
+    m=['...........','.%%%%......','.%%%%......','.%%%%......','.%%%%......','######~~~~#','######~~~~#'];x=20
+    for cielo in('FBD9A8','F6B680'):
+        for Q,n in((viejas(),'intento 1'),(P,'nuevos')):
+            pon(montar(m,PB,[sobre(heroe('josem','quieto_1'),5,5),sobre(CRO,9,3)],cielo=cielo,P=Q),x,y,2);d.text((x+6,y+4),n,font=g,fill=T);x+=374
+    y+=34
     y+=24+6*32+14;d.text((20,y),'Piezas x4',font=f,fill=T);y+=26;x=20
     for n,v in P.items():
         for p,ims in v.items():

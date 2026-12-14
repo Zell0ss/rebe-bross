@@ -9,7 +9,7 @@ N=16
 K,CH,BI=map(C,('2B1408','4A2A1A','6E4630'))            # contorno y junta, chocolate, bisel
 AL1,AL2=C('94684A'),C('B98A5E')                         # almendra
 N1,N2,N3=map(C,('FFF4DC','F3DDB3','DDB98A'))            # nata
-B1,B2,B3=map(C,('F3DDB3','DDB98A','B98A5E'))            # bizcocho
+B0,B1,B2,B3=map(C,('F3DDB3','FFD27A','E8A33D','C97A28'))  # bizcocho: luz, base, poros y sombra, corteza
 G1,G2=C('6E4630'),C('4A2A1A')                           # grietas
 R1,R2,R3,R4,R5=map(C,('CF5240','9C2F2A','EE8A6A','FFD27A','FFF4DC'))   # caramelo
 def lienzo(n=N):return Image.new('RGBA',(n,n))
@@ -54,36 +54,39 @@ def suelo_borde(lado):
 # En uno la grieta larga es vertical y en el otro horizontal, para que en tablero no salga una rejilla.
 GRIETA=([[(5,0),(7,3),(5,6),(8,9),(6,12),(5,15)],[(0,9),(2,8),(3,10)],[(15,9),(13,10),(12,8)]],
         [[(0,9),(3,11),(6,8),(10,9),(12,7),(15,9)],[(5,0),(4,2),(5,4)],[(5,15),(6,13)]])
-HOYOS=([(2,3),(11,4),(11,13),(1,13)],[(9,3),(1,5),(12,12),(9,13)])
+POROS=([(10,3),(1,11),(10,13)],[(8,2),(12,11),(0,4)]),([(2,2),(2,6),(13,6),(8,15),(11,0)],[(13,5),(1,14),(9,14),(6,5),(13,0)])   # grandes, pequeños
 def segmento(a,b):
     n=max(abs(b[0]-a[0]),abs(b[1]-a[1]));return [(round(a[0]+(b[0]-a[0])*i/n),round(a[1]+(b[1]-a[1])*i/n)) for i in range(n+1)]
 def bizcocho_interior(i):
     im=lienzo();caja(im,0,0,15,15,B1)
     g=[p for t in GRIETA[i] for a,b in zip(t,t[1:]) for p in segmento(a,b)]
-    for x,y in HOYOS[i]:pinta(im,[(x,y),(x+1,y),(x,y+1)],B3);pinta(im,[(x+1,y+1),(x+2,y+1)],B2)
     pinta(im,[(x,y-1) for x,y in g]+[(x-1,y) for x,y in g],B2)     # el trozo se hunde hacia la grieta
+    for x,y in POROS[0][i]:letras(im,x,y,'.ee. eeee leel .ll.',dict(e=B2,l=B0))     # la luz da en el borde de abajo
+    for x,y in POROS[1][i]:letras(im,x,y,'ee el',dict(e=B2,l=B0))
     larga=[p for a,b in zip(GRIETA[i][0],GRIETA[i][0][1:]) for p in segmento(a,b)]
-    pinta(im,[(x+(i==0),y+(i==1)) for x,y in larga if 1<(y if i==0 else x)<14],G1)     # la larga, de 2 px
-    pinta(im,g,G2)
+    pinta(im,[(x+(i==0),y+(i==1)) for x,y in larga if 1<(y if i==0 else x)<14]+g,G1)     # la larga, de 2 px
+    pinta(im,[(5,0),(5,15),(0,9),(15,9)]+[GRIETA[i][0][3]],G2)       # más oscuro solo en los cruces
     return im
 def bizcocho_borde(lado):
     im=lienzo()
-    if lado=='arriba':caja(im,0,0,15,0,K);caja(im,0,1,15,2,B1);pinta(im,[(x,3) for x in range(16) if x%5!=2],B2);pinta(im,[(5,1),(5,2),(5,3)],G2)
+    if lado=='arriba':
+        caja(im,0,0,15,0,K);caja(im,0,1,15,2,B3);pinta(im,[(x,3) for x in range(16) if x%5!=2],B2)     # corteza tostada
+        pinta(im,[(5,1),(5,2),(5,3)],G1)
     if lado=='izquierda':caja(im,0,0,0,15,K)
     if lado=='derecha':caja(im,15,0,15,15,K)
     if lado=='abajo':
-        caja(im,0,14,15,14,B3);caja(im,0,15,15,15,K)
+        caja(im,0,14,15,14,B2);caja(im,0,15,15,15,K)
         for x,a in((2,2),(10,3)):                            # migas
             caja(im,x-1,14,x+a,15,K);caja(im,x,13,x+a-1,13,K);caja(im,x,14,x+a-1,15,B1);pinta(im,[(x+a-1,15)],B2)
     return im
-TROZOS=[('.KKKKKK. KaaaaabK KaaabaaK KagaaabK KaaaabbK KbaabbgK .KKKKKK.',8,7),('.KKKKK. KaaaabK KaagabK KaabbgK .KKKKK.',7,5),('.KKK. KaabK KabgK .KKK.',5,4)]
+TROZOS=[('.KKKKKK. KllaaabK KlaabaaK KagaaabK KaaaabbK KbaabbgK .KKKKKK.',8,7),('.KKKKK. KllaabK KaagabK KaabbgK .KKKKK.',7,5),('.KKK. KlabK KabgK .KKK.',5,4)]
 def bizcocho_romper(f):
-    im=lienzo(32);cols=dict(K=K,a=B1,b=B2,g=B3);rng=random.Random(7)
+    im=lienzo(32);cols=dict(K=K,l=B0,a=B1,b=B2,g=B3);rng=random.Random(7)
     for i in range(16):                                             # migas
         a=rng.uniform(0,2*math.pi);v=rng.uniform(.35,1);d=(7,11,14,15.5)[f]*v
         x,y=round(16+d*math.cos(a)),round(15-d*math.sin(a)+(0,0,2,4)[f])
         if f==3 and i%2:continue
-        g=1 if f<3 else 0;caja(im,x,y,x+g,y+g,(B1,B2,B3)[i%3]);pinta(im,[(x+g,y+g)],B3)
+        g=1 if f<3 else 0;caja(im,x,y,x+g,y+g,(B1,B2,B3)[i%3]);pinta(im,[(x+g,y+g)],B2)
     if f<3:
         t,w,h=TROZOS[f]                              # trozos: cuatro cuartos que se separan y encogen
         for i,a in enumerate((38,128,205,300)):
@@ -93,23 +96,33 @@ def bizcocho_romper(f):
     return im
 
 # ---------- caramelo ----------
+def veta(im,y0,amp,fase,col,grosor=(1,2)):
+    """Veta ondulada que encaja consigo misma a los lados; engorda en media onda."""
+    for x in range(16):
+        s=math.sin(2*math.pi*x/16+fase);y=round(y0+amp*s);g=grosor[math.cos(2*math.pi*x/16+fase)>.2]
+        pinta(im,[(x,y+i) for i in range(g)],col)
 def caramelo_superficie(f):
-    im=lienzo();fase=lambda x,v=1:2*math.pi*(x/16-v*f/4)
+    im=lienzo();fase=lambda x:2*math.pi*(x/16-f/4)
     for x in range(16):
         y=2 if math.sin(fase(x))>0 else 3                          # 2 o 3 px por debajo del suelo
-        caja(im,x,y,x,15,R1);pinta(im,[(x,y)],R4);pinta(im,[(x,y+1)],R3)
-        caja(im,x,11+round(1.4*math.sin(fase(x)+1)),x,15,R2)
+        caja(im,x,y,x,15,R1);caja(im,x,y,x,7+round(1.3*math.sin(fase(x)+1)),R3);pinta(im,[(x,y)],R4)
     pinta(im,[((3+4*f+i)%16,2) for i in(0,1)],R5)                  # brillo que viaja con la cresta
-    pinta(im,[((9+4*f+i)%16,7) for i in range(4)],R3)              # reflejo de la onda
-    b=[[(11,9)],[(11,7),(12,7),(11,8),(12,8)],None,[]][f]          # burbuja: sube, se hincha y estalla
-    if b:pinta(im,b,R3)
-    if f==2:letras(im,10,1,'.aa. abba arra',dict(a=R4,b=R5,r=R3))
-    if f==3:pinta(im,[(9,1),(14,1),(11,0)],R4)
+    pinta(im,[((8+4*f+i)%16,5) for i in range(4)],R4)              # reflejo de la onda
+    veta(im,12,1.3,-math.pi*f/2+2,R3,(1,1))
     return im
 def caramelo_interior(f):
-    im=lienzo();caja(im,0,0,15,15,R2)
-    for x0,y0,l in((1,4,5),(9,11,4)):caja(im,x0+f,y0,x0+f+l-1,y0,R1)
-    letras(im,11,(6,3)[f],'.r. r.r .r.',dict(r=R1));pinta(im,[(4,(12,9)[f])],R3)
+    im=lienzo();caja(im,0,0,15,15,R1);d=f*math.pi/4
+    veta(im,3,1.5,d,R3);veta(im,8,1.2,d+2.4,R2,(0,1));veta(im,12,1.5,d+4,R3,(1,1))
+    return im
+def caramelo_burbuja(f):
+    """Suelta, para ponerla en alguna casilla y a destiempo. El lienzo va 8 px por encima de la casilla: su fila 10 es la superficie."""
+    im=lienzo();c=dict(r=R3,R=R1,a=R4,b=R5)
+    if f==0:letras(im,6,10,'.aa. arra',c)
+    if f==1:letras(im,5,7,'..aa.. .arra. abrrRa arrrRa',c)
+    if f==2:letras(im,3,4,'...aaa... .arrrrra. .arrrrRa. arbbrrrRa arbrrrrRa arrrrrRRa arrrrRRRa',c)
+    if f==3:
+        letras(im,2,9,'.a........a. araa....aara',c)
+        for x,y in((2,5),(7,2),(12,4),(5,7),(10,7)):caja(im,x,y,x,y+1,R1);pinta(im,[(x,y)],R3)
     return im
 def caramelo_salpicadura(f):
     """Base del lienzo = fila de la superficie. Corona que sube, se abre y cae."""
@@ -119,7 +132,7 @@ def caramelo_salpicadura(f):
         if f<3 and d<(3,6,9)[f]:h=max(h,(3,4,2)[f])                # base entre los dos picos
         if h>=1:
             caja(im,x,31-round(h),x,31,R1);pinta(im,[(x,31-round(h))],R4)
-            if h>3:pinta(im,[(x,32-round(h))],R3)
+            if h>3:caja(im,x,32-round(h),x,34-round(h),R3)
     caja(im,16-(6,9,12,9)[f],31,15+(6,9,12,9)[f],31,R3)
     for i,(v,alto) in enumerate(((-11,17),(-7,23),(-2,27),(3,25),(8,21),(12,15))):   # gotas
         t=(.18,.42,.68,.93)[f];x=round(15.5+v*(.35+t*.75));y=round(30-4*alto*t*(1-t))
@@ -134,7 +147,7 @@ def piezas():
     P['bizcocho']=dict(interior=[bizcocho_interior(0),bizcocho_interior(1)],**{l:[bizcocho_borde(l)] for l in('arriba','abajo','izquierda','derecha')},
         romper=[bizcocho_romper(f) for f in range(4)])
     P['caramelo']=dict(superficie=[caramelo_superficie(f) for f in range(4)],interior=[caramelo_interior(f) for f in range(2)],
-        salpicadura=[caramelo_salpicadura(f) for f in range(4)])
+        burbuja=[caramelo_burbuja(f) for f in range(4)],salpicadura=[caramelo_salpicadura(f) for f in range(4)])
     return P
 if __name__=='__main__':
     for n,v in piezas().items():

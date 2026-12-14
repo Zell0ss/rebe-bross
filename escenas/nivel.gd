@@ -90,6 +90,7 @@ var _alto_salto: float                      # píxeles
 var _largo_salto: float
 var _temblor: int                           # pasos que quedan
 var _pausa_caramelo: int                    # pasos que dura el hundimiento en curso
+var _corazones_enteros: int                 # los que se tienen al empezar
 var _vivos: Array[bool] = []                # croissants vivos en el paso anterior
 
 @onready var _marcador: Label = $Marcador
@@ -121,6 +122,7 @@ func cargar(mapa_ruta: String, parametros: Parametros, textos_ruta := "") -> voi
 		errores.append_array(parametros.errores())
 	if errores.is_empty():
 		partida = Partida.new(mapa, parametros)
+		_corazones_enteros = parametros.corazones
 		_salida = partida.pos
 	_pausado = false
 	_empezar_de_nuevo()
@@ -579,16 +581,30 @@ func _ojo(r: Rect2, direccion: int) -> void:
 	draw_rect(Rect2(Vector2(x, r.position.y + 5).round(), Vector2(3, 3)), _color(Tono.BORDE))
 
 
-## Corazones a la izquierda y, si el nivel las tiene, un hueco por cosa perdida a la derecha.
-func _dibujar_franja() -> void:
-	draw_rect(Rect2(0, 0, PANTALLA.x, TILE), _color(Tono.FRANJA))
-	for i in partida.corazones:
-		draw_rect(Rect2(4 + i * 12, 4, 8, 8), _color(Tono.CORAZON))
+## Qué va en la franja y dónde (marcador/dibujar.py): [sprite, animación, esquina]. Corazones a la izquierda,
+## también los perdidos, y a la derecha un hueco por cosa, con la cosa cuando ya está.
+func piezas_del_marcador() -> Array:
+	var lista := []
+	for i in _corazones_enteros:
+		lista.append(["marcador", "corazon" if i < partida.corazones else "corazon_vacio", Vector2(4 + i * 14, 2)])
 	var total := partida.cogidas.size()
 	for i in total:
-		var centro := Vector2(PANTALLA.x - 8 - (total - 1 - i) * 14, TILE / 2.0)
-		draw_circle(centro, 5, _color(Tono.BORDE))
-		draw_circle(centro, 4, _color(Tono.COSA if partida.cogidas[i] else Tono.FRANJA))
+		var x := PANTALLA.x - total * 18 - 2 + i * 18
+		if partida.cogidas[i] and i < COSAS.size():
+			lista.append(["cosa", COSAS[i], Vector2(x, 0)])
+		else:
+			lista.append(["marcador", "cosa_vacia", Vector2(x + 2, 2)])
+	return lista
+
+
+func _dibujar_franja() -> void:
+	draw_rect(Rect2(0, 0, PANTALLA.x, TILE), _color(Tono.FRANJA))
+	for pieza in piezas_del_marcador():
+		if _pintar_en([pieza[0], pieza[1]], pieza[2]):
+			continue
+		match pieza[1]:
+			"corazon": draw_rect(Rect2(pieza[2] + Vector2(2, 2), Vector2(8, 8)), _color(Tono.CORAZON))
+			"cosa_vacia": draw_circle(pieza[2] + Vector2(6, 6), 4, _color(Tono.BORDE))
 
 
 # --- Cajas del nivel ---
@@ -653,8 +669,14 @@ func _letra(centro: Vector2, letra: String, tono: Tono) -> void:
 		TAMANO_LETRA - 1, _color(tono))
 
 
-## Apuntado, le sale una bandera.
+func dibujo_de_banco(celda: Vector2i) -> Array:
+	return ["banco", "apuntado" if celda == partida.banco else "libre"]
+
+
+## Sin dibujo, apuntado le sale una bandera.
 func _dibujar_banco(celda: Vector2i, apuntado: bool) -> void:
+	if _pintar_en_el_suelo(dibujo_de_banco(celda), _pies(celda)):
+		return
 	var p := Vector2(celda.x * TILE, (celda.y + 1) * TILE)
 	_caja(Rect2(p + Vector2(-4, -9), Vector2(24, 4)), Tono.TINTA)
 	_caja(Rect2(p + Vector2(-4, -16), Vector2(24, 4)), Tono.TINTA)

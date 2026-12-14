@@ -104,6 +104,8 @@ sprites/                bocetos, fuentes (.blend, .py) y PNG generados
 | Claudartist | Claudcoder | Los PNG y la ficha en estado `aprobada`. Si falta arte, el juego sigue con la caja |
 | Josem | Todos | Lo que dice al jugar lo apunta en `niveles/N<n>.md` la sesión que esté abierta |
 
+**Automensaje (opcional).** Con `/automensaje-on`, la sesión avisa ella misma al rol que toca, con una línea y la ruta, después del commit. Se activa en cada ventana, viene apagado y se quita con `/automensaje-off`. Solo es el timbre: el contenido sigue en los archivos, y lo que necesita el «sí» de Josem sigue esperándole. Si el rol no está abierto, se lo dice a Josem. La tabla de quién avisa a quién está en la skill.
+
 **El mapa y los números del juego son datos, no código.** El claudesigner puede cambiarlos sin pasar por el claudcoder; el formato lo fija el claudquitecto. Un cambio en las medidas del gimnasio lo aprueba Josem, porque afecta a todos los niveles.
 
 **Nadie edita a la vez el mismo archivo.** Se hace commit solo de lo propio, como en el §6 de la convención.
@@ -209,3 +211,5 @@ Ningún Claude puede oír si algo suena bien: el juez es el oído de Josem.
 Los cuatro roles son skills de este repo, en `.claude/skills/`, y solo existen al abrir Claude Code dentro de él:
 `/claudesigner`, `/claudquitecto`, `/claudcoder` y `/claudartist`. Las del claudquitecto y el claudcoder son
 versiones para este juego de las de seb01. Tras cambiar una, se reinician las sesiones abiertas.
+
+Hay dos más, `/automensaje-on` y `/automensaje-off` (§4), también adaptadas de las de seb01: aquí sirven para los cuatro roles.

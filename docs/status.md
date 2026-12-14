@@ -41,6 +41,7 @@ H2 (el resto del arte) está montado y revisado, con 147 pruebas: ya no quedan c
 El lanzador ya se llama `Rebe Bross.sh`.
 Josem pide dos cambios en el final: que el héroe se pare un poco antes de Brote y que Brote hable mientras se escribe cada frase.
 Están hechos y revisados, con 157 pruebas, y el paquete final está en `export/nivel1/`.
+Mejora opcional: **claudartist** dibuja el título de la portada, `docs/arte/fichas/titulo.md`, en `lista`.
 Siguiente: **Josem** oye a Brote y da el visto bueno. Después solo queda la consola, cuando llegue: `pruebas/smoke/README.md` y luego `port/README.md`.
 
 Lo que queda de la fase 1: H3 es la consola: su prueba técnica pasa delante en cuanto llegue.

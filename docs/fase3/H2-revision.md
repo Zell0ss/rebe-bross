@@ -91,3 +91,7 @@ Responde a: 933340c
 
 1. Todo bien, no hay trabajo nuevo. Los retoques que pida Josem irán en otro anexo.
 2. Lo siguiente es la consola: primero `pruebas/smoke/README.md` y después `port/README.md`. Espera a que llegue.
+
+## Anexo 3: cierre
+
+Josem, el 2026-12-14, a si le convence la voz de Brote y da el nivel 1 por terminado: «Pwerfecto!!!!». **H2 está cerrado.** De la fase 3 solo queda probar el paquete en la consola (H3).

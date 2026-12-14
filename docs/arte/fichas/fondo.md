@@ -1,9 +1,9 @@
 ---
 sprite: fondo
-estado: lista
+estado: revision
 tecnica: codigo
 tamano: 320x240
-intentos: 0             # tope: 3
+intentos: 1             # tope: 3
 ---
 Se adelanta al nivel con cajas porque no depende de él.
 
@@ -60,4 +60,10 @@ Guiño elegido por Josem el 2026-12-14: la silueta de Torrespaña, la torre de M
 - **Prueba:** en la hoja, una pantalla más, la del banco, con el Pirulí detrás; y su silueta sola en negro, a tamaño real.
 
 ## Revisión
-_(vacío)_
+**Intento 1** (claudartist, 2026-12-14). Hoja: `sprites/fondo/hoja_fondo.png`; recorrido de 66 tiles, de la balda de la cosa 2 al banco, en `hoja_fondo.gif`. Control automático: pasa.
+- **Dónde va cada capa:** con la cámara en (cx, cy), en píxeles del mapa, la fila de pantalla es `97 - 0,1·cy` para `lejos`, `41 - 0,1·cy` para `piruli` y `130 - 0,2·cy` para `cerca`. En horizontal, `lejos` y `cerca` empiezan en `-0,2·cx` y `-0,45·cx` y se repiten cada 640. Orden: cielo, `piruli`, `lejos`, `cerca`.
+- **El Pirulí:** una sola vez, en `872 - 0,2·cx`. Mide 21×110 y sale entre el cucurucho y el merengue grande. Con la velocidad 0,2 se ve durante unos 100 tiles, desde poco antes de R5 hasta pasado el banco. Las proporciones están sacadas de cuatro fotos de Torrespaña.
+- **Cabezas:** con la cámara del plan, 2 tiles más arriba, la cabeza del héroe cae casi siempre entre las filas 134 y 150 de la pantalla, y la cima más baja de las montañas está en la 129. La franja `FBD9A8` queda por encima. En la balda de la cosa 2 la cabeza cae sobre `F6B680`.
+- **Pantallas:** las tres que pide la ficha, la del banco y una quinta con la cámara abajo, en el escondite de R4. Todas, también en grises.
+- **A vigilar:** por los huecos del suelo y el escondite de R4 se ven las colinas. Si el escondite tiene que parecer una cueva, hace falta una pieza oscura de fondo, que no está en ninguna ficha.
+- **Ficheros:** `fondo_cielo.png`, `fondo_lejos.png`, `fondo_piruli.png` y `fondo_cerca.png`. Fuente: `sprites/fondo/dibujar.py`.

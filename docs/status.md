@@ -28,6 +28,10 @@ Un prototipo desechable ya acaba el nivel con las tres cosas: el mapa se puede c
 Plan y D20 aprobados por Josem.
 H1 (las reglas del nivel y el bot que lo acaba) está aprobado, con 91 pruebas.
 H2 (el nivel jugable con cajas) está revisado, con 104 pruebas, y el paquete para la consola está en `export/nivel1/`.
-Siguiente: **Josem** juega el nivel con `jugar.bat` y dice si divierte. Josem juega el nivel como muy tarde el 18 de diciembre.
+Josem lo ha jugado y lo da por bueno, sin cambios. **La fase 2 está cerrada.**
+
+**Fase 3 (gráficos, música y portada)** — abierta el 2026-12-14, rama `fase3-graficos`, plan en `docs/fase3/PLAN.md`.
+Siguiente: **Josem** aprueba el plan y D22. Después, **claudcoder** monta lo ya aprobado, y **claudesigner** escribe las fichas que faltan (la lista está en el plan, H2).
+ Josem juega el nivel como muy tarde el 18 de diciembre.
 
 Lo que queda de la fase 1: H3 es la consola: su prueba técnica pasa delante en cuanto llegue.

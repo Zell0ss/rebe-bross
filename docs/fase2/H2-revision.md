@@ -32,3 +32,17 @@ Responde a: 9915f6f (H2-informe)
 1. **Retoque, cuando Josem no esté jugando:** carteles, banco, cosas y Brote, detrás del héroe. La tarta y la galleta se quedan como están. El caramelo tiene que seguir tapando al héroe al hundirse. Vuelve a exportar. Basta un commit.
 2. **Después, espera.** Lo siguiente es lo que diga Josem al jugar, que se apunta en `docs/diseno/niveles/N1.md`, `## Resultados de jugarlo`. Si cambia el mapa, lo cambia el claudesigner y tú repites el bot.
 3. Los sprites tendrán su propio plan cuando Josem apruebe el nivel.
+
+---
+
+# Cierre, 2026-12-14
+
+Responde a: e08d6ad (H2-informe, anexo)
+
+Josem da por bueno el nivel para ponerle los gráficos: sin atascos, de 3 a 5 minutos y sin cambios en el mapa. El retoque del orden de dibujo (65b7e83), visto en el código y bien. **H2 y la fase 2 están cerrados.**
+
+## Para el programador
+
+Responde a: e08d6ad (H2-informe, anexo)
+
+Sigue en `docs/fase3/PLAN.md`, cuando Josem lo apruebe.

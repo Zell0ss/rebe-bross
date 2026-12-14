@@ -84,6 +84,8 @@ Formato: **D<n> (fecha) — decisión.** Por qué. Quién.
 
 ## Propuestas (sin aprobar)
 
+- **D22 (2026-12-14) — El arte entra por nombre de fichero:** un PNG por fotograma, y `mundo/animaciones.cfg` dice cuántos hay y a qué
+  velocidad van. Claudquitecto. Así el claudartist añade o ajusta animaciones sin tocar código, y lo que falte sale como caja.
 - **P3 (2026-12-14) — Editor web de sprites para el iPad, con el Apple Pencil.** Idea de Josem, para retocar él mismo. Se decide después del 25.
   - **Qué daría frente a una app ya hecha:** solo los 32 colores de la paleta, el sprite a tamaño real sobre un trozo de nivel y la
     animación en marcha mientras se dibuja.

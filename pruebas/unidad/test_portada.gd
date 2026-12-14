@@ -135,3 +135,22 @@ func test_el_lanzador_se_llama_como_el_juego() -> void:
 	assert_true("--main-pack \"$GAMEDIR/rebebros.pck\"" in texto)
 	assert_false("\r" in texto, "la consola no lee finales de Windows")
 	assert_false(FileAccess.file_exists("res://port/RebeBros.sh"))
+
+
+func test_el_titulo_dibujado_sustituye_a_la_letra() -> void:
+	_abre()
+	var portada: Node2D = juego.portada
+	assert_not_null(portada.titulo, "falta sprites/portada/titulo_portada.png")
+	if portada.titulo == null:
+		return
+	assert_false(portada.get_node("Titulo").visible)
+	assert_eq(portada.titulo.get_size(), Vector2(224, 64))
+	assert_eq(portada.titulo_en, Vector2(48, 27))
+
+
+func test_sin_el_dibujo_del_titulo_sale_la_letra() -> void:
+	_abre()
+	juego.nivel.sprites = Sprites.new()
+	juego.portada._poner_titulo()
+	assert_null(juego.portada.titulo)
+	assert_true(juego.portada.get_node("Titulo").visible)

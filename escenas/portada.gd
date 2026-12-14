@@ -13,8 +13,10 @@ const PERIODO := 12800.0                    # píxeles tras los que el fondo se 
 @export var suelo_y := 200.0
 @export var heroes_x := Vector2(130, 186)   # Rebeca y Josem
 @export var parpadeo_pasos := 30            # del «Pulsa B»
+@export var titulo_en := Vector2(48, 27)     # esquina del nombre dibujado
 
 var musica: AudioStreamPlayer
+var titulo: Texture2D                       # si falta, sale la letra
 var _nivel: Node2D
 var _pasos: int
 
@@ -28,8 +30,15 @@ func preparar(nivel: Node2D) -> void:
 	for etiqueta in [_titulo, _pulsa]:
 		etiqueta.add_theme_color_override("font_color", _nivel.color(Nivel.Tono.BORDE))
 		etiqueta.add_theme_color_override("font_outline_color", _nivel.color(Nivel.Tono.CONTORNO))
+	_poner_titulo()
 	musica = Nivel.voz_en_bucle(ruta_musica, musica_db)
 	add_child(musica)
+
+
+func _poner_titulo() -> void:
+	titulo = _nivel.sprites.textura("titulo", "portada")
+	_titulo.visible = titulo == null
+	queue_redraw()
 
 
 func abrir() -> void:
@@ -64,6 +73,8 @@ func _draw() -> void:
 		if textura:
 			draw_texture(textura, Nivel.esquina_apoyada(textura.get_size(), Vector2(heroes_x[i], suelo_y)))
 		i += 1
+	if titulo:
+		draw_texture(titulo, titulo_en)
 
 
 ## Un suelo sin fin, con las mismas piezas que el del nivel.

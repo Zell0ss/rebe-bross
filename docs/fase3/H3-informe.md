@@ -50,3 +50,15 @@ Ninguna.
 ## Para Josem
 
 Los ocho dibujos de H2 han pasado el filtro del claudesigner y esperan tu visto bueno en su ventana. Sin eso no puedo montarlos.
+
+## Anexo: el título dibujado (2026-12-15)
+
+Responde a: 62e70d1
+
+**Hecho.** El dibujo aprobado (`sprites/portada/titulo_portada.png`) sustituye a la letra lisa, en (48, 27). Si falta, sale la letra de antes. Dos pruebas nuevas, que fallaban antes del cambio; 159/159. Paquete de `export/nivel1/` rehecho y arrancado con `--auto` desde una carpeta vacía. Captura: `capturas/H3-titulo.png`.
+
+**Gasto.** Ninguno.
+
+**Desviaciones.** Ninguna.
+
+**Decisiones que necesito.** Ninguna.

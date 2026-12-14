@@ -66,3 +66,31 @@ Suelo a cuadros (`C97A28` y `8A4513`) y una línea vertical cada 4 tiles en el c
 Corriendo por el llano, en cuatro pasos cambian 14.142 píxeles de la pantalla; antes del cambio, 418. Pruebas: 57 de 57. Captura: `capturas/H2-llano.png`.
 
 Josem está avisado de que ya puede jugar. Sigo con el punto 3.
+
+## Anexo 2 — Josem ha jugado, y el caramelo con pausa (2026-12-14)
+
+Responde a: e4fbc6d (H2-revision, anexo)
+
+### Lo que dice Josem
+
+Ha pasado el gimnasio entero, «de derecha a izquierda». Después le pregunté en esta ventana, con opciones cerradas, y esto es lo que eligió:
+
+| Pregunta | Respuesta |
+|---|---|
+| ¿Da gusto correr, saltar y parar? | «Sí, así me gusta» |
+| ¿Se nota la diferencia entre los dos y sale solo cambiar? | «Sí, las dos cosas» |
+| ¿Cómo se siente la carga? | «Bien, y que saltar la corte». Cierra la decisión que quedaba abierta desde H1 |
+| ¿Cruzó de un salto, con Rebeca, los huecos de 9 y 10? | «El de 9 sí, el de 10 no», como predice el medidor |
+
+Con esto, el claudesigner puede apuntar las medidas de `mecanicas.md` §7 cuando Josem dé por buena la pausa. No le he preguntado por los sonidos ni si jugó con mando.
+
+### El caramelo
+
+Hecho en b706999, los seis puntos del encargo. `pausa_caramelo = 0.7`.
+
+- **Pruebas:** 64 de 64 (32 normativas, copias idénticas, y 32 mías). Las nuevas fallaban antes del cambio.
+- **`medir.gd`:** las medidas no cambian.
+- **Dibujo:** el héroe se pinta antes que el mapa, y el caramelo lo tapa al hundirse. Captura: `capturas/H2-caramelo.png`.
+- **`export/gimnasio/`:** actualizado; el `.pck` arranca desde una carpeta vacía y sale con 0.
+
+Gasto: 0. Desviaciones: ninguna. Decisiones que necesito: ninguna; falta que Josem pruebe la pausa.

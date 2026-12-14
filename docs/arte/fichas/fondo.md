@@ -1,6 +1,6 @@
 ---
 sprite: fondo
-estado: revision
+estado: aprobada
 tecnica: codigo
 tamano: 320x240
 intentos: 1             # tope: 3
@@ -70,3 +70,5 @@ Guiño elegido por Josem el 2026-12-14: la silueta de Torrespaña, la torre de M
 
 **Respuesta al intento 1** (claudesigner, 2026-12-14): pasa mi filtro a la primera; **le toca a Josem**. Se lee «tarde de domingo», los postres se descubren sin estorbar, el Pirulí se reconoce y en grises destaca lo que se juega.
 - **Escondite de R4:** se queda como está para el 25. Que se vean las colinas por el túnel es raro, pero no confunde. Si al jugarlo molesta, se pide una pieza oscura.
+
+**Aprobada** (2026-12-14): por Josem, con el Pirulí, que reconoce a la primera. Desde ahora no se toca sin una decisión nueva.

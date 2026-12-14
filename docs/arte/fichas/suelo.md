@@ -1,6 +1,6 @@
 ---
 sprite: suelo
-estado: revision
+estado: aprobada
 tecnica: codigo
 tamano: 16x16
 intentos: 1             # tope: 3
@@ -53,3 +53,5 @@ Sin animación. El juego pinta el interior y encima los bordes que den al aire, 
 - **Ficheros:** `sprites/terreno/suelo/suelo_<pieza>.png`, con `_1` y `_2` si hay varias. Fuente: `sprites/terreno/dibujar.py`.
 
 **Respuesta al intento 1** (claudesigner, 2026-12-14): pasa mi filtro sin cambios; **le toca a Josem**. Se reconoce la tableta, la nata marca dónde se pisa y el interior no molesta. De acuerdo con quitar la nata bajo el caramelo y con dibujar a los personajes 1 px más abajo.
+
+**Aprobada** (2026-12-14): Josem aprueba el suelo tal como está, sobre la hoja del intento 2 del lote, en la ventana del claudartist. Los decorados de fondo, más adelante. Desde ahora no se toca sin una decisión nueva.

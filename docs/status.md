@@ -35,6 +35,7 @@ Plan y D22 aprobados por Josem.
 H1 (héroes, croissant, terreno y fondo) está montado y revisado, con 132 pruebas. Josem lo aprueba: **H1 está cerrado**.
 Los ocho dibujos de H2 están aprobados por Josem (2026-12-14): ya se pueden montar.
 Música elegida por Josem: A en el nivel y B en la portada (`musica/LICENCIAS.md`).
-Siguiente: **claudcoder** monta los ocho dibujos de H2 (plan, tarea 5); **claudcoder** adelanta la música y la portada mientras tanto.
+La música y la portada (H3, tareas 6 y 7) están hechas y revisadas, con 139 pruebas.
+Siguiente: **claudcoder** monta los ocho dibujos de H2 (plan, tarea 5); **Josem** escucha la música y los 14 efectos y dice qué cambiar.
 
 Lo que queda de la fase 1: H3 es la consola: su prueba técnica pasa delante en cuanto llegue.

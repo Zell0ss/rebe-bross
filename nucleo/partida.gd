@@ -8,7 +8,6 @@ const ALTO := 28.0
 const PASOS_POR_SEGUNDO := 60
 const DT := 1.0 / PASOS_POR_SEGUNDO
 const MARGEN_PISAR := 6.0                   # píxeles por debajo de lo alto del croissant que aún cuentan como pisar
-const VECINAS: Array[Vector2i] = [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]
 
 var mapa: Mapa
 var heroe: int
@@ -198,7 +197,7 @@ func _romper(origen: Vector2i) -> void:
 		if celda(c.x, c.y) != Mapa.BIZCOCHO:
 			continue
 		_rotos[c] = true
-		for v in VECINAS:
+		for v in Mapa.VECINAS:
 			pendientes.append(c + v)
 	eventos.append(&"bizcocho")
 

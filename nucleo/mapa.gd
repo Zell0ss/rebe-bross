@@ -11,6 +11,15 @@ const CARAMELO := "~"
 const BIZCOCHO := "%"
 const INICIO := "R"
 const CROISSANT := "C"
+const COSA := "O"
+const BANCO := "B"
+const BROTE := "F"
+const TARTA := "T"
+const GALLETA := "G"
+const CARTELES := "0123"
+const OBJETOS := INICIO + CROISSANT + COSA + BANCO + BROTE + TARTA + GALLETA + CARTELES
+const VECINAS: Array[Vector2i] = [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]
+const NINGUNA := Vector2i(-1, -1)
 const TERRENO := AIRE + SUELO + CARAMELO + BIZCOCHO
 
 var nombre: String
@@ -18,8 +27,16 @@ var ancho: int
 var alto: int
 var inicio: Vector2i                # celda de la R
 var croissants: Array[Vector2i]     # celdas de las C
-var filas: PackedStringArray        # sin R ni C: ahí queda "."
+var carteles: Dictionary            # celda -> número, de 0 a 3
+var cosas: Array[Vector2i]          # cosas perdidas, de izquierda a derecha
+var bancos: Array[Vector2i]
+var tartas: Array[Rect2i]           # un rectángulo de celdas por pieza
+var galletas: Array[Rect2i]
+var brote := NINGUNA
+var filas: PackedStringArray        # solo terreno: donde había otra letra queda "."
 var errores: PackedStringArray      # vacío = mapa válido
+
+var _primera_linea: int             # línea del archivo donde está la fila 0
 
 
 static func desde_archivo(ruta: String) -> Mapa:
@@ -71,33 +88,86 @@ func _leer_cabecera(lineas: PackedStringArray) -> int:
 
 
 func _leer_filas(lineas: PackedStringArray, primera: int) -> void:
+	_primera_linea = primera + 1
 	alto = lineas.size() - primera
 	ancho = lineas[primera].length() if alto > 0 else 0
 	if ancho < ANCHO_MINIMO or alto < ALTO_MINIMO:
 		errores.append("el mapa mide %dx%d y el minimo es %dx%d" % [ancho, alto, ANCHO_MINIMO, ALTO_MINIMO])
-	var inicios: Array[Vector2i] = []
+	var objetos := {}                       # letra -> celdas, por filas
+	for letra in OBJETOS:
+		objetos[letra] = [] as Array[Vector2i]
 	for y in alto:
 		var linea := lineas[primera + y]
 		if linea.length() != ancho:
-			errores.append("linea %d, columna %d: la fila mide %d y la primera, %d" % [
-				primera + y + 1, mini(linea.length(), ancho) + 1, linea.length(), ancho])
+			_error(Vector2i(mini(linea.length(), ancho), y), "la fila mide %d y la primera, %d" % [linea.length(), ancho])
 		var fila := ""
 		for x in ancho:
 			var letra := linea[x] if x < linea.length() else AIRE
-			if letra == INICIO:
-				inicios.append(Vector2i(x, y))
-			elif letra == CROISSANT:
-				croissants.append(Vector2i(x, y))
+			if letra in OBJETOS:
+				objetos[letra].append(Vector2i(x, y))
 			elif not letra in TERRENO:
-				errores.append("linea %d, columna %d: simbolo desconocido «%s»" % [primera + y + 1, x + 1, letra])
+				_error(Vector2i(x, y), "simbolo desconocido «%s»" % letra)
 			fila += letra if letra in TERRENO else AIRE
 		filas.append(fila)
-	if inicios.is_empty():
+	_colocar_objetos(objetos)
+
+
+func _colocar_objetos(objetos: Dictionary) -> void:
+	if objetos[INICIO].is_empty():
 		errores.append("falta la R de inicio")
-	else:
-		inicio = inicios[0]
-	for sobra in inicios.slice(1):
-		errores.append("linea %d, columna %d: hay mas de una R" % [primera + sobra.y + 1, sobra.x + 1])
-	for c in inicios + croissants:
+	inicio = _unica(objetos[INICIO], INICIO, Vector2i.ZERO)
+	brote = _unica(objetos[BROTE], BROTE, NINGUNA)
+	croissants = objetos[CROISSANT]
+	bancos = objetos[BANCO]
+	cosas = objetos[COSA]
+	cosas.sort()                            # Vector2i se ordena por x y luego por y
+	tartas = _rectangulos(objetos[TARTA])
+	galletas = _rectangulos(objetos[GALLETA])
+	var apoyados: Array[Vector2i] = objetos[INICIO] + objetos[BROTE] + croissants + bancos
+	for numero in CARTELES:
+		for c in objetos[numero]:
+			carteles[c] = int(numero)
+			apoyados.append(c)
+	for r in galletas:
+		for x in range(r.position.x, r.end.x):
+			apoyados.append(Vector2i(x, r.end.y - 1))
+	for c in apoyados:
 		if celda(c.x, c.y + 1) != SUELO:
-			errores.append("linea %d, columna %d: debajo tiene que haber suelo (#)" % [primera + c.y + 1, c.x + 1])
+			_error(c, "debajo tiene que haber suelo (#)")
+
+
+## La primera celda, o `si_no_hay`. Las que sobran son errores.
+func _unica(celdas: Array[Vector2i], letra: String, si_no_hay: Vector2i) -> Vector2i:
+	for sobra in celdas.slice(1):
+		_error(sobra, "hay mas de una %s" % letra)
+	return si_no_hay if celdas.is_empty() else celdas[0]
+
+
+## Un rectángulo por cada grupo de celdas que se tocan por los lados o en vertical.
+func _rectangulos(celdas: Array[Vector2i]) -> Array[Rect2i]:
+	var rectangulos: Array[Rect2i] = []
+	var libres := {}
+	for c in celdas:
+		libres[c] = true
+	for primera in celdas:
+		if not libres.has(primera):
+			continue
+		var r := Rect2i(primera, Vector2i.ONE)
+		var total := 0
+		var pendientes: Array[Vector2i] = [primera]
+		while not pendientes.is_empty():
+			var c: Vector2i = pendientes.pop_back()
+			if not libres.erase(c):
+				continue
+			total += 1
+			r = r.merge(Rect2i(c, Vector2i.ONE))
+			for v in VECINAS:
+				pendientes.append(c + v)
+		if total != r.get_area():
+			_error(primera, "las letras que se tocan tienen que formar un rectangulo")
+		rectangulos.append(r)
+	return rectangulos
+
+
+func _error(c: Vector2i, texto: String) -> void:
+	errores.append("linea %d, columna %d: %s" % [_primera_linea + c.y, c.x + 1, texto])

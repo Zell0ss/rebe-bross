@@ -27,6 +27,7 @@ class_name Parametros extends Resource
 @export var velocidad_tarta := 12.0         # tiles/s
 @export var recorrido_empuje := 4.0         # tiles que se desliza la galleta con cada carga
 @export var duracion_empuje := 0.3          # s
+@export var distancia_brote := 0.5          # tiles antes de su columna a los que se llega
 
 const MAS_QUE_CERO: Array[StringName] = [
 	&"velocidad", &"tiempo_arranque", &"tiempo_frenada", &"altura_salto", &"tiempo_subida",
@@ -37,7 +38,7 @@ const MAS_QUE_CERO: Array[StringName] = [
 const CERO_O_MAS: Array[StringName] = [
 	&"altura_segundo_salto", &"corte_salto", &"coyote", &"buffer_salto", &"espera_carga",
 	&"hundimiento_caramelo", &"pausa_caramelo", &"invulnerable", &"altura_rebote", &"velocidad_croissant",
-	&"temblor_tarta",
+	&"temblor_tarta", &"distancia_brote",
 ]
 ## Tiles por segundo. A partir de aquí algo avanzaría un tile por paso y atravesaría paredes.
 const VELOCIDAD_LIMITE := 60.0

@@ -470,8 +470,10 @@ func _tocar_celdas() -> void:
 			banco = b
 			eventos.append(&"banco")
 	# Brote vale a cualquier altura, para que nadie se lo salte por encima
-	if not llegando and mapa.brote != Mapa.NINGUNA and _comparten_columna(c, _rect_celda(mapa.brote)):
-		_perder_el_control()
+	if not llegando and mapa.brote != Mapa.NINGUNA:
+		var columna := _rect_celda(mapa.brote)
+		if _comparten_columna(c, columna.grow_individual(_p.distancia_brote * Mapa.TILE, 0, _p.distancia_brote * Mapa.TILE, 0)):
+			_perder_el_control()
 	if llegando and en_suelo:
 		fin = true
 		eventos.append(&"brote")

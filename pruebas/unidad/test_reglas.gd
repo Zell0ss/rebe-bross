@@ -235,3 +235,25 @@ func test_perder_el_ultimo_corazon_llegando_devuelve_el_control() -> void:
 	assert_false(s.llegando)
 	s.paso(Entrada.de(1))
 	assert_gt(s.vel.x, 0.0)
+
+
+## Encargo H2: los dibujos son mas anchos que las cajas, asi que el heroe se para antes de Brote.
+func test_se_para_antes_de_brote_por_los_dos_lados() -> void:
+	for distancia in [0.0, 0.5]:
+		for direccion in [1, -1]:
+			var s := _partida(Partida.Heroe.REBECA, {12: "..R.......F"})
+			var p := Parametros.new()
+			p.distancia_brote = distancia
+			s = Partida.new(s.mapa, p)
+			if direccion < 0:
+				s.pos.x = 17.5 * 16
+				s._suelo_firme = s.pos
+			for i in 120:
+				s.paso(Entrada.de(direccion))
+				if s.llegando:
+					break
+			assert_true(s.llegando)
+			var borde: float = 10 * 16.0 if direccion > 0 else 11 * 16.0
+			var frente: float = s.pos.x + direccion * Partida.ANCHO / 2
+			var hueco: float = (borde - frente) * direccion
+			assert_between(hueco, distancia * 16 - 2.5, distancia * 16, "distancia %s sentido %d" % [distancia, direccion])

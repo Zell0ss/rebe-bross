@@ -121,3 +121,12 @@ func test_el_nombre_del_juego() -> void:
 	_abre()
 	assert_eq(ProjectSettings.get_setting("application/config/name"), "Rebe Bross")
 	assert_eq(juego.portada.get_node("Titulo").text, "Rebe Bross")
+
+
+## D23: el nombre del lanzador es el que sale en el menu de la consola.
+func test_el_lanzador_se_llama_como_el_juego() -> void:
+	juego.free()
+	var texto := FileAccess.get_file_as_string("res://port/Rebe Bross.sh")
+	assert_true("--main-pack \"$GAMEDIR/rebebros.pck\"" in texto)
+	assert_false("\r" in texto, "la consola no lee finales de Windows")
+	assert_false(FileAccess.file_exists("res://port/RebeBros.sh"))

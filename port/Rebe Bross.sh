@@ -1,5 +1,5 @@
 #!/bin/bash
-# Lanzador de Rebe Bros. Estructura estandar de los ports Godot 4 + Westonpack de PortMaster.
+# Lanzador de Rebe Bross. Estructura estandar de los ports Godot 4 + Westonpack de PortMaster.
 XDG_DATA_HOME=${XDG_DATA_HOME:-$HOME/.local/share}
 for controlfolder in /opt/system/Tools/PortMaster /opt/tools/PortMaster "$XDG_DATA_HOME/PortMaster" /roms/ports/PortMaster; do
   [ -d "$controlfolder" ] && break

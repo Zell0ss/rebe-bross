@@ -34,3 +34,7 @@ Responde a: 54be870
 1. Tareas 6 y 7, bien. No toques nada, salvo que Josem pida otro volumen: entonces, en los parámetros de la escena.
 2. Josem ha aprobado los ocho dibujos (`e9de553`). Sigue con la **tarea 5**, un commit por lote con sus `.import`, y **para en H2** con su informe.
 3. Después, la tarea 8. Si llega la consola, su prueba pasa delante.
+
+## Anexo: el sonido, aprobado
+
+Josem, el 2026-12-14, a si cambiaría el volumen, la música o algún efecto: «nonono, perrrfecto». Música, volúmenes y los 14 efectos se quedan como están. De H3 faltan la tarea 8 y la consola. El encargo de arriba no cambia.

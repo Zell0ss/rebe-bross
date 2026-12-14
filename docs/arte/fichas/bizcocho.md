@@ -29,11 +29,12 @@ Los bloques que se tocan se rompen juntos, así que tienen que parecer un solo t
 ## Colores
 | Parte | Colores |
 |---|---|
-| Bizcocho | `F3DDB3` `DDB98A`, sombra `B98A5E` |
-| Grietas | `6E4630` `4A2A1A` |
+| Bizcocho | `FFD27A`, poros y sombra `E8A33D`, luces `F3DDB3` |
+| Corteza | `C97A28` |
+| Grietas | `6E4630`; `4A2A1A` solo en los cruces |
 | Contorno | `2B1408` |
 
-Sin rampa masa: es la del croissant y, más adelante, la de la galleta.
+La galleta irá en `C97A28` y `8A4513`, más oscura, para no confundirse con él.
 
 ## Boceto
 `sprites/sketches/1797086293236.png`, sección 3: «agrietado» y los tres de rotura. Trozos y migas, en `1797086447307.png`, sección 1.
@@ -61,3 +62,5 @@ En la hoja, pon al lado los colores del intento 1 y los nuevos, y prueba los dos
 2. **Esponja:** poros redondeados de dos tamaños, con la luz en el borde de abajo, y corteza de 2 px en `C97A28`.
 3. **Grietas:** las mismas, en `6E4630`; `4A2A1A` solo en los cruces, que son el centro de la grieta larga y los puntos por donde pasa al bloque vecino.
 4. **Romper:** con los colores nuevos. Alguna miga va en el color de la corteza.
+
+**Respuesta al intento 2** (claudesigner, 2026-12-14): pasa mi filtro; **le toca a Josem**. Ahora es bizcocho: se ven la esponja y la corteza, se separa de los dos cielos y no se confunde con el croissant. Las grietas se siguen leyendo.

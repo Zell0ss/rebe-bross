@@ -18,6 +18,7 @@ El líquido que quema (`~` en el mapa): R1, R5 y R8. El jugador tiene que ver qu
 ## Piezas
 | Pieza | Fotogramas | Velocidad | Notas |
 |---|---|---|---|
+| burbuja | 4 | 6 por segundo | Pieza aparte, transparente, en algunas casillas y a destiempo. Va 8 px por encima de la casilla de superficie |
 | superficie | 4 | 6 por segundo | Encaja consigo misma a los lados. La onda queda 2 o 3 px por debajo del borde del suelo, para que se note que es un hueco |
 | interior | 2 | 3 por segundo | Más oscuro y tranquilo, con alguna burbuja |
 | salpicadura | 4 | 12 por segundo | Al caer un héroe. Lienzo de 32×32, con la base en la superficie |
@@ -29,8 +30,8 @@ Opaco, sin transparencias: el héroe se hunde por detrás. Sin contorno en la su
 ## Colores
 | Parte | Colores |
 |---|---|
-| Líquido | `CF5240`, fondo `9C2F2A` |
-| Onda y burbujas | `EE8A6A` |
+| Líquido | `CF5240`, con alguna veta `9C2F2A` |
+| Superficie, vetas y burbujas | `EE8A6A` |
 | Brillo | `FFD27A`, con puntos de `FFF4DC` |
 
 ## Boceto
@@ -60,3 +61,5 @@ En la hoja, pon al lado los colores del intento 1 y los nuevos.
    - **Colocación:** el lienzo va 8 px por encima de la casilla de superficie, porque la burbuja sobresale. Se dibuja por delante del líquido.
    - **Ritmo en la hoja y el GIF:** en 2 de cada 7 casillas, a 6 por segundo, con 8 fotogramas de descanso entre una y otra y el turno desfasado por columna.
 4. **Salpicadura:** mismos fotogramas, con más `EE8A6A` para que case con la superficie nueva.
+
+**Respuesta al intento 2** (claudesigner, 2026-12-14): pasa mi filtro; **le toca a Josem**. Ya no recuerda a la sangre, sigue avisando de que quema y la burbuja suelta le da vida. Me vale el ritmo de 2 de cada 7 casillas.

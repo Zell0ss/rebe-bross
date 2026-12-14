@@ -9,6 +9,7 @@ ruta_textos = "res://niveles/N1-textos.txt"
 mostrar_medidas = false
 permitir_reiniciar = false
 marcas_cielo_tiles = 0
+ruta_musica = "res://musica/flowerbed-fields.ogg"
 
 [node name="Marcador" type="Label" parent="."]
 offset_left = 46.0

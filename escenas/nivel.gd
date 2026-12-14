@@ -2,6 +2,8 @@ extends Node2D
 ## Cualquier nivel: lee botones, llama a Partida.paso() y dibuja. Las reglas están en nucleo/ (D15).
 ## Con "-- --auto" corre solo hacia la derecha y sale con 0 (hay partida y avanza) o 1.
 
+signal terminado                             # tras la pantalla final, con el nivel ya como nuevo
+
 const RUTA_PARAMETROS := "res://mundo/parametros.tres"
 const RUTA_PALETA := "res://mundo/paleta.hex"
 const RUTA_SONIDO := "res://sonidos/%s.wav"
@@ -46,11 +48,16 @@ enum Tono {
 @export var informe_fps_s := 5.0             # cada cuánto escribe los fps en el registro
 @export_group("Sonido")
 @export var voces_por_sonido := 4            # veces que puede sonar a la vez consigo mismo
+@export_group("Música")
+@export_file("*.ogg") var ruta_musica := ""   # vacío: sin música
+@export var musica_db := -10.0               # por debajo de los efectos
+@export var musica_pausa_db := -20.0
 
 var partida: Partida                        # null si hay errores
 var errores: PackedStringArray
 var voces := {}                             # evento -> AudioStreamPlayer; si falta el fichero, no está
 var textos: Textos                          # null si el nivel no tiene
+var musica: AudioStreamPlayer
 var automatico: bool
 var sprites: Sprites                        # los dibujos; lo que falte sale como caja
 var postura := Postura.new()
@@ -60,7 +67,6 @@ var _salida: Vector2                        # dónde empezó el modo automático
 var _pasos_auto: int
 var _fotogramas: int                        # desde el último informe de fps
 var _reloj_us: int
-var _base := {}                             # capa del fondo -> color con el que sigue por debajo
 var _peor_us: int
 var _previo_us: int
 var _paleta: PackedColorArray
@@ -71,6 +77,7 @@ var _frase: int
 var _pasos_final: int
 var _b_antes: bool
 var _soltar_b: bool                         # tras reiniciar, B no vale hasta que se suelte
+var _hay_que_avisar: bool                   # de que ha terminado
 var _reloj: int                             # pasos jugados, para lo que se mueve solo en el dibujo
 var _pausa_antes: bool
 var _reiniciar_antes: bool
@@ -90,6 +97,8 @@ func _ready() -> void:
 	automatico = "--auto" in OS.get_cmdline_user_args()
 	_cargar_sonidos()
 	_cargar_dibujos()
+	musica = voz_en_bucle(ruta_musica, musica_db)
+	add_child(musica)
 	cargar(ruta_mapa, load(RUTA_PARAMETROS) as Parametros, ruta_textos)
 
 
@@ -115,6 +124,47 @@ func cargar(mapa_ruta: String, parametros: Parametros, textos_ruta := "") -> voi
 		etiqueta.add_theme_color_override("font_color", _color(Tono.BORDE))
 	_escribir()
 	queue_redraw()
+
+
+## Desde la portada: el nivel entero otra vez, con su música desde el principio.
+func empezar() -> void:
+	if partida == null:
+		return
+	partida.reiniciar()
+	_empezar_de_nuevo()
+	_pausado = false
+	_soltar_b = true                        # el B que ha empezado no es un salto
+	_previo_us = 0                          # lo que ha estado parado no cuenta como fotograma lento
+	_fotogramas = 0
+	_reloj_us = 0
+	_peor_us = 0
+	musica.stop()
+	_escribir()
+	queue_redraw()
+
+
+func callar() -> void:
+	musica.stop()
+
+
+## Un reproductor de una canción que no acaba. Si falta el fichero, se queda mudo.
+static func voz_en_bucle(ruta: String, volumen_db: float) -> AudioStreamPlayer:
+	var voz := AudioStreamPlayer.new()
+	voz.volume_db = volumen_db
+	if not ruta.is_empty() and ResourceLoader.exists(ruta):
+		var cancion := load(ruta) as AudioStreamOggVorbis
+		cancion.loop = true
+		voz.stream = cancion
+	return voz
+
+
+## No se reinicia al perder los corazones; baja en pausa y se calla en el «Continuará...».
+func _sonar_musica() -> void:
+	musica.volume_db = musica_pausa_db if _pausado else musica_db
+	if partida == null or _cierre == Cierre.PANTALLA:
+		musica.stop()
+	elif not musica.playing and musica.stream and not automatico:   # sola, no la oye nadie
+		musica.play()
 
 
 func leer_entrada() -> Entrada:
@@ -212,6 +262,9 @@ func _physics_process(_delta: float) -> void:
 			_empezar_cierre()
 	_escribir()
 	queue_redraw()
+	if _hay_que_avisar:                     # al final del paso: quien escuche puede parar el nivel
+		_hay_que_avisar = false
+		terminado.emit()
 
 
 func _cargar_sonidos() -> void:
@@ -230,11 +283,6 @@ func _cargar_dibujos() -> void:
 	sprites = Sprites.desde_archivo(RUTA_ANIMACIONES)
 	for error in sprites.errores:
 		printerr("NIVEL dibujo: ", error)
-	for capa in ["lejos", "cerca"]:         # el color de la última fila sigue hasta abajo
-		var textura := sprites.textura("fondo", capa)
-		if textura:
-			var imagen := textura.get_image()
-			_base[capa] = imagen.get_pixel(0, imagen.get_height() - 1)
 
 
 func _acabar_auto() -> void:
@@ -270,6 +318,7 @@ func _seguir_cierre() -> void:
 		partida.reiniciar()
 		_empezar_de_nuevo()
 		_soltar_b = true
+		_hay_que_avisar = true
 
 
 func _final_completo() -> bool:
@@ -355,6 +404,7 @@ func _duracion(e: Dictionary) -> int:
 
 
 func _escribir() -> void:
+	_sonar_musica()
 	_marcador.visible = partida != null and _cierre != Cierre.PANTALLA
 	_frase_label.visible = partida != null and _cierre == Cierre.FRASES and not _pausado
 	_aviso.visible = partida == null or _pausado or _cierre == Cierre.PANTALLA
@@ -378,7 +428,7 @@ func _draw() -> void:
 		draw_rect(Rect2(Vector2.ZERO, PANTALLA), _color(Tono.FRANJA))
 		return
 	draw_rect(Rect2(Vector2.ZERO, PANTALLA), _color(Tono.CIELO))
-	_dibujar_fondo(camara())
+	Fondo.pintar(self, sprites, camara(), PANTALLA)
 	var origen := camara()
 	if _temblor > 0:
 		origen.x += temblor_px if _temblor % 2 == 0 else -temblor_px
@@ -405,25 +455,6 @@ func _draw() -> void:
 	_dibujar_franja()
 	if _cierre == Cierre.FRASES:
 		_caja(_frase_label.get_rect(), Tono.FRANJA)
-
-
-func _dibujar_fondo(origen: Vector2) -> void:
-	var cielo := sprites.textura("fondo", "cielo")
-	if cielo:
-		draw_texture(cielo, Vector2.ZERO)
-	var sitios := Fondo.sitios(origen)
-	var piruli := sprites.textura("fondo", "piruli")
-	if piruli:
-		draw_texture(piruli, sitios.piruli)
-	for capa in ["lejos", "cerca"]:
-		var textura := sprites.textura("fondo", capa)
-		if textura == null:
-			continue
-		for sitio in sitios[capa]:
-			draw_texture(textura, sitio)
-		var abajo: float = sitios[capa][0].y + textura.get_height()
-		if abajo < PANTALLA.y:              # por debajo sigue con su color
-			draw_rect(Rect2(0, abajo, PANTALLA.x, PANTALLA.y - abajo), _base[capa])
 
 
 ## Líneas fijas al mapa: en el gimnasio sirven para calcular distancias.
@@ -655,6 +686,10 @@ func _leer_paleta() -> PackedStringArray:
 	if _paleta.size() != Tono.TOTAL:
 		return PackedStringArray(["%s tiene %d colores y hacen falta %d" % [RUTA_PALETA, _paleta.size(), Tono.TOTAL]])
 	return PackedStringArray()
+
+
+func color(tono: Tono) -> Color:
+	return _color(tono)
 
 
 ## Sin paleta, blanco: al menos el error se puede leer.

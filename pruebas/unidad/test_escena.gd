@@ -257,7 +257,7 @@ func _textos_de(n: Node2D) -> String:
 
 
 func test_la_escena_principal_es_el_nivel_1() -> void:
-	assert_eq(ProjectSettings.get_setting("application/run/main_scene"), NIVEL)
+	assert_eq(ProjectSettings.get_setting("application/run/main_scene"), "res://escenas/juego.tscn")
 	var n := _nivel()
 	assert_eq(n.errores.size(), 0, str(n.errores))
 	assert_eq(n.partida.mapa.nombre, "La merienda perdida")

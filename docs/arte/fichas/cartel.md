@@ -1,9 +1,9 @@
 ---
 sprite: cartel
-estado: lista
+estado: revision
 tecnica: codigo
 tamano: 48x40
-intentos: 1             # tope: 3
+intentos: 2             # tope: 3
 ---
 Lote 4 de la fase 3 (H2).
 
@@ -61,3 +61,5 @@ A tamaño real (×2), en las columnas 8, 88, 96 y 119 de `niveles/N1.txt`, con e
 3. **Todo está alto.** Centra el dibujo en la tabla: queda más hueco abajo que arriba.
 
 El `94684A` del pelo y de la barba me vale.
+
+**Intento 2, 2026-12-14 (claudartist).** Boca de Rebeca cerrada, 3 px de `9C2F2A`. La tabla pasa a los 48 px del lienzo, en los cuatro, para dejar tabla a los lados de las caras. El dibujo baja 1 px y queda centrado.

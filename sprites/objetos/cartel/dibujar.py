@@ -20,7 +20,7 @@ def caja(im,x0,y0,x1,y1,col):
         for y in range(y0,y1+1):q[x,y]=(*COL[col],255)
 
 # caras de 11x11, dibujadas para este tamaño
-REBECA='...KKKKK... .KKhHHhhKK. KhHHhhhhhhK KhhffffffhK KhtttftttdK KhtwKtwKtdK KhfttfttfdK KhffffffFdK KhfRwwwRfdK KhKfFFFfKdK .KK.KKK.KK.'
+REBECA='...KKKKK... .KKhHHhhKK. KhHHhhhhhhK KhhffffffhK KhtttftttdK KhtwKtwKtdK KhfttfttfdK KhffffffFdK KhffRRRffdK KhKfFFFfKdK .KK.KKK.KK.'
 JOSEM= '...KKKKK... .KKwwfffKK. .KwfffffFK. KfhhfffhhfK KftttftttfK KttwKtwKttK KffttfttffK KhfffffffhK KhhhKKKhhdK .KhhhhhhdK. ..KKKKKKK..'
 LETRA=dict(B='####. #...# #...# ####. #...# #...# ####.',A='.###. #...# #...# ##### #...# #...# #...#')
 
@@ -39,27 +39,27 @@ def tabla():
         for x in range(22,26):
             if (x+y)%4==0 or x==22:pix(im,x,y,'P')
     # tabla: tinta, marco de chocolate y crema
-    caja(im,2,3,45,24,'K');caja(im,1,4,46,23,'K')
-    caja(im,2,4,45,23,'h');caja(im,2,23,45,23,'d');caja(im,45,4,45,23,'d')
-    caja(im,3,5,44,22,'c');caja(im,3,5,44,5,'w');caja(im,3,5,3,22,'w')
+    caja(im,1,3,46,24,'K');caja(im,0,4,47,23,'K')
+    caja(im,1,4,46,23,'h');caja(im,1,23,46,23,'d');caja(im,46,4,46,23,'d')
+    caja(im,2,5,45,22,'c');caja(im,2,5,45,5,'w');caja(im,2,5,2,22,'w')
     return im
 def salto():
-    im=tabla();boton(im,12,8,'B','d')
-    pix(im,27,7,'....#.... ...###... ..#####.. .#######. ######### ...###... ...###... ...###... ...###... ...###... ...###... ...###...','R')
+    im=tabla();boton(im,12,9,'B','d')
+    pix(im,27,8,'....#.... ...###... ..#####.. .#######. ######### ...###... ...###... ...###... ...###... ...###... ...###... ...###...','R')
     return im
 def cambio():
-    im=tabla();pix(im,3,8,REBECA);pix(im,34,8,JOSEM);boton_r1(im,18,8)
-    pix(im,15,11,'..# .## ### .## ..#','R');pix(im,29,11,'#.. ##. ### ##. #..','R')
+    im=tabla();pix(im,3,9,REBECA);pix(im,34,9,JOSEM);boton_r1(im,18,9)
+    pix(im,15,12,'..# .## ### .## ..#','R');pix(im,29,12,'#.. ##. ### ##. #..','R')
     return im
 def doble():
-    im=tabla();pix(im,3,8,REBECA);boton(im,15,8,'B','u');boton(im,27,8,'B','u')
+    im=tabla();pix(im,3,9,REBECA);boton(im,15,9,'B','u');boton(im,27,9,'B','u')
     flecha='..#.. .###. ##### .###. .###. .###.'
-    pix(im,39,7,flecha,'R');pix(im,39,15,flecha,'R')
+    pix(im,39,8,flecha,'R');pix(im,39,15,flecha,'R')
     return im
 def carga():
-    im=tabla();pix(im,4,8,JOSEM);boton(im,17,8,'A','t')
+    im=tabla();pix(im,4,9,JOSEM);boton(im,17,9,'A','t')
     # flecha gruesa
-    pix(im,30,8,'.......#..... .......##.... .......###... ############. ############# ############# ############# ############. .......###... .......##.... .......#.....','R')
+    pix(im,30,9,'.......#..... .......##.... .......###... ############. ############# ############# ############# ############. .......###... .......##.... .......#.....','R')
     return im
 CARTELES=dict(salto=(salto,8),cambio=(cambio,88),doble=(doble,96),carga=(carga,119))
 
@@ -74,7 +74,7 @@ def hoja():
     h=Image.new('RGB',(1320,1500),C('B893A4'));d=ImageDraw.Draw(h);f=ImageFont.truetype('arial.ttf',17)
     def pon(im,x,y,k=2):
         b=im.resize((im.width*k,im.height*k),0);h.paste(b,(x,y),b if b.mode=='RGBA' else None)
-    d.text((20,10),'Lote 4, carteles, intento 1. A tamaño real (x2) salvo donde se dice. Columnas 8, 88, 96 y 119',font=f,fill=INK)
+    d.text((20,10),'Lote 4, carteles, intento 2. A tamaño real (x2) salvo donde se dice. Columnas 8, 88, 96 y 119',font=f,fill=INK)
     y=40;vistas=[]
     for i,(n,(arma,col)) in enumerate(CARTELES.items()):
         s=Image.open(AQUI/f'cartel_{n}.png').convert('RGBA')

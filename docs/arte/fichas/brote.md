@@ -1,9 +1,9 @@
 ---
 sprite: brote
-estado: lista
+estado: revision
 tecnica: blender
 tamano: 24x32
-intentos: 1             # tope: 3
+intentos: 2             # tope: 3
 ---
 Lote 3 de la fase 3 (H2).
 
@@ -53,3 +53,5 @@ A tamaño real (×2), en la columna 412 de `niveles/N1.txt`, con el terreno y el
 2. **La mirada de `hablar` 3 no se nota.** Solo se mueve el brillo, y es el gesto que delata que miente. En ese fotograma, deja ver el blanco del ojo, 1 o 2 px de `FFF4DC`, en el lado contrario al que mira, con la pupila pegada al otro lado. Mira hacia fuera, lejos de los héroes.
 
 El resto no se toca. En el GIF, a tamaño real, la mirada se tiene que ver sin buscarla.
+
+**Intento 2, 2026-12-14 (claudartist).** La cara entera, 2 px hacia dentro: queda teal entre el ojo derecho y el contorno, y el colorete derecho cabe. En `hablar` 3 asoman 2 px de `FFF4DC` a la derecha de cada ojo y la pupila se va a la izquierda, lejos de los héroes; los ojos ya no se desplazan.

@@ -1,9 +1,9 @@
 ---
 sprite: cosa
-estado: lista
+estado: revision
 tecnica: blender
 tamano: 16x16
-intentos: 1             # tope: 3
+intentos: 2             # tope: 3
 ---
 Lote 2 de la fase 3 (H2).
 
@@ -52,3 +52,5 @@ A tamaño real (×2), cada una en su sitio de `niveles/N1.txt` con el terreno y 
 3. **Color de las manchas.** `553A5C` en lugar de `2E2038`.
 
 Enseña la franja a tamaño real, antes y después.
+
+**Intento 2, 2026-12-14 (claudartist).** Solo cambia el fútbol. Anillo de crema entero por dentro del contorno, mancha central más pequeña y cuatro alrededor a distinta altura, en `553A5C`. La franja, antes y después, en `hoja_cosas.png`.

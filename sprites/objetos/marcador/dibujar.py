@@ -18,11 +18,11 @@ def lienzo(mapa,x0,y0):
 # silueta de 10x9 en los dos: el contorno de tinta la deja en 12x11
 LLENO='.aaa..aaa. awwaaaaaaa awaaaaaaab aaaaaaaaab aaaaaaaabb .aaaaaabb. ..aaaabb.. ...aabb... ....bb....'
 VACIO='.mmm..mmm. mdddmmdddm mdddddddm. mddddddddm mddddddddm .mddddddm. ..mddddm.. ...mddm... ....mm....'
-HUECO='....pp.... .p......p. .......... p........p p........p .......... .p......p. ....pp....'
+HUECO='....pp.... ..p....p.. .p......p. .......... p........p p........p .......... .p......p. ..p....p.. ....pp....'      # 8 puntos de 2 px
 def piezas():
     vacio=VACIO.split();vacio[2]='mddddddddm';vacio=' '.join(vacio)
     return dict(corazon=perfilar(lienzo(LLENO,1,1),'fuera'),corazon_vacio=perfilar(lienzo(vacio,1,1),'fuera'),
-                cosa_vacia=Image.fromarray(lienzo(HUECO,1,2),'RGBA'))
+                cosa_vacia=Image.fromarray(lienzo(HUECO,1,1),'RGBA'))
 def hacer():
     mal=[]
     for n,im in piezas().items():
@@ -44,7 +44,7 @@ def hoja():
     h=Image.new('RGB',(1340,1100),C('B893A4'));d=ImageDraw.Draw(h);f=ImageFont.truetype('arial.ttf',17)
     def pon(im,x,y,k=2):
         b=im.resize((im.width*k,im.height*k),0);h.paste(b,(x,y),b if b.mode=='RGBA' else None)
-    d.text((20,10),'Lote 6, marcador, intento 1. A tamaño real (x2) salvo donde se dice. Tres, dos y un corazón; ninguna, una y tres cosas',font=f,fill=INK)
+    d.text((20,10),'Lote 6, marcador, intento 2. A tamaño real (x2) salvo donde se dice. Tres, dos y un corazón; ninguna, una y tres cosas',font=f,fill=INK)
     fondo=B.tramo(216,235,6,21);fondo=fondo.crop((0,0,320,240))
     E=[(3,0),(2,1),(1,3),(3,3)]
     y=40
@@ -55,6 +55,9 @@ def hoja():
     y+=90;d.text((20,y),'x8: corazón, vacío y hueco de cosa, sobre la franja',font=f,fill=INK);y+=24
     for i,im in enumerate(piezas().values()):
         t=Image.new('RGB',(16,16),C('2E2038'));t.paste(im,(2,2),im);pon(t,20+i*140,y,8)
+    balon=Image.open(AQUI.parent/'cosa'/'cosa_futbol.png').convert('RGBA')
+    t=Image.new('RGB',(40,20),C('2E2038'));t.paste(balon,(2,2),balon);v=piezas()['cosa_vacia'];t.paste(v,(24,4),v)
+    d.text((460,y-24),'El hueco junto al balón corregido, x2 y x8',font=f,fill=INK);pon(t,460,y);pon(t,560,y,8)
     h.crop((0,0,1340,y+150)).save(AQUI/'hoja_marcador.png')
 if __name__=='__main__':
     print('\n'.join(hacer()) or 'control: todo bien');hoja()

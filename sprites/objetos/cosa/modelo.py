@@ -15,10 +15,10 @@ def balon(sombra,base,luz):
 
 def futbol():
     balon('DDB98A','FFF4DC','FFF4DC')
-    pix(6,6,'.##. #### #### .##.','2E2038',20)                    # la mancha entera
-    pix(6,2,'#### .##.','2E2038',20)                              # trozos en el borde
-    pix(2,6,'#. ## ## #.','2E2038',20);pix(12,6,'.# ## ## .#','2E2038',20)
-    pix(4,11,'## .#','2E2038',20);pix(10,11,'## #.','2E2038',20)
+    # ninguna mancha toca el anillo de 1 px junto al contorno, y ninguna pareja queda a la misma altura
+    for mapa,x,y in(('.##. #### .##.',6,6),                       # la central
+                    ('#### .##.',6,3),('.# ## ##',11,5),('## ## #.',3,8),('.## ###',7,11)):
+        pix(x,y,mapa,'553A5C',20)
 
 def baloncesto():
     balon('C8604A','C8604A','E88A5A')

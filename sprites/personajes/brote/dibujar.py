@@ -19,10 +19,11 @@ def pix(im,x0,y0,mapa):
 HOJAS=((5,1,'.KKK.......KKK. KlllKK...KKllmK KlmmmmK.KmmmmsK .KKsssmKmsssKK. ...KKKKsKKKK... ......KmK......'),
        (4,2,'.KKKK.......KKKK. KllllKK...KKlllmK KmmmmmmK.KmmmmmsK .KKKsssmKmsssKKK. ....KKKKsKKKK....'))
 def cara(im,mirada=0,abierta=False):
-    for x in(10,16):pix(im,x+mirada,12,'.KK. KwKK KKKK .KK.')                # ojos grandes, con su punto de luz
-    pix(im,8,16,'rr');pix(im,19,16,'r')
-    if abierta:pix(im,13,17,'KKKK KrrK .KK.')
-    else:pix(im,13,17,'K..K .KK.')
+    # ojos grandes, con su punto de luz; de reojo, el blanco asoma por el lado de los héroes y la pupila se va al otro
+    for x in(8,14):pix(im,x,12,'.KK. KKww KKww .KK.' if mirada else '.KK. KwKK KKKK .KK.')
+    pix(im,7,16,'rr');pix(im,17,16,'r')
+    if abierta:pix(im,11,17,'KKKK KrrK .KK.')
+    else:pix(im,11,17,'K..K .KK.')
 
 CAPAS={}
 def capa(n):
@@ -61,7 +62,7 @@ def hoja():
     h=Image.new('RGB',(1100,1400),C('B893A4'));d=ImageDraw.Draw(h);f=ImageFont.truetype('arial.ttf',17)
     def pon(im,x,y,k=2):
         b=im.resize((im.width*k,im.height*k),0);h.paste(b,(x,y),b if b.mode=='RGBA' else None)
-    d.text((20,10),'Lote 3, Brote, intento 1. A tamaño real (x2) salvo donde se dice. En movimiento: hoja_brote.gif',font=f,fill=INK)
+    d.text((20,10),'Lote 3, Brote, intento 2. A tamaño real (x2) salvo donde se dice. En movimiento: hoja_brote.gif',font=f,fill=INK)
     d.text((20,40),'Columna 412: quieto, y la misma escena en grises',font=f,fill=INK)
     v=escena(F['quieto'][0]);pon(v,20,64);pon(B.gris(v),560,64)
     y=64+v.height*2+14;d.text((20,y),'Hablando, y sin voltear (mirando a la derecha)',font=f,fill=INK);y+=24

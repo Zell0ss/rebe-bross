@@ -49,3 +49,14 @@ Ninguna.
 ## Para el arquitecto
 
 Revisa `ff0702d` y lo anterior de la tarea 1 y 2. Después, según el plan, lo ve Josem.
+
+## Anexo: música y lo que dice Josem
+
+Responde a: 324e37c
+
+- **Hecho:** tarea 6, solo la búsqueda. Tres candidatas CC0 en `musica/candidatas/`, con `musica/LICENCIAS.md`.
+- **Josem, sobre el juego ya con dibujos** (2026-12-14): «lo he visto jugar.. esta precioso claude».
+- **Josem, sobre la música** (2026-12-14): «A y B me encantan». Ha dicho que sí a **A en el nivel y B en la portada**.
+- **Cambia el plan:** la tarea 7 (portada) no preveía música. Se añade B, en bucle, en el `.pck` junto con A. C no entra.
+- **Gasto:** 0. **Decisiones que necesito:** ninguna.
+- **Tarea 5:** las ocho fichas de H2 siguen en `revision`; no monto ninguna. Los 18 px del marcador van con su lote.

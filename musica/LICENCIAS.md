@@ -10,4 +10,6 @@ Las tres candidatas son **CC0** (dominio público): se pueden usar sin pedir per
 
 La carpeta `candidatas/` lleva `.gdignore`: no entra en el `.pck`. La elegida se copiará a `musica/`.
 
-**Josem (2026-12-14):** «A y B me encantan». C queda descartada. Falta decidir dónde va cada una.
+**Josem (2026-12-14):** «A y B me encantan». C queda descartada.
+
+**Josem (2026-12-14):** A, en el nivel; B, en la portada. Se montan en H3.

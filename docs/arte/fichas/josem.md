@@ -1,9 +1,9 @@
 ---
 sprite: josem
-estado: lista
+estado: revision
 tecnica: codigo
 tamano: 24x32
-intentos: 0             # tope: 5
+intentos: 1             # tope: 5
 ---
 Va en el mismo lote que Rebeca, el primero de todos: marcan la escala del resto.
 
@@ -59,4 +59,11 @@ La paleta no tiene gris. Si la barba se ve morada a tamaño real, no se cambia l
 - **Descartado:** el segundo candidato. En el choque empuja con la mano y parece que dice «alto».
 
 ## Revisión
-_(vacío)_
+**Intento 1** (claudartist, 2026-12-14). Hoja: `sprites/personajes/hoja_heroes.png`; en movimiento, `hoja_heroes.gif` (a x3 y algo más lento que en el juego). Control automático: pasa.
+
+- **Barba, decide Josem:** la gris se ve morada a tamaño real. En la hoja está como A, junto a la B en `6E4630` `94684A`. Los PNG llevan la A.
+- **Piel:** con los colores de la ficha queda bastante más pálida que en los bocetos, y en una calva se nota más que en Rebeca. No la he cambiado.
+- **Carga:** el chaleco cubre el hombro de delante y la manga sale de él. Con la manga sola, oscura, parecía una bola. El hombro tapa parte de la barba; la calva y las gafas se ven. En B, además de cambiar las piernas, se recoge la trasera: solo con el cambio no se notaba el paso.
+- **Choque:** puño doblado, no mano extendida, para que no diga «alto».
+- **Gafas:** la ficha no da color; van en `16343A`. El brillo de la calva, en `FFF4DC`.
+- **Ficheros:** `josem_<animación>_<n>.png`, con `carga_prep` aparte de `carga`. Lienzo de 38×36. Fuente: `josem/poses.py` y `figura.py`.

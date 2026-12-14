@@ -1,9 +1,9 @@
 ---
 sprite: rebeca
-estado: lista
+estado: revision
 tecnica: codigo
 tamano: 24x32
-intentos: 0             # tope: 5
+intentos: 1             # tope: 5
 ---
 Va en el mismo lote que Josem, el primero de todos: marcan la escala del resto.
 
@@ -54,4 +54,11 @@ Los que ya usa `sprites/personajes/rebe/dibujar.py`.
 `sprites/sketches/1797071910301.png`, fila «REBE GRANDE», confirmada por Josem el 2026-12-14. Las filas de pequeña no se usan. No hay boceto del segundo salto: se parte de la pose de salto y de la descripción de arriba.
 
 ## Revisión
-_(vacío)_
+**Intento 1** (claudartist, 2026-12-14). Hoja: `sprites/personajes/hoja_heroes.png`; en movimiento, `hoja_heroes.gif` (a x3 y algo más lento que en el juego). Control automático: pasa.
+
+- **Correr no se ha tocado.** El script comprueba que sale idéntica a la que había.
+- **Aviso sobre correr:** en los fotogramas 2 y 5 la suela llega a la última fila y pierde el contorno de abajo. Se arregla subiendo 1 px esos dos. ¿Lo hago?
+- **Siluetas:** salto, segundo salto y caída se distinguen por la bufanda y los brazos.
+- **Segundo salto:** la bufanda pasa de encima a debajo del brazo, que es el latigazo.
+- **Teal:** a tamaño real no veo que el pantalón se confunda con el chaleco de Josem, así que se queda el de la ficha.
+- **Ficheros:** `sprites/personajes/rebe/rebe_<animación>_<n>.png`. Lienzo de 38×36. Fuente: `rebe/poses.py` y `figura.py`.

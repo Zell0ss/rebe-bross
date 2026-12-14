@@ -27,6 +27,7 @@ Viabilidad del N1 respondida: se puede montar tal cual.
 Un prototipo desechable ya acaba el nivel con las tres cosas: el mapa se puede completar.
 Plan y D20 aprobados por Josem.
 H1 (las reglas del nivel y el bot que lo acaba) está aprobado, con 91 pruebas.
-Siguiente: **claudcoder**, H2 (el nivel jugable con cajas). Josem juega el nivel como muy tarde el 18 de diciembre.
+H2 (el nivel jugable con cajas) está revisado, con 104 pruebas, y el paquete para la consola está en `export/nivel1/`.
+Siguiente: **Josem** juega el nivel con `jugar.bat` y dice si divierte. Josem juega el nivel como muy tarde el 18 de diciembre.
 
 Lo que queda de la fase 1: H3 es la consola: su prueba técnica pasa delante en cuanto llegue.

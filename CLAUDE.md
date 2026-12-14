@@ -38,4 +38,32 @@ Plataformas 2D **original** protagonizado por Rebeca y Josem, para la consola «
 
 ## Comandos
 
-_(se rellenan en la fase 1: export, tests headless, copia a la SD)_
+En Git Bash, desde la raíz. Para jugar en el PC, doble clic en `jugar.bat`.
+
+```bash
+GODOT="/c/Program Files/godot/Godot_v4.7.2-stable_win64_console.exe"
+
+# Importar: tras clonar, o al añadir scripts, sonidos o imágenes
+"$GODOT" --headless --path . --import
+
+# Pruebas. Sale con 0 si pasan, pero mira también el total: GUT se salta un fichero que no compile
+"$GODOT" --headless --path . -s addons/gut/gut_cmdln.gd -gexit
+
+# Cuánto sube, cruza y embiste cada uno con los números de mundo/parametros.tres
+"$GODOT" --headless --path . -s herramientas/medir.gd
+
+# Sonidos: generarlos (después, importar) y comprobarlos
+python herramientas/sonidos.py
+python herramientas/sonidos.py --comprobar
+
+# Exportar a export/gimnasio/
+mkdir -p export/gimnasio/ports/rebebros
+"$GODOT" --headless --path . --export-pack "Consola arm64" export/gimnasio/ports/rebebros/rebebros.pck
+cp port/RebeBros.sh export/gimnasio/ports/
+
+# Comprobar el .pck desde una carpeta vacía: con el editor no se nota si falta un fichero
+PCK="$(pwd -W)/export/gimnasio/ports/rebebros/rebebros.pck"
+(cd "$(mktemp -d)" && "$GODOT" --headless --main-pack "$PCK" -- --auto)
+```
+
+La copia a la SD, con los runtimes de PortMaster, está en `pruebas/smoke/README.md`: es la misma, con `rebebros` y `RebeBros.sh`.

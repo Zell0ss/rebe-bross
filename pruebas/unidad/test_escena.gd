@@ -176,3 +176,19 @@ func test_reiniciar_no_repite_los_sonidos_del_paso_anterior() -> void:
 	Input.action_press("reiniciar")
 	_pasos(1)
 	assert_eq(_suenan(), [])
+
+
+func test_start_y_select_a_la_vez_es_salir() -> void:
+	assert_false(escena.quiere_salir())
+	Input.action_press("pausa")
+	assert_false(escena.quiere_salir())
+	Input.action_press("reiniciar")
+	assert_true(escena.quiere_salir())
+
+
+func test_en_automatico_corre_solo_y_dice_cuanto_avanza() -> void:
+	escena.automatico = true
+	_pasos(60)
+	assert_gt(escena.avance_auto(), 100.0)
+	escena.cargar("res://niveles/no_existe.txt", Parametros.new())
+	assert_eq(escena.avance_auto(), 0.0, "sin partida no avanza, y --auto sale con 1")

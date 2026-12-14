@@ -1,5 +1,6 @@
 extends Node2D
 ## El gimnasio con cajas: lee botones, llama a Partida.paso() y dibuja. Las reglas están en nucleo/ (D15).
+## Con "-- --auto" corre solo hacia la derecha y sale con 0 (hay partida y avanza) o 1.
 
 const RUTA_MAPA := "res://niveles/gimnasio.txt"
 const RUTA_PARAMETROS := "res://mundo/parametros.tres"
@@ -31,13 +32,22 @@ enum Tono {
 @export var semilla := 20261214
 @export_group("Parpadeo")
 @export var parpadeo_pasos := 4              # pasos visible y pasos invisible
+@export_group("Consola")
+@export var auto_s := 3.0                    # lo que corre con --auto
+@export var informe_fps_s := 5.0             # cada cuánto escribe los fps en el registro
 @export_group("Sonido")
 @export var voces_por_sonido := 4            # veces que puede sonar a la vez consigo mismo
 
 var partida: Partida                        # null si hay errores
 var errores: PackedStringArray
 var voces := {}                             # evento -> AudioStreamPlayer; si falta el fichero, no está
+var automatico: bool
 
+var _salida: Vector2                        # dónde empezó el modo automático
+var _pasos_auto: int
+var _fotogramas: int                        # desde el último informe de fps
+var _reloj_fps: float
+var _peor_s: float
 var _paleta: PackedColorArray
 var _pausado: bool
 var _pausa_antes: bool
@@ -56,6 +66,7 @@ var _rng := RandomNumberGenerator.new()
 
 
 func _ready() -> void:
+	automatico = "--auto" in OS.get_cmdline_user_args()
 	_cargar_sonidos()
 	cargar(RUTA_MAPA, load(RUTA_PARAMETROS) as Parametros)
 
@@ -71,6 +82,7 @@ func cargar(ruta_mapa: String, parametros: Parametros) -> void:
 		errores.append_array(parametros.errores())
 	if errores.is_empty():
 		partida = Partida.new(mapa, parametros)
+		_salida = partida.pos
 	_pausado = false
 	_empezar_de_nuevo()
 	_marcador.add_theme_color_override("font_color", _color(Tono.BORDE))
@@ -80,9 +92,21 @@ func cargar(ruta_mapa: String, parametros: Parametros) -> void:
 
 
 func leer_entrada() -> Entrada:
+	if automatico:
+		return Entrada.de(1)
 	var direccion := int(Input.is_action_pressed("derecha")) - int(Input.is_action_pressed("izquierda"))
 	return Entrada.de(direccion, Input.is_action_pressed("saltar"),
 		Input.is_action_pressed("carga"), Input.is_action_pressed("cambiar"))
+
+
+## Start+Select, como en los demás juegos de la consola.
+func quiere_salir() -> bool:
+	return Input.is_action_pressed("pausa") and Input.is_action_pressed("reiniciar")
+
+
+## Píxeles hacia la derecha desde el principio; 0 si no hay partida.
+func avance_auto() -> float:
+	return partida.pos.x - _salida.x if partida else 0.0
 
 
 ## Toca lo que tenga voz. Lo demás es silencio, no un error.
@@ -99,7 +123,26 @@ func camara() -> Vector2:
 	return (centro - PANTALLA / 2).round().clamp(Vector2.ZERO, tope)
 
 
+func _process(delta: float) -> void:
+	_fotogramas += 1
+	_reloj_fps += delta
+	_peor_s = maxf(_peor_s, delta)
+	if _reloj_fps >= informe_fps_s:
+		print("GIMNASIO fps=%.1f peor_ms=%.1f" % [_fotogramas / _reloj_fps, _peor_s * 1000])
+		_fotogramas = 0
+		_reloj_fps = 0
+		_peor_s = 0
+
+
 func _physics_process(_delta: float) -> void:
+	if quiere_salir():
+		get_tree().quit()
+		return
+	if automatico:
+		_pasos_auto += 1
+		if _pasos_auto > roundi(auto_s * Partida.PASOS_POR_SEGUNDO):
+			_acabar_auto()
+			return
 	var pausa := Input.is_action_pressed("pausa")
 	var reiniciar := Input.is_action_pressed("reiniciar")
 	var pulsa_pausa := pausa and not _pausa_antes
@@ -133,6 +176,13 @@ func _cargar_sonidos() -> void:
 		voz.max_polyphony = voces_por_sonido
 		add_child(voz)
 		voces[evento] = voz
+
+
+func _acabar_auto() -> void:
+	for error in errores:
+		printerr("GIMNASIO ", error)
+	print("GIMNASIO mapa=%s avance=%.0f" % [partida.mapa.nombre if partida else "ninguno", avance_auto()])
+	get_tree().quit(0 if avance_auto() > 0 else 1)
 
 
 func _empezar_de_nuevo() -> void:

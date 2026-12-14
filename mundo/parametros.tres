@@ -25,3 +25,7 @@ invulnerable = 1.5
 altura_rebote = 1.5
 rebote_devuelve_segundo_salto = true
 velocidad_croissant = 3.125
+temblor_tarta = 0.5
+velocidad_tarta = 12.0
+recorrido_empuje = 4.0
+duracion_empuje = 0.3

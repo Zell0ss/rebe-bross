@@ -23,15 +23,21 @@ class_name Parametros extends Resource
 @export var altura_rebote := 1.5            # tiles
 @export var rebote_devuelve_segundo_salto := true
 @export var velocidad_croissant := 3.125    # tiles/s
+@export var temblor_tarta := 0.5            # s que avisa antes de caer
+@export var velocidad_tarta := 12.0         # tiles/s
+@export var recorrido_empuje := 4.0         # tiles que se desliza la galleta con cada carga
+@export var duracion_empuje := 0.3          # s
 
 const MAS_QUE_CERO: Array[StringName] = [
 	&"velocidad", &"tiempo_arranque", &"tiempo_frenada", &"altura_salto", &"tiempo_subida",
 	&"multiplicador_caida", &"caida_maxima", &"recorrido_carga", &"duracion_carga", &"corazones",
+	&"velocidad_tarta", &"recorrido_empuje", &"duracion_empuje",
 ]
 ## Aquí el cero vale: apaga esa regla.
 const CERO_O_MAS: Array[StringName] = [
 	&"altura_segundo_salto", &"corte_salto", &"coyote", &"buffer_salto", &"espera_carga",
 	&"hundimiento_caramelo", &"pausa_caramelo", &"invulnerable", &"altura_rebote", &"velocidad_croissant",
+	&"temblor_tarta",
 ]
 ## Tiles por segundo. A partir de aquí algo avanzaría un tile por paso y atravesaría paredes.
 const VELOCIDAD_LIMITE := 60.0
@@ -53,6 +59,8 @@ func errores() -> PackedStringArray:
 		"caida_maxima": caida_maxima,
 		"velocidad_croissant": velocidad_croissant,
 		"recorrido_carga / duracion_carga": recorrido_carga / duracion_carga,
+		"velocidad_tarta": velocidad_tarta,
+		"recorrido_empuje / duracion_empuje": recorrido_empuje / duracion_empuje,
 		"altura_salto / tiempo_subida": 2 * altura_salto / tiempo_subida,
 	}
 	for nombre in velocidades:

@@ -28,7 +28,8 @@ func test_ningun_numero_puede_ser_negativo() -> void:
 
 
 func test_nada_puede_avanzar_un_tile_entero_en_un_paso() -> void:
-	for campo in ["velocidad", "caida_maxima", "velocidad_croissant", "recorrido_carga", "altura_salto", "altura_rebote"]:
+	for campo in ["velocidad", "caida_maxima", "velocidad_croissant", "recorrido_carga", "altura_salto", "altura_rebote",
+			"velocidad_tarta", "recorrido_empuje"]:
 		_comprueba_que_avisa(campo, 1000)
 
 

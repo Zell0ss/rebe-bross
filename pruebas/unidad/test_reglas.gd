@@ -137,3 +137,35 @@ func test_reiniciar_con_b_mantenido_no_salta() -> void:
 	s.reiniciar()
 	s.paso(Entrada.de(0, true))
 	assert_eq(s.eventos.size(), 0)
+
+
+## Josem sale de debajo de la tarta y salta al caramelo; la tarta cae justo donde pisó por última vez.
+func test_el_caramelo_no_devuelve_dentro_de_una_pieza() -> void:
+	var s := _partida(Partida.Heroe.JOSEM, {9: "......TTT", 10: "......TTT", 13: "#########~~~", 14: "#########~~~"})
+	s._suelo_firme = Vector2(8 * 16, SUELO)
+	s.pos = Vector2(10 * 16, SUELO - 20)
+	s.en_suelo = false
+	for i in 200:
+		s.paso(Entrada.new())
+	assert_eq(s.piezas[0].caja.end.y, SUELO, "la tarta ha caido")
+	assert_eq(s.quemandose, 0)
+	assert_false(s.piezas[0].caja.grow(-0.01).intersects(s.caja()))
+
+
+## Si a Partida le sale un campo nuevo y copia() lo olvida, esto falla.
+func test_la_copia_lleva_todo_el_estado() -> void:
+	var s := _partida(Partida.Heroe.JOSEM, {10: "......TTT", 11: "......%%%....GG", 12: "..R...%%%..C.GG", 13: "#######################~~~"})
+	for i in 400:
+		s.paso(Entrada.de(1, i % 37 < 9, i % 41 == 40, i % 97 == 96))
+		var c := s.copia()
+		for propiedad in s.get_property_list():
+			if propiedad.usage & PROPERTY_USAGE_SCRIPT_VARIABLE:
+				var mio: Variant = s.get(propiedad.name)
+				var suyo: Variant = c.get(propiedad.name)
+				if propiedad.name in ["croissants", "piezas"]:
+					mio = mio.map(inst_to_dict)
+					suyo = suyo.map(inst_to_dict)
+				if mio != suyo:
+					fail_test("paso %d: %s no se copia" % [i, propiedad.name])
+					return
+	pass_test("todo se copia")

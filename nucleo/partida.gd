@@ -7,6 +7,7 @@ const ANCHO := 12.0                         # misma caja para los dos: cambiar n
 const ALTO := 28.0
 const PASOS_POR_SEGUNDO := 60
 const DT := 1.0 / PASOS_POR_SEGUNDO
+const ROCE := 0.01                          # píxeles: solaparse menos es solo tocarse
 const MARGEN_PISAR := 6.0                   # píxeles por debajo de lo alto del croissant que aún cuentan como pisar
 
 var mapa: Mapa
@@ -21,6 +22,7 @@ var corazones: int
 var invulnerable: int                       # pasos que quedan
 var quemandose: int                         # pasos que quedan hundido en el caramelo; 0 si no lo está
 var croissants: Array[Croissant]
+var piezas: Array[Pieza]                    # tartas y galletas
 var eventos: Array[StringName]              # lo ocurrido en el último paso
 
 var _p: Parametros
@@ -52,13 +54,52 @@ func reiniciar() -> void:
 	_rotos.clear()
 	_espera_carga = 0
 	_cambio_pendiente = false
-	_suelo_firme = _pies_en(mapa.inicio)
-	_colocar_en_suelo_firme()
 	croissants.clear()
 	for c in mapa.croissants:
 		var nuevo := Croissant.new()
 		nuevo.pos = _pies_en(c)
 		croissants.append(nuevo)
+	piezas.clear()
+	for r in mapa.tartas:
+		piezas.append(Pieza.nueva(Pieza.Tipo.TARTA, r))
+	for r in mapa.galletas:
+		piezas.append(Pieza.nueva(Pieza.Tipo.GALLETA, r))
+	_suelo_firme = _pies_en(mapa.inicio)
+	_colocar_en_suelo_firme()
+
+
+## Otra partida en el mismo punto. Solo comparten el mapa y los parámetros, que no cambian.
+func copia() -> Partida:
+	var s := Partida.new(mapa, _p)
+	s.heroe = heroe
+	s.pos = pos
+	s.vel = vel
+	s.mirando = mirando
+	s.en_suelo = en_suelo
+	s.cargando = cargando
+	s.segundo_gastado = segundo_gastado
+	s.corazones = corazones
+	s.invulnerable = invulnerable
+	s.quemandose = quemandose
+	s.croissants.clear()
+	for c in croissants:
+		s.croissants.append(c.copia())
+	s.piezas.clear()
+	for z in piezas:
+		s.piezas.append(z.copia())
+	s.eventos = eventos.duplicate()
+	s._rotos = _rotos.duplicate()
+	s._suelo_firme = _suelo_firme
+	s._salto_cortable = _salto_cortable
+	s._cambio_pendiente = _cambio_pendiente
+	s._carga_restante = _carga_restante
+	s._coyote = _coyote
+	s._buffer = _buffer
+	s._espera_carga = _espera_carga
+	s._saltar_antes = _saltar_antes
+	s._carga_antes = _carga_antes
+	s._cambiar_antes = _cambiar_antes
+	return s
 
 
 ## Como Mapa.celda, pero "." donde el bizcocho ya se rompió.
@@ -95,6 +136,7 @@ func paso(e: Entrada) -> void:              # 1/60 s
 	var embiste := cargando
 	_mover_x(e.direccion)
 	_mover_y()
+	_mover_piezas()
 	_mover_croissants()
 	_tocar_croissants(embiste, pies_antes)
 	if _en_caramelo():
@@ -186,6 +228,12 @@ func _choca_de_lado(sentido: int) -> bool:
 		choca = choca or _solida(columna, y)
 	if choca:
 		pos.x = columna * Mapa.TILE - ANCHO / 2 if sentido > 0 else (columna + 1) * Mapa.TILE + ANCHO / 2
+	for z in piezas:
+		if _toca_al_heroe(z):
+			choca = true
+			pos.x = z.caja.position.x - ANCHO / 2 if sentido > 0 else z.caja.end.x + ANCHO / 2
+			if cargando:
+				_empujar(z)
 	return choca
 
 
@@ -216,20 +264,169 @@ func _mover_y() -> void:
 		if _solida_en_fila(techo):
 			pos.y = (techo + 1) * Mapa.TILE + ALTO
 			vel.y = 0
+		for z in piezas:
+			if _toca_al_heroe(z):
+				pos.y = z.caja.end.y + ALTO
+				vel.y = 0
 	else:
 		var suelo := _primera(pos.y)
 		if _solida_en_fila(suelo):
 			pos.y = suelo * Mapa.TILE
-			vel.y = 0
 			en_suelo = true
-			segundo_gastado = false
-			_salto_cortable = false
+		en_suelo = _subir_a_la_pieza() or en_suelo
 	if en_suelo:
+		vel.y = 0
+		segundo_gastado = false
+		_salto_cortable = false
 		_coyote = _pasos(_p.coyote)
 	else:
 		if not estaba_en_suelo:
 			_coyote = maxi(_coyote - 1, 0)
 		_acabar_carga()
+
+
+# --- Piezas ---
+
+func _toca_al_heroe(z: Pieza) -> bool:
+	return z.caja.grow(-ROCE).intersects(caja())
+
+
+## Si el héroe está metido en una pieza, lo deja de pie encima.
+func _subir_a_la_pieza() -> bool:
+	var sube := false
+	for z in piezas:
+		if _toca_al_heroe(z):
+			pos.y = z.caja.position.y
+			sube = true
+	return sube
+
+
+func _mover_piezas() -> void:
+	for z in piezas:
+		if z.tipo == Pieza.Tipo.TARTA:
+			_mover_tarta(z)
+		elif z.estado == Pieza.Estado.DESLIZA:
+			_deslizar(z)
+
+
+func _mover_tarta(z: Pieza) -> void:
+	if z.estado != Pieza.Estado.CAE and _ocupado(_franja_debajo(z), z):
+		z.estado = Pieza.Estado.QUIETA
+		return
+	if z.estado == Pieza.Estado.QUIETA:
+		z.estado = Pieza.Estado.TIEMBLA
+		z.pasos = _pasos(_p.temblor_tarta)
+		eventos.append(&"tarta_tiembla")
+		return
+	z.pasos = maxi(z.pasos - 1, 0)
+	if z.pasos > 0 or _heroe_debajo(z):
+		return
+	z.estado = Pieza.Estado.CAE
+	_bajar_tarta(z)
+
+
+## Baja hasta lo primero sólido que haya en sus columnas. Quien esté encima baja con ella.
+func _bajar_tarta(z: Pieza) -> void:
+	var lleva_al_heroe := en_suelo and absf(pos.y - z.caja.position.y) <= ROCE and _comparten_columna(z.caja, caja())
+	var abajo := z.caja.end.y
+	var llega := abajo + _p.velocidad_tarta * Mapa.TILE * DT
+	var apoyada := false
+	var fila := _ultima(abajo) + 1          # la primera que aún no ocupa
+	if fila * Mapa.TILE <= llega and _ocupado_por_tiles(Rect2(z.caja.position.x, fila * Mapa.TILE, z.caja.size.x, 1)):
+		llega = fila * Mapa.TILE
+		apoyada = true
+	for otra in piezas:
+		var techo := otra.caja.position.y
+		if otra != z and _comparten_columna(otra.caja, z.caja) and techo >= abajo - ROCE and techo <= llega:
+			llega = techo
+			apoyada = otra.estado != Pieza.Estado.CAE
+	z.caja.position.y = llega - z.caja.size.y
+	if apoyada:
+		z.estado = Pieza.Estado.QUIETA
+		eventos.append(&"tarta_cae")
+	if lleva_al_heroe:
+		var antes := pos.y
+		pos.y = z.caja.position.y
+		if _ocupado(caja(), z):             # también pisaba otra cosa, que lo sujeta
+			pos.y = antes
+
+
+## Comparte alguna columna, está más abajo y en esa columna no hay nada sólido entre los dos.
+func _heroe_debajo(z: Pieza) -> bool:
+	var c := caja()
+	if not _comparten_columna(z.caja, c) or c.position.y < z.caja.end.y - ROCE:
+		return false
+	var hueco := c.position.y - z.caja.end.y
+	if hueco <= ROCE:
+		return true
+	var izquierda := maxf(c.position.x, z.caja.position.x)
+	var derecha := minf(c.end.x, z.caja.end.x)
+	for x in range(_primera(izquierda), _ultima(derecha) + 1):
+		var desde := maxf(izquierda, x * Mapa.TILE)
+		var hasta := minf(derecha, (x + 1) * Mapa.TILE)
+		if not _ocupado(Rect2(desde, z.caja.end.y, hasta - desde, hueco), z):
+			return true
+	return false
+
+
+## La carga desliza la galleta que esté quieta. Acaba en un tile entero aunque la última vez la parase el héroe.
+func _empujar(z: Pieza) -> void:
+	if z.tipo != Pieza.Tipo.GALLETA or z.estado != Pieza.Estado.QUIETA:
+		return
+	z.estado = Pieza.Estado.DESLIZA
+	z.destino = roundf(z.caja.position.x / Mapa.TILE + mirando * _p.recorrido_empuje) * Mapa.TILE
+	eventos.append(&"empuje")
+
+
+## Avanza hasta su destino. Se para antes ante algo sólido, donde se acaba el suelo o al tocar al héroe.
+func _deslizar(z: Pieza) -> void:
+	var antes := z.caja.position.x
+	var sentido := signf(z.destino - antes)
+	var llega := move_toward(antes, z.destino, _p.recorrido_empuje * Mapa.TILE / _p.duracion_empuje * DT)
+	var para := llega == z.destino
+	var ancho := z.caja.size.x
+	# La columna en la que entra el borde delantero
+	var columna := _ultima(llega + ancho) if sentido > 0 else _primera(llega)
+	var entra := Rect2(columna * Mapa.TILE, z.caja.position.y, Mapa.TILE, z.caja.size.y)
+	var pisa := Rect2(entra.position.x, z.caja.end.y, Mapa.TILE, 1)
+	if _ocupado_por_tiles(entra) or not _ocupado(pisa, z):
+		llega = entra.position.x - ancho if sentido > 0 else entra.end.x
+		para = true
+	var obstaculos: Array[Rect2] = [caja()]
+	for otra in piezas:
+		if otra != z:
+			obstaculos.append(otra.caja)
+	for o in obstaculos:
+		if o.grow(-ROCE).intersects(Rect2(llega, z.caja.position.y, ancho, z.caja.size.y)):
+			llega = o.position.x - ancho if sentido > 0 else o.end.x
+			para = true
+	z.caja.position.x = llega
+	if para:
+		z.estado = Pieza.Estado.QUIETA
+
+
+func _franja_debajo(z: Pieza) -> Rect2:
+	return Rect2(z.caja.position.x, z.caja.end.y, z.caja.size.x, 1)
+
+
+func _comparten_columna(a: Rect2, b: Rect2) -> bool:
+	return a.position.x < b.end.x - ROCE and b.position.x < a.end.x - ROCE
+
+
+## ¿Hay algo sólido, tile o pieza, dentro de `r`? `salvo` no cuenta.
+func _ocupado(r: Rect2, salvo: Pieza) -> bool:
+	for z in piezas:
+		if z != salvo and z.caja.grow(-ROCE).intersects(r):
+			return true
+	return _ocupado_por_tiles(r)
+
+
+func _ocupado_por_tiles(r: Rect2) -> bool:
+	for y in range(_primera(r.position.y + ROCE), _ultima(r.end.y - ROCE) + 1):
+		for x in range(_primera(r.position.x + ROCE), _ultima(r.end.x - ROCE) + 1):
+			if _solida(x, y):
+				return true
+	return false
 
 
 # --- Croissants y daño ---
@@ -287,8 +484,9 @@ func _quemarse() -> void:
 		_salir_del_caramelo()
 
 
-## Solo se mueven los croissants. El parpadeo no descuenta: empieza a contar al volver.
+## El héroe no, pero lo demás sigue moviéndose. El parpadeo no descuenta: empieza a contar al volver.
 func _seguir_hundido() -> void:
+	_mover_piezas()
 	_mover_croissants()
 	quemandose -= 1
 	if quemandose == 0:
@@ -318,6 +516,7 @@ func _perder_corazon() -> void:
 
 func _colocar_en_suelo_firme() -> void:
 	pos = _suelo_firme
+	_subir_a_la_pieza()                     # ha podido caer una tarta justo ahí
 	vel = Vector2.ZERO
 	en_suelo = true
 	cargando = false

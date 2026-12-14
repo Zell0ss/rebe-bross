@@ -18,6 +18,7 @@ const TILE := Mapa.TILE
 const ERRORES_A_LA_VISTA := 6
 const FIN_SIN_TEXTOS := "FIN"
 const TAMANO_LETRA := 10
+const COSAS: Array[String] = ["futbol", "baloncesto", "consola"]   # de izquierda a derecha en el mapa
 const PIEZA_GRANDE := {Pieza.Tipo.TARTA: 64.0, Pieza.Tipo.GALLETA: 48.0}   # ancho desde el que es la grande
 
 enum Cierre { NO, FRASES, PANTALLA }        # qué se ve al llegar a Brote
@@ -586,6 +587,8 @@ func _dibujar_objetos() -> void:
 		if not partida.cogidas[i]:
 			var centro := Vector2(m.cosas[i] * TILE) + Vector2.ONE * TILE / 2
 			centro.y += roundf(sin(_reloj * 0.08) * 1.5)
+			if i < COSAS.size() and _pintar_en(["cosa", COSAS[i]], centro - Vector2.ONE * TILE / 2):
+				continue
 			draw_circle(centro, 7, _color(Tono.CONTORNO))
 			draw_circle(centro, 6, _color(Tono.BORDE))
 			draw_circle(centro, 4, _color(Tono.COSA))

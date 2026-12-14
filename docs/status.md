@@ -20,4 +20,5 @@ H1 (las reglas) está aprobado, con 38 pruebas.
 H2 (la sala jugable) está aprobado, y el export para la consola está preparado y probado en el PC.
 Josem ha jugado la sala y solo pide que el caramelo tarde más en devolverte. Ya está hecho y revisado, con 64 pruebas.
 El movimiento, el cambio de héroe y la carga le gustan como están (`docs/fase1/H2-informe.md`, anexo 2).
-Siguiente: **Josem** prueba la pausa del caramelo, como muy tarde el 17 de diciembre, para fijar las medidas. H3 es la consola: su prueba técnica pasa delante en cuanto llegue.
+Josem aprueba también la pausa: **H2 está cerrado y las medidas, fijadas**.
+Siguiente: **claudesigner** apunta las medidas en `docs/diseno/mecanicas.md` §7 y hace el mapa del nivel 1. H3 es la consola: su prueba técnica pasa delante en cuanto llegue.

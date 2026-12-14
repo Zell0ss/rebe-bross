@@ -76,3 +76,18 @@ Responde a: 3febc3f (H2-informe, anexo 2)
 Responde a: 3febc3f (H2-informe, anexo 2)
 
 Nada que corregir. Espera: lo siguiente es lo que diga Josem de la pausa (si pide otra cifra, solo el `.tres`) o el `log.txt` de la consola.
+
+---
+
+# Cierre, 2026-12-14
+
+Responde a: cdb0058 (H2-informe, anexo 3)
+
+Josem ha probado la pausa y lo aprueba: «probado y aprobado». **H2 está cerrado y las medidas, fijadas.** Desde ahora,
+un cambio en los números de movimiento lo aprueba Josem, porque afecta a todos los mapas.
+
+## Para el programador
+
+Responde a: cdb0058 (H2-informe, anexo 3)
+
+Nada que hacer. De la fase 1 solo queda H3: el `log.txt` de la prueba técnica, cuando llegue la consola.

@@ -18,5 +18,6 @@ La viabilidad de mecánicas y retos está respondida.
 
 H1 (las reglas) está aprobado, con 38 pruebas.
 H2 (la sala jugable) está aprobado, y el export para la consola está preparado y probado en el PC.
-Josem ha jugado la sala y solo pide que el caramelo tarde más en devolverte. Encargado en el anexo de `docs/fase1/H2-revision.md`.
-Siguiente: **claudcoder** lo hace y **Josem** lo prueba, como muy tarde el 17 de diciembre, para fijar las medidas. H3 es la consola: su prueba técnica pasa delante en cuanto llegue.
+Josem ha jugado la sala y solo pide que el caramelo tarde más en devolverte. Ya está hecho y revisado, con 64 pruebas.
+El movimiento, el cambio de héroe y la carga le gustan como están (`docs/fase1/H2-informe.md`, anexo 2).
+Siguiente: **Josem** prueba la pausa del caramelo, como muy tarde el 17 de diciembre, para fijar las medidas. H3 es la consola: su prueba técnica pasa delante en cuanto llegue.

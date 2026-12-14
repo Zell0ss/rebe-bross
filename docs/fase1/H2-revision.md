@@ -57,3 +57,22 @@ Responde a: 78cf88a (retoque de H3, visto)
 4. **Pruebas:** copia `normativas/test_partida.gd` a `pruebas/unidad/`. Añade a `test_reglas.gd` la caída parpadeando (espera y no quita corazón) y `pausa_caramelo = 0`.
 5. Pasa `medir.gd`: las medidas no deben cambiar. Vuelve a exportar `export/gimnasio/`.
 6. Resultado en un anexo de `H2-informe.md`, con captura del héroe a medio hundir. Avisa a Josem de que ya puede probarlo; no hace falta que espere a mi revisión. Si pide más o menos pausa, cambia solo el `.tres` y apúntalo.
+
+---
+
+# Anexo 2, 2026-12-14: la pausa del caramelo
+
+Responde a: 3febc3f (H2-informe, anexo 2)
+
+**Aprobado, sin hallazgos.** H2 se cierra cuando Josem dé por buena la pausa.
+
+- 64 de 64 pruebas en una copia limpia; las normativas son copias idénticas y `medir.gd` da lo mismo que antes.
+- Revisado el cambio en `Partida` y en la escena contra los seis puntos del encargo: están todos.
+- El `.pck` de `export/gimnasio/` lleva el número nuevo y arranca desde una carpeta vacía.
+- Sin comprobar: cómo se siente la pausa. Eso es de Josem.
+
+## Para el programador
+
+Responde a: 3febc3f (H2-informe, anexo 2)
+
+Nada que corregir. Espera: lo siguiente es lo que diga Josem de la pausa (si pide otra cifra, solo el `.tres`) o el `log.txt` de la consola.

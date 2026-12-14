@@ -22,4 +22,9 @@ El movimiento, el cambio de héroe y la carga le gustan como están (`docs/fase1
 Josem aprueba también la pausa: **H2 está cerrado y las medidas, fijadas**.
 Medidas apuntadas (D18) y nivel 1 en papel: `niveles/N1.txt` y `docs/diseno/niveles/N1.md`.
 Viabilidad del N1 respondida: se puede montar tal cual.
-Siguiente: **Josem** dice si se abre la fase 2 (el nivel 1 con cajas); después, el plan del **claudquitecto**. H3 es la consola: su prueba técnica pasa delante en cuanto llegue.
+
+**Fase 2 (el nivel 1 con cajas)** — abierta el 2026-12-14, rama `fase2-nivel1`, plan en `docs/fase2/PLAN.md`.
+Un prototipo desechable ya acaba el nivel con las tres cosas: el mapa se puede completar.
+Siguiente: **Josem** aprueba el plan y D20; después, **claudcoder**. Josem juega el nivel como muy tarde el 18 de diciembre.
+
+Lo que queda de la fase 1: H3 es la consola: su prueba técnica pasa delante en cuanto llegue.

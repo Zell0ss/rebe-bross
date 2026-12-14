@@ -1,0 +1,67 @@
+; N1 entero, con las tres cosas. Columnas y filas de los pies, como en niveles/N1.txt.
+ir 13 16
+ir 30 16
+ir 42 16
+ir 62 16
+ir 80 16
+ir 98 16        ; R3: al pie de la pared
+rebeca
+ir 105 12
+ir 120 16
+josem
+cargar d        ; el bizcocho suelto
+ir 138 19       ; hoyo de R4
+cargar i        ; abre el escondite
+ir 132 19       ; cosa 1
+ir 138 19
+ir 148 16
+cargar d        ; muro de R4
+ir 160 16
+rebeca
+ir 168 12
+ir 173 8        ; cosa 2
+ir 180 16
+ir 197 16
+ir 214 16       ; rio de R5
+ir 220 16       ; banco
+josem
+ir 229 16
+cargar d        ; tarta de muestra
+ir 236 16
+ir 246 16
+cargar d        ; la grande
+ir 246 16
+esperar 90
+rebeca
+ir 250 14
+ir 255 10       ; R6
+ir 270 16
+josem
+ir 272 16
+cargar d        ; galleta de muestra
+esperar 30
+ir 290 16
+ir 296 17       ; carril
+cargar d
+ir 300 17
+cargar d
+ir 304 17
+cargar d
+rebeca
+ir 311 14
+ir 315 10       ; R7
+ir 318 6
+josem
+cargar d
+ir 322 6        ; cosa 3
+ir 340 16
+rebeca
+ir 352 16
+ir 365 16       ; rio 1 de R8
+josem
+ir 379 16
+cargar d
+ir 388 16
+rebeca
+ir 404 16       ; rio 2
+ir 412 16       ; Brote

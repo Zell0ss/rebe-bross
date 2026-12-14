@@ -1,0 +1,14 @@
+; Textos del nivel 1, aprobados por Josem el 2026-12-14 (docs/diseno/niveles/N1.md).
+; Ninguna frase pasa de 30 letras. «cosas n» es la frase segun las cosas perdidas que se lleven.
+frase: ¡Rebeca! ¡Josem! ¿Ya aquí?
+frase: ¿Los sobrinos? Se han ido.
+frase: Merendaron y tan contentos.
+frase: Digo... ¡muy asustados!
+frase: Se los llevó una cebolla.
+frase: Eso. Una cebolla. Malísima.
+cosas 0: Por cierto, perdieron cosas.
+cosas 1: Aún les faltan cosas, ¿eh?
+cosas 2: Aún les faltan cosas, ¿eh?
+cosas 3: ¡Y lleváis todas sus cosas!
+final: Continuará...
+final: ...en Reyes

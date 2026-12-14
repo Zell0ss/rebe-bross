@@ -78,7 +78,9 @@ Formato: **D<n> (fecha) — decisión.** Por qué. Quién.
 
 ## Propuestas (sin aprobar)
 
-_(ninguna)_
+- **D20 (2026-12-14) — La tarta y la galleta, una misma pieza: un rectángulo sólido que se mueve en píxeles, fuera de la cuadrícula.**
+  Claudquitecto. En el mapa, las letras que se tocan forman una pieza y tienen que ser un rectángulo. Moverlas de tile en tile
+  sería más simple, pero se verían a saltos. El nivel se da por completable cuando un bot lo acaba y una prueba repite su partida.
 
 ## Pendientes
 

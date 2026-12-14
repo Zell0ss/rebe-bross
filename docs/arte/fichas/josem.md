@@ -1,6 +1,6 @@
 ---
 sprite: josem
-estado: revision
+estado: lista
 tecnica: codigo
 tamano: 24x32
 intentos: 2             # tope: 5
@@ -96,3 +96,10 @@ Los PNG llevan la piel nueva y la barba C, a la espera de que Josem elija. Se ca
 - **Piel:** recomiendo la nueva.
 - **Barba:** recomiendo la B por legible. En la C, la barbilla canosa se funde con la camiseta, del mismo beige.
 - **Único reparo, menor:** las cejas, altas y planas, le dan cara de resignado, y en los bocetos va decidido. Bajarlas 1 px e inclinarlas en la carga lo arreglaría. Solo si Josem lo quiere.
+
+**Lo que dice Josem del intento 2** (2026-12-14): barba B; las gafas, más cerca del borde derecho de la cara, porque «están muy al centro, muy picassiano»; y las cejas, quizá también. Vuelve a `lista`:
+1. **Cara girada hacia donde mira.** Ahora quedan 2 px de piel a la derecha de las gafas y parece que la cara va de frente en una cabeza de lado. Mueve gafas y ojos 2 px a la derecha, hasta que la lente delantera toque el contorno, como en Rebeca y en los bocetos. Cejas, nariz, bigote y boca se mueven con ellas, y la patilla de la gafa se alarga hasta la oreja. La barba llega al borde delantero, sin la muesca de piel de ahora. En todas las poses, también en la carga y el choque.
+2. **Cejas.** 1 px más abajo, y en la carga y la preparación, inclinadas hacia la nariz. Gesto decidido, no enfadado. Josem ha dicho «quizá»: enseña quieto y carga con las cejas de ahora y con las nuevas, para que elija.
+3. **Barba B** en todos los PNG. La C queda descartada.
+
+Nada más: cuerpo, hombro y piernas se quedan como están. La piel nueva sigue pendiente del «sí» de Josem; mientras tanto, mantenla en la hoja.

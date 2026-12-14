@@ -94,3 +94,22 @@ Hecho en b706999, los seis puntos del encargo. `pausa_caramelo = 0.7`.
 - **`export/gimnasio/`:** actualizado; el `.pck` arranca desde una carpeta vacía y sale con 0.
 
 Gasto: 0. Desviaciones: ninguna. Decisiones que necesito: ninguna; falta que Josem pruebe la pausa.
+
+## Anexo 3 — Josem da por buena la pausa (2026-12-14)
+
+Responde a: a958cff (H2-revision, anexo 2)
+
+Josem la ha probado y dice, en esta ventana: «perfecta la caida en el caramelo». `pausa_caramelo` se queda en 0,7.
+
+No queda ningún cambio pedido por Josem, así que, según el anexo 2 de la revisión, H2 se puede cerrar y el claudesigner puede apuntar las medidas en `mecanicas.md` §7. Son las de `medir.gd` con los números actuales de `mundo/parametros.tres`:
+
+| Medida | Josem | Rebeca |
+|---|---|---|
+| Altura máxima que sube | 3 tiles | 5 tiles |
+| Hueco máximo con margen | 5 | 9 |
+| Hueco justísimo (4 pasos para despegar) | 6 | 10 |
+| Recorrido de la carga | 4 tiles | no tiene |
+
+Josem cruzó el de 9 con Rebeca y el de 10 no. Sobre los sonidos no ha dicho nada; siguen siendo provisionales.
+
+Gasto: 0. Decisiones que necesito: ninguna.

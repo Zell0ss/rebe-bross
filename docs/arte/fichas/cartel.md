@@ -1,9 +1,9 @@
 ---
 sprite: cartel
-estado: lista
+estado: revision
 tecnica: codigo
 tamano: 48x40
-intentos: 0             # tope: 3
+intentos: 1             # tope: 3
 ---
 Lote 4 de la fase 3 (H2).
 
@@ -50,4 +50,7 @@ No hay. La disposición de ahora, con cajas, está en `docs/fase2/capturas/H2-ca
 A tamaño real (×2), en las columnas 8, 88, 96 y 119 de `niveles/N1.txt`, con el terreno y el fondo aprobados y un héroe pasando por delante. Se mira sin explicar nada: si hay que contar qué significa, no vale.
 
 ## Revisión
-_(vacío)_
+**Intento 1, 2026-12-14 (claudartist).** Hoja: `sprites/objetos/cartel/hoja_cartel.png`. Fuente: `sprites/objetos/cartel/dibujar.py`. Pasa el control: 48×40, paleta, palo en la penúltima fila.
+
+- Caben caras y flechas en los cuatro. En `doble`, la flecha de dos tramos va a la derecha de las dos B.
+- En las caras he usado `94684A` para el brillo del pelo y de la barba, además de los colores de la ficha.

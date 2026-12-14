@@ -86,6 +86,11 @@ Formato: **D<n> (fecha) — decisión.** Por qué. Quién.
 - **D23 (2026-12-14) — El juego se llama «Rebe Bross»,** con dos eses, como la carpeta del proyecto. Josem. El lanzador pasa a
   llamarse `Rebe Bross.sh`, porque su nombre sale en el menú de la consola. La carpeta interna `rebebros` no cambia: no se ve.
 
+- **D24 (2026-12-15) — Tres niveles para Reyes, y la cebolla se diseña primero.** Josem, a propuesta del claudesigner. El 1 es el del 25;
+  el 2 estrena el paraguas, el hojaldre que se rompe y el donut; el 3 es la cebolla con el final. Con tres semanas y fiestas en medio,
+  un nivel menos da tiempo a que la pelea y el final salgan bien. Si sobra tiempo, el del cupcake entra en medio.
+  - Los sobrinos son dos, de 9 y 11 años, muy deportistas. Su dibujo lo hace Josem (D13).
+
 ## Propuestas (sin aprobar)
 
 - **P3 (2026-12-14) — Editor web de sprites para el iPad, con el Apple Pencil.** Idea de Josem, para retocar él mismo. Se decide después del 25.

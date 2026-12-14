@@ -9,3 +9,5 @@ Las tres candidatas son **CC0** (dominio público): se pueden usar sin pedir per
 | `C-junkala-stage1.ogg` | Chiptune Adventures, 1. Stage 1 | Juhani Junkala (SubspaceAudio) | https://opengameart.org/content/4-chiptunes-adventure | 0:41 |
 
 La carpeta `candidatas/` lleva `.gdignore`: no entra en el `.pck`. La elegida se copiará a `musica/`.
+
+**Josem (2026-12-14):** «A y B me encantan». C queda descartada. Falta decidir dónde va cada una.

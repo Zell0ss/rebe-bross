@@ -19,6 +19,7 @@ recorrido_carga = 4.0
 duracion_carga = 0.22
 espera_carga = 0.3
 hundimiento_caramelo = 0.5
+pausa_caramelo = 0.7
 corazones = 3
 invulnerable = 1.5
 altura_rebote = 1.5

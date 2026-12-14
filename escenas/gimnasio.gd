@@ -60,6 +60,7 @@ var _largo_salto: float
 var _temblor: int                           # pasos que quedan
 var _migas: Array[Dictionary] = []          # {pos, vel}
 var _migas_quedan: int
+var _pausa_caramelo: int                    # pasos que dura el hundimiento en curso
 var _rng := RandomNumberGenerator.new()
 
 @onready var _marcador: Label = $Marcador
@@ -98,6 +99,13 @@ func leer_entrada() -> Entrada:
 	var direccion := int(Input.is_action_pressed("derecha")) - int(Input.is_action_pressed("izquierda"))
 	return Entrada.de(direccion, Input.is_action_pressed("saltar"),
 		Input.is_action_pressed("carga"), Input.is_action_pressed("cambiar"))
+
+
+## Píxeles que se dibuja por debajo de donde está, mientras lo traga el caramelo.
+func hundido() -> float:
+	if partida == null or partida.quemandose == 0:
+		return 0.0
+	return Partida.ALTO * (1.0 - float(partida.quemandose) / _pausa_caramelo)
 
 
 ## Start+Select, como en los demás juegos de la consola.
@@ -195,6 +203,7 @@ func _empezar_de_nuevo() -> void:
 	_alto_salto = 0
 	_largo_salto = 0
 	_temblor = 0
+	_pausa_caramelo = 0
 	_migas.clear()
 	_rng.seed = semilla
 
@@ -206,7 +215,7 @@ func _medir_salto(antes: Vector2) -> void:
 		_despegue = antes
 		_alto_salto = 0
 		_largo_salto = 0
-	if &"golpe" in partida.eventos:
+	if &"golpe" in partida.eventos or partida.quemandose > 0:
 		_saltando = false
 	if _saltando:
 		_alto_salto = maxf(_alto_salto, _despegue.y - partida.pos.y)
@@ -215,6 +224,7 @@ func _medir_salto(antes: Vector2) -> void:
 
 
 func _mover_efectos() -> void:
+	_pausa_caramelo = maxi(_pausa_caramelo, partida.quemandose) if partida.quemandose > 0 else 0
 	_temblor = maxi(_temblor - 1, 0)
 	_migas_quedan = maxi(_migas_quedan - 1, 0)
 	if _migas_quedan == 0:
@@ -257,12 +267,12 @@ func _draw() -> void:
 		origen.x += temblor_px if _temblor % 2 == 0 else -temblor_px
 	draw_set_transform(-origen)
 	_dibujar_marcas(origen)
+	_dibujar_heroe()                        # antes que el mapa, para que el caramelo lo tape
 	_dibujar_mapa(origen)
 	for c in partida.croissants:
 		if c.vivo:
 			_caja(c.caja(), Tono.CROISSANT)
 			_ojo(c.caja(), c.direccion)
-	_dibujar_heroe()
 	for miga in _migas:
 		draw_rect(Rect2(miga.pos.round(), Vector2.ONE * migas_lado), _color(Tono.BIZCOCHO))
 	draw_set_transform(Vector2.ZERO)
@@ -298,10 +308,10 @@ func _dibujar_mapa(origen: Vector2) -> void:
 
 
 func _dibujar_heroe() -> void:
-	if (partida.invulnerable / parpadeo_pasos) % 2 == 1:
+	if partida.quemandose == 0 and (partida.invulnerable / parpadeo_pasos) % 2 == 1:
 		return
 	var r := partida.caja()
-	r.position = r.position.round()
+	r.position = (r.position + Vector2(0, hundido())).round()
 	_caja(r, Tono.JOSEM if partida.heroe == Partida.Heroe.JOSEM else Tono.REBECA)
 	_ojo(r, partida.mirando)
 

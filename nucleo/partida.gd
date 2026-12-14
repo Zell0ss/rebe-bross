@@ -20,6 +20,7 @@ var cargando: bool
 var segundo_gastado: bool
 var corazones: int
 var invulnerable: int                       # pasos que quedan
+var quemandose: int                         # pasos que quedan hundido en el caramelo; 0 si no lo está
 var croissants: Array[Croissant]
 var eventos: Array[StringName]              # lo ocurrido en el último paso
 
@@ -78,6 +79,9 @@ func paso(e: Entrada) -> void:              # 1/60 s
 	_saltar_antes = e.saltar
 	_carga_antes = e.carga
 	_cambiar_antes = e.cambiar
+	if quemandose > 0:
+		_seguir_hundido()
+		return
 	invulnerable = maxi(invulnerable - 1, 0)
 	_espera_carga = maxi(_espera_carga - 1, 0)
 
@@ -95,9 +99,7 @@ func paso(e: Entrada) -> void:              # 1/60 s
 	_mover_croissants()
 	_tocar_croissants(embiste, pies_antes)
 	if _en_caramelo():
-		_recibir_golpe()
-		if not &"reinicio" in eventos:
-			_colocar_en_suelo_firme()
+		_quemarse()
 	elif en_suelo and _pisa_solo_suelo():
 		_suelo_firme = pos
 
@@ -264,8 +266,9 @@ func _tocar_croissants(embiste: bool, pies_antes: float) -> void:
 				if _p.rebote_devuelve_segundo_salto:
 					segundo_gastado = false
 		else:
-			_recibir_golpe()
-			if &"reinicio" in eventos:
+			_perder_corazon()
+			if corazones <= 0:
+				_volver_a_empezar()
 				return
 
 
@@ -275,16 +278,43 @@ func _en_caramelo() -> bool:
 	return celda(_primera(c.position.x), y) == Mapa.CARAMELO or celda(_ultima(c.end.x), y) == Mapa.CARAMELO
 
 
-## Quita un corazón si no está parpadeando. Sin corazones, todo vuelve a empezar.
-func _recibir_golpe() -> void:
+## Se queda hundido un rato antes de volver: volviendo al instante, con la cruceta aún pulsada, se cae otra vez.
+func _quemarse() -> void:
+	_perder_corazon()
+	vel = Vector2.ZERO
+	cargando = false
+	quemandose = _pasos(_p.pausa_caramelo)
+	if quemandose == 0:
+		_salir_del_caramelo()
+
+
+## Solo se mueven los croissants. El parpadeo no descuenta: empieza a contar al volver.
+func _seguir_hundido() -> void:
+	_mover_croissants()
+	quemandose -= 1
+	if quemandose == 0:
+		_salir_del_caramelo()
+
+
+func _salir_del_caramelo() -> void:
+	if corazones <= 0:
+		_volver_a_empezar()
+	else:
+		_colocar_en_suelo_firme()
+
+
+func _volver_a_empezar() -> void:
+	reiniciar()
+	eventos.append(&"reinicio")
+
+
+## Nada si está parpadeando.
+func _perder_corazon() -> void:
 	if invulnerable > 0:
 		return
 	corazones -= 1
 	invulnerable = _pasos(_p.invulnerable)
 	eventos.append(&"golpe")
-	if corazones <= 0:
-		reiniciar()
-		eventos.append(&"reinicio")
 
 
 func _colocar_en_suelo_firme() -> void:
@@ -292,6 +322,7 @@ func _colocar_en_suelo_firme() -> void:
 	vel = Vector2.ZERO
 	en_suelo = true
 	cargando = false
+	quemandose = 0
 	segundo_gastado = false
 	_salto_cortable = false
 	_buffer = 0

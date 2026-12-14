@@ -51,16 +51,58 @@ func test_soltar_b_no_corta_el_rebote() -> void:
 	assert_almost_eq(alto, p.altura_rebote * 16, 1.0)
 
 
-func test_parpadeando_el_caramelo_devuelve_sin_quitar_corazon() -> void:
+## Rebeca corre hasta quemarse. Deja de pulsar en cuanto se hunde.
+func _se_quema(p: Parametros, parpadeo := 0) -> Partida:
 	var s := _partida(Partida.Heroe.REBECA, {13: "######~~~~", 14: "######~~~~"})
-	s.invulnerable = 1000
+	s._p = p
+	s.invulnerable = parpadeo
 	var ha_caido := false
 	for i in 120:
 		var antes := s.pos.y
 		s.paso(Entrada.de(1))
-		ha_caido = ha_caido or (antes > SUELO and s.pos.y == SUELO)
-	assert_true(ha_caido)
+		ha_caido = antes > SUELO
+		if s.quemandose > 0 or (ha_caido and s.pos.y == SUELO):
+			return s
+	fail_test("no se quema")
+	return s
+
+
+func test_parpadeando_el_caramelo_retiene_igual_sin_quitar_corazon() -> void:
+	var p := Parametros.new()
+	var s := _se_quema(p, 1000)
+	assert_eq(s.eventos.size(), 0)
+	assert_eq(s.quemandose, roundi(p.pausa_caramelo * 60))
+	var parpadeo := s.invulnerable
+	for i in roundi(p.pausa_caramelo * 60):
+		assert_gt(s.pos.y, SUELO)
+		s.paso(Entrada.new())
+	assert_eq(s.pos.y, SUELO)
 	assert_eq(s.corazones, 3)
+	assert_eq(s.invulnerable, parpadeo, "el parpadeo no descuenta hundido")
+
+
+func test_sin_pausa_el_caramelo_devuelve_al_instante() -> void:
+	var p := Parametros.new()
+	p.pausa_caramelo = 0
+	var s := _se_quema(p)
+	assert_true(&"golpe" in s.eventos)
+	assert_eq(s.quemandose, 0)
+	assert_eq(s.pos.y, SUELO)
+	assert_eq(s.corazones, 2)
+
+
+func test_hundido_los_croissants_siguen_y_reiniciar_lo_saca() -> void:
+	var s := _partida(Partida.Heroe.REBECA, {12: "..R..............C", 13: "######~~~~", 14: "######~~~~"})
+	for i in 120:
+		s.paso(Entrada.de(1))
+		if s.quemandose > 0:
+			break
+	var antes := s.croissants[0].pos
+	s.paso(Entrada.new())
+	assert_ne(s.croissants[0].pos, antes)
+	s.reiniciar()
+	assert_eq(s.quemandose, 0)
+	assert_eq(s.pos, Vector2(2.5 * 16, SUELO))
 
 
 func test_saltar_corta_la_carga_y_no_se_lleva_su_velocidad() -> void:

@@ -192,3 +192,24 @@ func test_en_automatico_corre_solo_y_dice_cuanto_avanza() -> void:
 	assert_gt(escena.avance_auto(), 100.0)
 	escena.cargar("res://niveles/no_existe.txt", Parametros.new())
 	assert_eq(escena.avance_auto(), 0.0, "sin partida no avanza, y --auto sale con 1")
+
+
+func test_al_quemarse_se_hunde_del_todo_con_la_camara_quieta() -> void:
+	assert_eq(escena.hundido(), 0.0)
+	escena.partida.pos = Vector2(113.5 * 16, 13 * 16 - 1)      # encima del caramelo
+	escena.partida.croissants.clear()
+	for i in 60:
+		_pasos(1)
+		if escena.partida.quemandose > 0:
+			break
+	assert_gt(escena.partida.quemandose, 0)
+	var camara: Vector2 = escena.camara()
+	var antes := 0.0
+	while escena.partida.quemandose > 1:
+		_pasos(1)
+		assert_gt(escena.hundido(), antes)
+		assert_eq(escena.camara(), camara)
+		antes = escena.hundido()
+	assert_gt(antes, Partida.ALTO - 8, "la cabeza queda por debajo de la superficie")
+	_pasos(1)
+	assert_eq(escena.hundido(), 0.0)

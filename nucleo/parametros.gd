@@ -17,6 +17,7 @@ class_name Parametros extends Resource
 @export var duracion_carga := 0.22          # s
 @export var espera_carga := 0.3             # s
 @export var hundimiento_caramelo := 0.5     # tiles que hay que hundirse para que queme
+@export var pausa_caramelo := 0.7           # s hundido, sin control, antes de volver
 @export var corazones := 3
 @export var invulnerable := 1.5             # s
 @export var altura_rebote := 1.5            # tiles
@@ -30,7 +31,7 @@ const MAS_QUE_CERO: Array[StringName] = [
 ## Aquí el cero vale: apaga esa regla.
 const CERO_O_MAS: Array[StringName] = [
 	&"altura_segundo_salto", &"corte_salto", &"coyote", &"buffer_salto", &"espera_carga",
-	&"hundimiento_caramelo", &"invulnerable", &"altura_rebote", &"velocidad_croissant",
+	&"hundimiento_caramelo", &"pausa_caramelo", &"invulnerable", &"altura_rebote", &"velocidad_croissant",
 ]
 ## Tiles por segundo. A partir de aquí algo avanzaría un tile por paso y atravesaría paredes.
 const VELOCIDAD_LIMITE := 60.0

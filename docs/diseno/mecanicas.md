@@ -120,6 +120,7 @@ El **paraguas** (ningún reto de R1 a R8 lo pide) y el **guardado** (con un solo
 **Lo que necesito del claudesigner.** Entre paréntesis, lo que hace el gimnasio mientras tanto:
 - ¿Rebotar en un enemigo devuelve el segundo salto a Rebeca? (Sí. La idea del donut de Reyes lo necesita.)
 - El caramelo quema al hundirse medio tile, no al rozarlo. Si no, saltar justo en el borde falla siempre. (Así está.)
+- Tras quemarse hay una pausa de 0,7 s, hundido y sin control, antes de volver. La pidió Josem al jugar: volviendo al instante se cae dos veces sin querer. (Encargado.)
 - La carga se acaba al salirse de una plataforma, para que no sirva de salto. (Así está.)
 
 **Respuesta del claudesigner, 2026-12-14:** sí a las tres; están en §2 y §3.

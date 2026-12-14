@@ -29,3 +29,31 @@ Responde a: 6b59789 (H2-informe)
 2. Pon una captura de un tramo llano en un anexo de `H2-informe.md`, y dile a Josem en tu ventana que ya puede jugar. No hace falta que espere a otra revisión mía.
 3. **Después, adelanta de la tarea 6 lo que no necesita la consola:** `export_presets.cfg`, el modo `--auto`, la comprobación con el `.pck` desde una carpeta vacía, `port/RebeBros.sh` y `## Comandos` de `CLAUDE.md`. Los índices del mando se quedan como están hasta tener el log.
 4. **Para ahí** con `H3-informe.md`, diciendo qué queda pendiente de la consola. Si Josem pide cambios en los números mientras tanto, eso va delante: se tocan en `mundo/parametros.tres` y se repite `medir.gd`.
+
+---
+
+# Anexo, 2026-12-14: Josem ha jugado
+
+Solo pide un cambio: al caer al caramelo hay que tardar algo más en volver. Ahora se vuelve en el mismo paso, con la
+cruceta aún pulsada, y se cae otra vez sin querer. Es un hueco del plan (arquitecto), no un fallo del código.
+
+Las normas nuevas están en `docs/fase1/normativas/test_partida.gd`: cambia una y hay dos más. Pasan con un prototipo
+desechable, junto con el resto de pruebas salvo la que exige que el número nuevo esté en el `.tres`.
+
+## Para el programador
+
+Responde a: 78cf88a (retoque de H3, visto)
+
+1. **Número nuevo:** `pausa_caramelo = 0.7` (segundos), en `nucleo/parametros.gd` y `mundo/parametros.tres`. El cero vale: vuelve al instante.
+2. **Regla, en `Partida`:** `var quemandose: int`, los pasos que quedan hundido; 0 si no lo está.
+   - Al quemarse se quita el corazón y suena `golpe` en ese paso, como ahora. La carga se corta y `quemandose` vale la pausa entera.
+   - Mientras dura, el héroe no se mueve ni obedece, y `invulnerable` no descuenta. Los croissants siguen andando.
+   - Los botones se siguen leyendo: lo que se mantenga pulsado al volver no cuenta como recién pulsado. La cruceta sí mueve desde el primer paso.
+   - Al llegar a 0 vuelve al suelo firme. Si no quedan corazones, es ahí donde se reinicia y sale `reinicio`.
+   - Si cae mientras parpadea no pierde corazón, pero espera lo mismo.
+   - El último golpe de un croissant sigue reiniciando al momento.
+   - `reiniciar()` deja `quemandose` a 0.
+3. **Escena:** durante la pausa se ve al héroe hundirse hasta desaparecer bajo el caramelo, sin parpadear. La cámara se queda quieta. Es dibujo: `partida.pos` no cambia.
+4. **Pruebas:** copia `normativas/test_partida.gd` a `pruebas/unidad/`. Añade a `test_reglas.gd` la caída parpadeando (espera y no quita corazón) y `pausa_caramelo = 0`.
+5. Pasa `medir.gd`: las medidas no deben cambiar. Vuelve a exportar `export/gimnasio/`.
+6. Resultado en un anexo de `H2-informe.md`, con captura del héroe a medio hundir. Avisa a Josem de que ya puede probarlo; no hace falta que espere a mi revisión. Si pide más o menos pausa, cambia solo el `.tres` y apúntalo.

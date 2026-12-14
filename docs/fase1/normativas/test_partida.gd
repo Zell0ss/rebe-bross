@@ -197,9 +197,39 @@ func test_el_caramelo_quita_uno_y_devuelve_al_borde() -> void:
 	var s := _partida(R, {13: "######~~~~", 14: "######~~~~"})
 	_hasta(s, Entrada.de(1), func(): return &"golpe" in s.eventos)
 	assert_eq(s.corazones, p.corazones - 1)
+	assert_gt(s.pos.y, SUELO, "sigue hundido: no vuelve en el mismo paso")
+	_hasta(s, Entrada.new(), func(): return s.quemandose == 0)
 	assert_eq(s.pos.y, SUELO)
 	assert_between(s.pos.x, 4 * 16.0, 6 * 16.0 - Partida.ANCHO / 2)
 	assert_eq(_n(s, 30, Entrada.new()).size(), 0, "el punto de vuelta es seguro")
+
+
+func test_el_caramelo_retiene_antes_de_devolver() -> void:
+	var s := _partida(R, {13: "######~~~~", 14: "######~~~~"})
+	_hasta(s, Entrada.de(1), func(): return &"golpe" in s.eventos)
+	var pausa := roundi(p.pausa_caramelo * Partida.PASOS_POR_SEGUNDO)
+	assert_eq(s.quemandose, pausa)
+	var hundido := s.pos
+	var ev := _n(s, pausa - 1, Entrada.de(1, true, true, true))
+	assert_eq(s.pos, hundido, "con todo pulsado no se mueve")
+	assert_eq(ev.size(), 0, "ni salta, ni carga, ni cambia")
+	s.paso(Entrada.de(0, true, true, true))
+	assert_eq(s.quemandose, 0)
+	assert_eq(s.pos.y, SUELO)
+	assert_eq(s.invulnerable, roundi(p.invulnerable * Partida.PASOS_POR_SEGUNDO), "el parpadeo empieza a contar al volver")
+	assert_eq(_n(s, 10, Entrada.de(0, true, true, true)).size(), 0, "lo que se mantiene pulsado no cuenta al volver")
+
+
+func test_el_ultimo_corazon_tambien_espera() -> void:
+	var s := _partida(R, {13: "######~~~~", 14: "######~~~~"})
+	s.corazones = 1
+	_hasta(s, Entrada.de(1), func(): return &"golpe" in s.eventos)
+	assert_eq(s.corazones, 0)
+	assert_false(&"reinicio" in s.eventos)
+	_hasta(s, Entrada.new(), func(): return &"reinicio" in s.eventos)
+	assert_eq(s.quemandose, 0)
+	assert_eq(s.corazones, p.corazones)
+	assert_eq(s.pos, Vector2(2.5 * 16, SUELO))
 
 
 func test_sin_corazones_todo_vuelve_a_su_sitio() -> void:

@@ -18,5 +18,5 @@ La viabilidad de mecánicas y retos está respondida.
 
 H1 (las reglas) está aprobado, con 38 pruebas.
 H2 (la sala jugable) está aprobado, y el export para la consola está preparado y probado en el PC.
-Siguiente: **Josem** juega la sala con `jugar.bat`, como muy tarde el 17 de
-diciembre, para fijar las medidas. H3 es la consola: su prueba técnica pasa delante en cuanto llegue.
+Josem ha jugado la sala y solo pide que el caramelo tarde más en devolverte. Encargado en el anexo de `docs/fase1/H2-revision.md`.
+Siguiente: **claudcoder** lo hace y **Josem** lo prueba, como muy tarde el 17 de diciembre, para fijar las medidas. H3 es la consola: su prueba técnica pasa delante en cuanto llegue.

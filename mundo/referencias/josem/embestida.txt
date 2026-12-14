@@ -1,0 +1,17 @@
+Adjuntar: sprites/sketches/1797071910301.png (hoja de Jose y Rebe)
+Guardar el resultado en esta carpeta como embestida_1.png, embestida_2.png...
+
+Using the attached sprite sheet as the exact character reference, draw ONLY the bald man from the row "JOSE GRANDE".
+Keep his design identical: bald head, short grey beard, dark round glasses, teal puffer vest over a dark hoodie, beige t-shirt, dark trousers, brown shoes. Same proportions, about 2.5 heads tall, same dark brown outline.
+
+16-bit pixel art, side-scrolling platformer hero performing a shoulder charge. Strict side view, facing right, full body.
+One horizontal row of 4 separate poses, evenly spaced, same scale, feet on the same ground line:
+1. Wind-up: knees bent, body leaning slightly back, right shoulder turned forward, fists closed.
+2. Charge A: body leaning far forward, leading with the shoulder, head tucked behind it, front leg reaching out, back leg pushing off.
+3. Charge B: same lean and same shoulder, legs swapped in the running stride.
+4. Impact: shoulder pressed against an invisible wall, both feet planted, teeth clenched, glasses slightly askew.
+
+Determined and funny expression, not aggressive. Readable silhouette at very small size: the shoulder must clearly stick out in front of the head.
+Limited palette of about 16 colours, flat shading with light from the top left, crisp pixels, no anti-aliasing, no blur.
+Plain flat light-grey background. No text, no labels, no grid, no frames, no shadows, no speed lines, no dust, no other characters.
+Original character design, not based on any existing game.

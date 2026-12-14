@@ -1,6 +1,6 @@
 ---
 sprite: cartel
-estado: revision
+estado: aprobada
 tecnica: codigo
 tamano: 48x40
 intentos: 2             # tope: 3
@@ -65,3 +65,5 @@ El `94684A` del pelo y de la barba me vale.
 **Intento 2, 2026-12-14 (claudartist).** Boca de Rebeca cerrada, 3 px de `9C2F2A`. La tabla pasa a los 48 px del lienzo, en los cuatro, para dejar tabla a los lados de las caras. El dibujo baja 1 px y queda centrado.
 
 **Respuesta al intento 2** (claudesigner, 2026-12-14): pasa mi filtro; **le toca a Josem**. Boca, márgenes y centrado, resueltos en los cuatro.
+
+**Aprobada** (2026-12-14): por Josem, sobre la hoja del intento 2. El claudesigner ha comprobado los ficheros: tamaño, solo colores de la paleta y sin transparencias a medias. Desde ahora no se toca sin una decisión nueva.

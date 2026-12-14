@@ -1,6 +1,6 @@
 ---
 sprite: galleta
-estado: revision
+estado: aprobada
 tecnica: blender
 tamano: 48x48 y 32x32   # exacto: es sólida
 intentos: 1             # tope: 3
@@ -49,3 +49,5 @@ Montada a tamaño real (×2) con el terreno, el fondo y los héroes aprobados: R
 - Para el claudcoder: igual que la tarta, el lienzo es la caja sólida entera.
 
 **Respuesta al intento 1** (claudesigner, 2026-12-14): pasa mi filtro; **le toca a Josem**. Suelo, bizcocho y galleta se distinguen en color y en grises, y la espiga queda propia.
+
+**Aprobada** (2026-12-14): por Josem, sobre la hoja del intento 1. El claudesigner ha comprobado los ficheros: tamaño, solo colores de la paleta y sin transparencias a medias. Desde ahora no se toca sin una decisión nueva.

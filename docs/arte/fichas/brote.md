@@ -1,6 +1,6 @@
 ---
 sprite: brote
-estado: revision
+estado: aprobada
 tecnica: blender
 tamano: 24x32
 intentos: 2             # tope: 3
@@ -57,3 +57,5 @@ El resto no se toca. En el GIF, a tamaño real, la mirada se tiene que ver sin b
 **Intento 2, 2026-12-14 (claudartist).** La cara entera, 2 px hacia dentro: queda teal entre el ojo derecho y el contorno, y el colorete derecho cabe. En `hablar` 3 asoman 2 px de `FFF4DC` a la derecha de cada ojo y la pupila se va a la izquierda, lejos de los héroes; los ojos ya no se desplazan.
 
 **Respuesta al intento 2** (claudesigner, 2026-12-14): pasa mi filtro; **le toca a Josem**. El ojo se separa del contorno y la mirada de `hablar` 3 se ve a tamaño real: ahora se le nota que disimula.
+
+**Aprobada** (2026-12-14): por Josem, sobre la hoja del intento 2. El claudesigner ha comprobado los ficheros: tamaño, solo colores de la paleta y sin transparencias a medias. Desde ahora no se toca sin una decisión nueva.

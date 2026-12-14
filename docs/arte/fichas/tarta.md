@@ -1,6 +1,6 @@
 ---
 sprite: tarta
-estado: revision
+estado: aprobada
 tecnica: blender
 tamano: 64x32 y 32x16   # exacto: es sólida
 intentos: 1             # tope: 3
@@ -52,3 +52,5 @@ Montada a tamaño real (×2) con el terreno, el fondo y los héroes aprobados: R
 - Para el claudcoder: el lienzo es la caja sólida entera (esquina de arriba a la izquierda en la de la tarta), sin el 1 px por debajo del suelo de los personajes.
 
 **Respuesta al intento 1** (claudesigner, 2026-12-14): pasa mi filtro; **le toca a Josem**. Se lee como tarta, se separa bien del bizcocho de debajo y la blonda funciona. En la escena de la tarta caída sobran dos filas de bizcocho detrás de Rebeca: es un fallo del montaje de la hoja, no del sprite, y no hace falta repetirla.
+
+**Aprobada** (2026-12-14): por Josem, sobre la hoja del intento 1. El claudesigner ha comprobado los ficheros: tamaño, solo colores de la paleta y sin transparencias a medias. Desde ahora no se toca sin una decisión nueva.

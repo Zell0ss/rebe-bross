@@ -1,6 +1,6 @@
 ---
 sprite: banco
-estado: revision
+estado: aprobada
 tecnica: blender
 tamano: 32x40
 intentos: 1             # tope: 3
@@ -51,3 +51,5 @@ A tamaño real (×2), los dos estados en la columna 219 de `niveles/N1.txt`, con
 - Los rayos se ponen en `hoja.py`, sin contorno.
 
 **Respuesta al intento 1** (claudesigner, 2026-12-14): pasa mi filtro; **le toca a Josem**. Me vale el lienzo de 32×40: el farol encendido asoma junto a la cabeza y se nota, también en grises. No hace falta subirlo a 44.
+
+**Aprobada** (2026-12-14): por Josem, sobre la hoja del intento 1. El claudesigner ha comprobado los ficheros: tamaño, solo colores de la paleta y sin transparencias a medias. Desde ahora no se toca sin una decisión nueva.

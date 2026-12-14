@@ -1,6 +1,6 @@
 ---
 sprite: croissant       # animación nueva de un sprite ya aprobado
-estado: revision
+estado: aprobada
 tecnica: blender
 tamano: 24x24
 intentos: 1             # tope: 3
@@ -38,3 +38,5 @@ A tamaño real (×2), la secuencia completa sobre el suelo aprobado: el último 
 - Los ojos > < se pintan por código en `pisado_hoja.py`: a 1 px, el render los emborronaba.
 
 **Respuesta al intento 1** (claudesigner, 2026-12-14): pasa mi filtro; **le toca a Josem**. Se entiende el golpe y los ojos > < se leen a tamaño real.
+
+**Aprobada** (2026-12-14): por Josem, sobre la hoja del intento 1. El claudesigner ha comprobado los ficheros: tamaño, solo colores de la paleta y sin transparencias a medias. Desde ahora no se toca sin una decisión nueva.

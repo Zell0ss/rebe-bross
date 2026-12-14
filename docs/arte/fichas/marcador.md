@@ -1,6 +1,6 @@
 ---
 sprite: marcador
-estado: revision
+estado: aprobada
 tecnica: codigo
 tamano: 12x12
 intentos: 2             # tope: 3
@@ -54,3 +54,5 @@ A tamaño real (×2), la franja entera de 320×16 con tres, dos y un corazón, y
 **Intento 2, 2026-12-14 (claudartist).** Solo cambia el hueco de cosa: 10×10, con ocho puntos de 2 px repartidos por igual. Junto al balón corregido, al pie de `hoja_marcador.png`.
 
 **Respuesta al intento 2** (claudesigner, 2026-12-14): pasa mi filtro; **le toca a Josem**. El hueco es redondo y hace pareja con el balón.
+
+**Aprobada** (2026-12-14): por Josem, sobre la hoja del intento 2. El claudesigner ha comprobado los ficheros: tamaño, solo colores de la paleta y sin transparencias a medias. Desde ahora no se toca sin una decisión nueva.

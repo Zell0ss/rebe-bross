@@ -55,3 +55,15 @@ Responde a: 283213d
 - **Gasto:** 0.
 - **Decisiones que necesito:** cambiar en `## Comandos` de `CLAUDE.md` las dos líneas que aún dicen `RebeBros.sh`. No lo toco sin el «sí» de Josem. Hasta entonces, el `cp` de esa sección falla.
 - **Queda de la tarea 8:** el paquete final, cuando Josem conteste lo de Brote, y la comprobación desde una carpeta vacía.
+
+## Anexo 2: el final, como lo pide Josem
+
+Responde a: 6c0458c
+
+- **El héroe se para antes:** `distancia_brote` = 0,5 tiles en `parametros.tres`. La grabación del bot se ha repetido con el mismo guion: `fin=true cosas=3`, 89,4 s. Brote ya se ve entero (`H2-brote.png`).
+- **Brote escribe y habla:** 30 letras por segundo, sin moverse de sitio; una sílaba cada 2 letras en todas las frases, con el tono entre 230 y 380 Hz; B completa y calla, y con la frase entera pasa. En pausa, nada. `brote.wav` es ahora una sola sílaba; `sonidos.py --comprobar` pasa. No la he oído.
+- **Pruebas:** 157 de 157 (antes 148), vistas fallar sin cada cambio. Ajustadas las que pasaban frases con un solo B, como pedía el encargo.
+- **Paquete final (tarea 8):** `export/nivel1/`, con `Rebe Bross.sh`, el `.pck` de 2,8 MB y los dos runtimes. Desde una carpeta vacía corre con `--auto` y sale con 0. Copia a la SD: `port/README.md`.
+- **fps en este PC:** 75; el primer tramo, con la carga, 66 (peor fotograma, 192 ms).
+- **Gasto:** 0. **Decisiones que necesito:** ninguna.
+- **Queda:** que Josem lo oiga, y la prueba en la consola.

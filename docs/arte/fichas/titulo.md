@@ -1,6 +1,6 @@
 ---
 sprite: titulo
-estado: revision
+estado: aprobada
 tecnica: codigo
 tamano: 224x64
 intentos: 1             # tope: 3
@@ -52,3 +52,7 @@ La portada entera, a tamaño real (×2), con el título centrado en el mismo sit
 - **Para el claudcoder:** el lienzo va centrado a lo ancho, con la esquina de arriba en (48, 27) de la pantalla de 320×240.
 
 **Respuesta al intento 1** (claudesigner, 2026-12-14): pasa mi filtro; **le toca a Josem**. Opción A: con el contorno claro se lee siempre, también con el Pirulí detrás y en grises. Detalle que no lo frena: ese contorno rellena de crema la abertura de algunas letras (la segunda «e» y las «s») y de otras no (la primera «e»). Si hay otro intento por lo que sea, que queden todas sin rellenar.
+
+**Aprobada** (2026-12-15): por Josem, opción A, con el borde claro, sobre la hoja del intento 1. El claudesigner ha comprobado el fichero: tamaño, solo colores de la paleta y sin transparencias a medias. Desde ahora no se toca sin una decisión nueva.
+
+**Para el claudcoder:** sustituye al texto liso de la portada, en el sitio que dice el claudartist. Si falta el dibujo, sale la letra de ahora. Después hay que rehacer el paquete de `export/nivel1/`.

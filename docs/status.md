@@ -41,7 +41,7 @@ H2 (el resto del arte) está montado y revisado, con 147 pruebas: ya no quedan c
 El lanzador ya se llama `Rebe Bross.sh`.
 Josem pide dos cambios en el final: que el héroe se pare un poco antes de Brote y que Brote hable mientras se escribe cada frase.
 Están hechos y revisados, con 157 pruebas, y el paquete final está en `export/nivel1/`.
-Mejora opcional: **claudartist** dibuja el título de la portada, `docs/arte/fichas/titulo.md`, en `lista`.
+Título de la portada (`docs/arte/fichas/titulo.md`), aprobado por Josem el 2026-12-15: **claudcoder** lo monta y rehace el paquete.
 Josem da el nivel 1 por terminado: **H2 está cerrado**.
 Siguiente: solo queda la consola, cuando llegue: `pruebas/smoke/README.md` y luego `port/README.md`.
 

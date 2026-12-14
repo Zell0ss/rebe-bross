@@ -188,3 +188,48 @@ func test_la_copia_lleva_todo_el_estado() -> void:
 			mio = mio.map(inst_to_dict)
 			suyo = suyo.map(inst_to_dict)
 		assert_eq(suyo, mio, campo)
+
+
+func test_al_llegar_por_el_aire_cae_recto_y_no_obedece() -> void:
+	var s := _partida(Partida.Heroe.REBECA, {12: "..R.......F"})
+	var eventos: Array[StringName] = []
+	var x := -1.0
+	for i in 200:
+		s.paso(Entrada.de(1, i > 40))
+		eventos.append_array(s.eventos)
+		if s.llegando and x < 0:
+			x = s.pos.x
+			assert_false(s.en_suelo, "la prueba tiene que llegar en el aire")
+			assert_false(s.fin)
+		if s.llegando:
+			assert_eq(s.pos.x, x, "cae recto aunque se pulse")
+	assert_true(s.fin)
+	assert_eq(eventos.count(&"brote"), 1)
+	assert_eq(eventos.count(&"salto_doble"), 0, "ya no obedece")
+
+
+func test_llegar_cargando_acaba_la_carga() -> void:
+	var s := _partida(Partida.Heroe.JOSEM, {12: "..R...F"})
+	s.paso(Entrada.de(1, false, true))
+	for i in 60:
+		s.paso(Entrada.new())
+	assert_true(s.fin)
+	assert_false(s.cargando)
+	assert_eq(s.vel, Vector2.ZERO)
+
+
+## Si volviera a empezar mientras llega, tiene que recuperar el control.
+func test_perder_el_ultimo_corazon_llegando_devuelve_el_control() -> void:
+	var s := _partida(Partida.Heroe.REBECA, {12: "..R.......F"})
+	s.pos = Vector2(10.5 * 16, SUELO - 40)
+	s.en_suelo = false
+	s.paso(Entrada.new())
+	assert_true(s.llegando)
+	s.corazones = 1
+	s.croissants.append(Croissant.new())
+	s.croissants[0].pos = s.pos
+	s.paso(Entrada.new())
+	assert_true(&"reinicio" in s.eventos)
+	assert_false(s.llegando)
+	s.paso(Entrada.de(1))
+	assert_gt(s.vel.x, 0.0)

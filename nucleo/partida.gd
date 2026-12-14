@@ -25,7 +25,8 @@ var croissants: Array[Croissant]
 var piezas: Array[Pieza]                    # tartas y galletas
 var cogidas: Array[bool]                    # cosas perdidas ya recogidas, en el orden de mapa.cosas
 var banco: Vector2i                         # el último que se tocó, o Mapa.NINGUNA
-var fin: bool                               # se ha llegado a Brote
+var llegando: bool                          # en la columna de Brote: ya no obedece y cae recto
+var fin: bool                               # ha llegado a Brote y pisa suelo
 var eventos: Array[StringName]              # lo ocurrido en el último paso
 
 var _p: Parametros
@@ -101,6 +102,7 @@ func copia() -> Partida:
 		s.piezas.append(z.copia())
 	s.cogidas = cogidas.duplicate()
 	s.banco = banco
+	s.llegando = llegando
 	s.fin = fin
 	s.eventos = eventos.duplicate()
 	s._rotos = _rotos.duplicate()
@@ -128,6 +130,8 @@ func caja() -> Rect2:
 
 func paso(e: Entrada) -> void:              # 1/60 s
 	eventos.clear()
+	if llegando:
+		e = Entrada.new()
 	var pulsa_saltar := e.saltar and not _saltar_antes
 	var pulsa_carga := e.carga and not _carga_antes
 	var pulsa_cambiar := e.cambiar and not _cambiar_antes
@@ -460,9 +464,21 @@ func _tocar_celdas() -> void:
 			banco = b
 			eventos.append(&"banco")
 	# Brote vale a cualquier altura, para que nadie se lo salte por encima
-	if mapa.brote != Mapa.NINGUNA and _comparten_columna(c, _rect_celda(mapa.brote)):
+	if not llegando and mapa.brote != Mapa.NINGUNA and _comparten_columna(c, _rect_celda(mapa.brote)):
+		_perder_el_control()
+	if llegando and en_suelo:
 		fin = true
 		eventos.append(&"brote")
+
+
+## Se queda sin botones y sin velocidad de lado. Lo que iba subiendo, baja.
+func _perder_el_control() -> void:
+	llegando = true
+	_acabar_carga()
+	vel.x = 0
+	_cambio_pendiente = false
+	_buffer = 0
+	_coyote = 0
 
 
 func _rect_celda(c: Vector2i) -> Rect2:
@@ -561,6 +577,7 @@ func _colocar_en_suelo_firme() -> void:
 	vel = Vector2.ZERO
 	en_suelo = true
 	cargando = false
+	llegando = false
 	quemandose = 0
 	segundo_gastado = false
 	_salto_cortable = false

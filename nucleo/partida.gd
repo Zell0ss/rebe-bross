@@ -23,6 +23,9 @@ var invulnerable: int                       # pasos que quedan
 var quemandose: int                         # pasos que quedan hundido en el caramelo; 0 si no lo está
 var croissants: Array[Croissant]
 var piezas: Array[Pieza]                    # tartas y galletas
+var cogidas: Array[bool]                    # cosas perdidas ya recogidas, en el orden de mapa.cosas
+var banco: Vector2i                         # el último que se tocó, o Mapa.NINGUNA
+var fin: bool                               # se ha llegado a Brote
 var eventos: Array[StringName]              # lo ocurrido en el último paso
 
 var _p: Parametros
@@ -47,6 +50,15 @@ func _init(m: Mapa, parametros: Parametros) -> void:
 
 ## Todo como al empezar. Los botones siguen como estaban: mantener B no salta al volver.
 func reiniciar() -> void:
+	banco = Mapa.NINGUNA
+	fin = false
+	cogidas.resize(mapa.cosas.size())
+	cogidas.fill(false)
+	_empezar_en(mapa.inicio)
+
+
+## Héroes, bizcochos, piezas y croissants a su sitio. El banco y lo recogido no se tocan.
+func _empezar_en(c: Vector2i) -> void:
 	heroe = Heroe.REBECA
 	corazones = _p.corazones
 	invulnerable = 0
@@ -55,16 +67,16 @@ func reiniciar() -> void:
 	_espera_carga = 0
 	_cambio_pendiente = false
 	croissants.clear()
-	for c in mapa.croissants:
+	for celda_croissant in mapa.croissants:
 		var nuevo := Croissant.new()
-		nuevo.pos = _pies_en(c)
+		nuevo.pos = _pies_en(celda_croissant)
 		croissants.append(nuevo)
 	piezas.clear()
 	for r in mapa.tartas:
 		piezas.append(Pieza.nueva(Pieza.Tipo.TARTA, r))
 	for r in mapa.galletas:
 		piezas.append(Pieza.nueva(Pieza.Tipo.GALLETA, r))
-	_suelo_firme = _pies_en(mapa.inicio)
+	_suelo_firme = _pies_en(c)
 	_colocar_en_suelo_firme()
 
 
@@ -87,6 +99,9 @@ func copia() -> Partida:
 	s.piezas.clear()
 	for z in piezas:
 		s.piezas.append(z.copia())
+	s.cogidas = cogidas.duplicate()
+	s.banco = banco
+	s.fin = fin
 	s.eventos = eventos.duplicate()
 	s._rotos = _rotos.duplicate()
 	s._suelo_firme = _suelo_firme
@@ -119,6 +134,8 @@ func paso(e: Entrada) -> void:              # 1/60 s
 	_saltar_antes = e.saltar
 	_carga_antes = e.carga
 	_cambiar_antes = e.cambiar
+	if fin:
+		return
 	if quemandose > 0:
 		_seguir_hundido()
 		return
@@ -139,6 +156,7 @@ func paso(e: Entrada) -> void:              # 1/60 s
 	_mover_piezas()
 	_mover_croissants()
 	_tocar_croissants(embiste, pies_antes)
+	_tocar_celdas()
 	if _en_caramelo():
 		_quemarse()
 	elif en_suelo and _pisa_solo_suelo():
@@ -429,6 +447,28 @@ func _ocupado_por_tiles(r: Rect2) -> bool:
 	return false
 
 
+# --- Cosas, banco y Brote ---
+
+func _tocar_celdas() -> void:
+	var c := caja()
+	for i in mapa.cosas.size():
+		if not cogidas[i] and c.intersects(_rect_celda(mapa.cosas[i])):
+			cogidas[i] = true
+			eventos.append(&"cosa")
+	for b in mapa.bancos:
+		if b != banco and c.intersects(_rect_celda(b)):
+			banco = b
+			eventos.append(&"banco")
+	# Brote vale a cualquier altura, para que nadie se lo salte por encima
+	if mapa.brote != Mapa.NINGUNA and _comparten_columna(c, _rect_celda(mapa.brote)):
+		fin = true
+		eventos.append(&"brote")
+
+
+func _rect_celda(c: Vector2i) -> Rect2:
+	return Rect2(c * Mapa.TILE, Vector2.ONE * Mapa.TILE)
+
+
 # --- Croissants y daño ---
 
 func _mover_croissants() -> void:
@@ -476,6 +516,7 @@ func _en_caramelo() -> bool:
 
 ## Se queda hundido un rato antes de volver: volviendo al instante, con la cruceta aún pulsada, se cae otra vez.
 func _quemarse() -> void:
+	eventos.append(&"caramelo")
 	_perder_corazon()
 	vel = Vector2.ZERO
 	cargando = false
@@ -501,7 +542,7 @@ func _salir_del_caramelo() -> void:
 
 
 func _volver_a_empezar() -> void:
-	reiniciar()
+	_empezar_en(mapa.inicio if banco == Mapa.NINGUNA else banco)
 	eventos.append(&"reinicio")
 
 

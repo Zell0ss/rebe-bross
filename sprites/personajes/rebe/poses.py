@@ -9,12 +9,12 @@ M={n.targets[0].id:n.value.func.value.func.value.value for n in ast.parse((AQUI/
    if isinstance(n,ast.Assign) and getattr(n.targets[0],'id','') in('CABEZA','TORSO')}
 CARA=mapa(M['CABEZA'])
 GRITO=CARA[:10]+['.HHHhssssKKsss','.HHHhsssKKKKss','..hHHhSsKKKKs.']
-T={k:C(v) for k,v in dict(K='2B1408',h='4A2A1A',H='6E4630',L='94684A',s='F3DDB3',S='DDB98A',g='23585C',w='FFF4DC',m='9C2F2A',
+T={k:C(v) for k,v in dict(K='2B1408',h='4A2A1A',H='6E4630',L='94684A',s='FBD9A8',S='F6B680',g='23585C',w='FFF4DC',m='9C2F2A',
    y='E8A33D',Y='C97A28',c='2E2038',C='553A5C',l='85607F',manga='85607F',manga2='2E2038',pierna='3C8582',pierna2='23585C',
    bota='FFF4DC',bota2='B893A4').items()}
 HEROE=dict(colores=T,cabezas=dict(normal=CARA,grito=GRITO),torsos=dict(normal=mapa(M['TORSO'])),separa={T['C']:T['c'],T['l']:T['c']})
 viento=lambda f:[(3-i,14+round(1.4*math.sin(i*.8+f*math.pi/3))) for i in range(9)]
-def animaciones(piel='crema'):
+def animaciones(piel='cielo'):
     s,S=PIELES[piel];H=dict(HEROE,colores=dict(T,s=C(s),S=C(S)))
     d=lambda oy,*a,**k:dibujar(H,oy,*a,**k)
     pies=dict(cadera=(-2,2),planta=(1,1))

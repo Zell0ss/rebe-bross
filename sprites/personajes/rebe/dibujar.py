@@ -5,7 +5,7 @@ from PIL import Image, ImageDraw
 AQUI=Path(__file__).resolve().parent; RAIZ=AQUI.parents[2]
 C=lambda h:tuple(int(h[i:i+2],16) for i in (0,2,4))
 PAL=[C(c) for c in (RAIZ/'mundo/paleta.hex').read_text().split()]
-T={k:C(v) for k,v in dict(K='2B1408',h='4A2A1A',H='6E4630',L='94684A',s='F3DDB3',S='DDB98A',g='23585C',w='FFF4DC',
+T={k:C(v) for k,v in dict(K='2B1408',h='4A2A1A',H='6E4630',L='94684A',s='FBD9A8',S='F6B680',g='23585C',w='FFF4DC',
  m='9C2F2A',y='E8A33D',Y='C97A28',c='2E2038',C='553A5C',l='85607F',j='3C8582',J='23585C',z='FFF4DC',Z='B893A4').items()}
 CABEZA="""
 .....HHHHHH...

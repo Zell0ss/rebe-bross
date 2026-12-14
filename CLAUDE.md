@@ -63,11 +63,11 @@ python herramientas/sonidos.py --comprobar
 # Exportar a export/nivel1/
 mkdir -p export/nivel1/ports/rebebros
 "$GODOT" --headless --path . --export-pack "Consola arm64" export/nivel1/ports/rebebros/rebebros.pck
-cp port/RebeBros.sh export/nivel1/ports/
+cp "port/Rebe Bross.sh" export/nivel1/ports/
 
 # Comprobar el .pck desde una carpeta vacía: con el editor no se nota si falta un fichero
 PCK="$(pwd -W)/export/nivel1/ports/rebebros/rebebros.pck"
 (cd "$(mktemp -d)" && "$GODOT" --headless --main-pack "$PCK" -- --auto)
 ```
 
-La copia a la SD, con los runtimes de PortMaster, está en `pruebas/smoke/README.md`: es la misma, con `rebebros` y `RebeBros.sh`.
+La copia a la SD, con los runtimes de PortMaster, está en `pruebas/smoke/README.md`: es la misma, con `rebebros` y `Rebe Bross.sh`.

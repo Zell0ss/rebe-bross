@@ -20,5 +20,3 @@ H1 (las reglas) está aprobado, con 38 pruebas.
 H2 (la sala jugable) está aprobado, y el export para la consola está preparado y probado en el PC.
 Siguiente: **Josem** juega la sala con `jugar.bat`, como muy tarde el 17 de
 diciembre, para fijar las medidas. H3 es la consola: su prueba técnica pasa delante en cuanto llegue.
-
-Esperan al **claudesigner**: las preguntas de `## Viabilidad` en `docs/diseno/mecanicas.md` y `retos.md`. No frenan H1.

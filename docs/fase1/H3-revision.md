@@ -10,7 +10,7 @@ Falta todo lo que pide la consola: rendimiento, botones y lanzador.
 
 - **El retoque de H2** (`capturas/H2-llano.png`): ahora sí se nota el avance. H2 queda a la espera de que juegue Josem.
 - **Pruebas:** 59 de 59 en una copia limpia.
-- **El `.pck`:** lo he exportado de cero y lo he arrancado desde una carpeta vacía, y también el de `export/gimnasio/`. Los dos dan `avance=130` y salen con 0. Lleva mapa, paleta, números y los ocho sonidos, y nada de GUT ni de las pruebas.
+- **El `.pck`:** lo he exportado de cero y lo he arrancado desde una carpeta vacía, y también el de `export/gimnasio/`. Los dos dan `avance=130` y salen con 0. Lleva mapa, paleta, números y los ocho sonidos, y no lleva GUT ni las pruebas. Se cuela `.gutconfig.json`, que no molesta.
 - **`port/RebeBros.sh`:** solo cambia nombres respecto al del smoke test, y la copia de `export/` es igual. Sin la consola no se puede saber más.
 
 ## 3. Hallazgos
@@ -26,6 +26,6 @@ Falta todo lo que pide la consola: rendimiento, botones y lanzador.
 
 Responde a: 9080116 (H3-informe, parcial)
 
-1. Mide los fps y el peor fotograma con `Time.get_ticks_usec()`, como en `pruebas/smoke/smoke.gd`. Vuelve a exportar a `export/gimnasio/`. Basta el commit, sin informe nuevo.
+1. Mide los fps y el peor fotograma con `Time.get_ticks_usec()`, como en `pruebas/smoke/smoke.gd`. De paso, añade `.gutconfig.json` a `exclude_filter`. Vuelve a exportar a `export/gimnasio/`. Basta el commit, sin informe nuevo.
 2. **Después, espera.** Lo siguiente llega de Josem: los cambios que pida al jugar, que van delante, o el `log.txt` de la prueba técnica.
 3. Con la consola, sigue `## Pendiente de la consola` de tu informe, en ese orden, y cierra H3 con un anexo.

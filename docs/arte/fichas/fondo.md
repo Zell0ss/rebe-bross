@@ -1,11 +1,11 @@
 ---
 sprite: fondo
-estado: boceto
+estado: lista
 tecnica: codigo
 tamano: 320x240
 intentos: 0             # tope: 3
 ---
-Espera a Josem: si se dibuja ya o más adelante, y qué guiños lleva (abajo).
+Se adelanta al nivel con cajas porque no depende de él.
 
 ## Para qué sirve
 El fondo del nivel 1, detrás de todo. Da profundidad, dice «Mundo Dulce, tarde de domingo» y nunca compite con lo que se juega. No sale en ningún reto: si el jugador lo mira en vez de mirar el suelo, está mal.
@@ -22,6 +22,7 @@ De lejos son montañas y colinas; los postres se descubren al fijarse.
 |---|---|---|---|
 | cielo | 320×240 | Nada | Opaca. Tres o cuatro franjas, un sol bajo y dos o tres nubes de algodón |
 | lejos | 640×120 | 0,2 en horizontal y 0,1 en vertical | Montañas. Transparente por encima |
+| piruli | lo que pida, hasta 110 de alto | Igual que `lejos` | Pieza aparte, transparente. Ver «El Pirulí» |
 | cerca | 640×110 | 0,45 en horizontal y 0,2 en vertical | Colinas. Transparente por encima |
 
 - Las capas `lejos` y `cerca` encajan consigo mismas a los lados. Por debajo, el juego sigue con su color de base hasta el final de la pantalla.
@@ -34,6 +35,7 @@ De lejos son montañas y colinas; los postres se descubren al fijarse.
 | Cielo | `E88A5A` arriba, `F6B680` en medio y `FBD9A8` solo junto al horizonte |
 | Sol y nubes | `FBD9A8` `F3DDB3` |
 | Lejos | `85607F`, con `B893A4` para la luz |
+| Pirulí | Los mismos que Lejos |
 | Cerca | `5C6B2A`, con `8C9A3E` para la luz |
 
 **No se usan:** `C8604A`, que se acerca al caramelo; `FFF4DC`, que es la nata del suelo; ni los tonos claros de masa y rojo. Sin contorno y con dos tonos por capa como mucho, más lo que pida el cielo. Sin tramado ni degradados.
@@ -48,7 +50,14 @@ De lejos son montañas y colinas; los postres se descubren al fijarse.
 ## Boceto
 La escena A de `docs/paletas/comparativa.png`, la que eligió Josem: cielo en franjas, montañas uva y colinas oliva. De ahí salen la composición y los colores; las formas de postre son nuevas.
 
-**Guiños, por decidir con Josem:** una o dos siluetas de sitios suyos, escondidas entre las montañas o las colinas. Nada que pueda confundirse con algo que se pisa.
+## El Pirulí
+Guiño elegido por Josem el 2026-12-14: la silueta de Torrespaña, la torre de Madrid que todos llaman «el Pirulí». En un mundo de dulces se esconde sola.
+
+- **Silueta:** fuste largo y fino; arriba, un cuerpo ancho de varios pisos redondos apilados; y encima, una antena delgada que se estrecha a tramos. Compárala con fotos de la torre: tiene que reconocerla alguien de Madrid, y no parecer un árbol de piruleta ni otra torre.
+- **Dónde:** asoma entre dos montañas, que le tapan la base. Detrás de las colinas, sin que nada de lo que se pisa la imite.
+- **Una sola vez en el nivel.** Por eso es una pieza aparte y no va dentro de `lejos`, que se repite. La idea es que se vea hacia el banco, a mitad del nivel; el sitio exacto se ajusta en el juego.
+- **Real, no disfrazada:** sin cara, sin colores de caramelo y sin texto ni logotipos.
+- **Prueba:** en la hoja, una pantalla más, la del banco, con el Pirulí detrás; y su silueta sola en negro, a tamaño real.
 
 ## Revisión
 _(vacío)_

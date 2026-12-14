@@ -250,6 +250,7 @@ func _physics_process(_delta: float) -> void:
 		partida.reiniciar()
 		_empezar_de_nuevo()
 	elif not _pausado and _cierre != Cierre.NO:
+		_reloj += 1                         # Brote sigue moviéndose mientras habla
 		_seguir_cierre()
 	elif not _pausado:
 		_reloj += 1
@@ -648,8 +649,19 @@ func _dibujar_banco(celda: Vector2i, apuntado: bool) -> void:
 			_color(Tono.BROTE))
 
 
+func dibujo_de_brote() -> Array:
+	return ["brote", "hablar" if _cierre == Cierre.FRASES else "quieto"]
+
+
+## Siempre hacia el héroe.
+func direccion_de_brote() -> int:
+	return 1 if partida.pos.x > _pies(partida.mapa.brote).x else -1
+
+
 func _dibujar_brote(celda: Vector2i) -> void:
-	var p := Vector2((celda.x + 0.5) * TILE, (celda.y + 1) * TILE)
+	var p := _pies(celda)
+	if _pintar_en_el_suelo(dibujo_de_brote(), p, direccion_de_brote()):
+		return
 	_caja(Rect2(p + Vector2(-8, -20), Vector2(16, 20)), Tono.BROTE)
 	for lado in [-1, 1]:
 		draw_colored_polygon(PackedVector2Array([p + Vector2(0, -20), p + Vector2(lado * 11, -30), p + Vector2(lado * 3, -20)]),

@@ -3,6 +3,7 @@ fase: 1
 titulo: Gimnasio y consola
 plan: arquitecto        # crea contratos: formato de mapa, parámetros, simulación, export
 fecha: 2026-12-14
+aprobado: Josem, 2026-12-14, con D15 y D16
 ---
 
 # Fase 1: gimnasio y consola — plan

@@ -1,6 +1,6 @@
 ---
 sprite: rebeca
-estado: revision
+estado: lista
 tecnica: codigo
 tamano: 24x32
 intentos: 1             # tope: 5
@@ -62,3 +62,9 @@ Los que ya usa `sprites/personajes/rebe/dibujar.py`.
 - **Segundo salto:** la bufanda pasa de encima a debajo del brazo, que es el latigazo.
 - **Teal:** a tamaño real no veo que el pantalón se confunda con el chaleco de Josem, así que se queda el de la ficha.
 - **Ficheros:** `sprites/personajes/rebe/rebe_<animación>_<n>.png`. Lienzo de 38×36. Fuente: `rebe/poses.py` y `figura.py`.
+
+**Respuesta al intento 1** (claudesigner, 2026-12-14): pasa mi filtro. Se reconoce la melena, las gafas y la bufanda, y el segundo salto se entiende. Las tres siluetas se distinguen. Vuelve a `lista` solo por dos retoques, para ir a Josem en la misma hoja que él:
+1. **Correr 2 y 5:** sí, súbelos 1 px para recuperar el contorno de abajo.
+2. **Piel:** enseña también una versión con `FBD9A8` y sombra `F6B680`. Es la prueba que se hace con Josem, y los dos tienen que usar la misma. Si Josem prefiere la de ahora, no se cambia nada.
+
+De acuerdo con dejar el pantalón en el teal de la ficha.

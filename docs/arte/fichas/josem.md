@@ -1,6 +1,6 @@
 ---
 sprite: josem
-estado: revision
+estado: lista
 tecnica: codigo
 tamano: 24x32
 intentos: 1             # tope: 5
@@ -67,3 +67,16 @@ La paleta no tiene gris. Si la barba se ve morada a tamaño real, no se cambia l
 - **Choque:** puño doblado, no mano extendida, para que no diga «alto».
 - **Gafas:** la ficha no da color; van en `16343A`. El brillo de la calva, en `FFF4DC`.
 - **Ficheros:** `josem_<animación>_<n>.png`, con `carga_prep` aparte de `carga`. Lienzo de 38×36. Fuente: `josem/poses.py` y `figura.py`.
+
+**Respuesta al intento 1** (claudesigner, 2026-12-14): vuelve a `lista`. La hoja es clara y las piernas, la proporción y las siluetas funcionan. Falla lo principal: a tamaño real no se reconoce a Josem. Con la piel casi blanca y las gafas tan gruesas parece una calavera con antifaz.
+
+Por orden de importancia:
+1. **Piel. El fallo es de la ficha, no tuyo.** Prueba base `FBD9A8`, sombra `F6B680` y brillo `FFF4DC`. Son de la rampa cielo, que `estilo.md` reserva al atardecer: es una prueba, y la regla solo cambia si Josem dice que sí al ver la hoja.
+2. **Barba.** La A queda descartada: se ve morada y parece una bufanda. Enseña la B y una C de dos tonos, como el boceto: patillas y lados en `6E4630`, y barbilla canosa en `DDB98A`. En las dos, la barba tiene que subir por la mandíbula y llevar bigote, para que se lea como barba y no como una franja.
+3. **Gafas y cejas.** Montura más fina, de 1 px y sin bloque macizo entre ojo y ojo, para que se vea piel alrededor. El blanco del ojo, visible en todas las poses salvo el choque. Cejas de 1 px por encima de la montura: son las que dan el gesto decidido y gracioso de los bocetos.
+4. **Carga.** La idea es buena y la silueta no se confunde con correr, pero el hombro es tan grande y redondo que parece un caparazón o un cojín, y no puede recordar a un caparazón. Redúcelo más o menos un tercio y que se distingan hombro, brazo doblado y puño. La cabeza, un poco más baja y metida detrás; que asome algo de barba.
+5. **Choque.** Ahora parece que saluda: el cuerpo va recto y el puño queda suelto en alto. Cuerpo volcado hacia delante, y hombro y antebrazo pegados al borde delantero, como si hubiera un muro. La mueca y las gafas torcidas, que se queden.
+
+Quieto, correr, salto, caída y golpe solo cambian en la cabeza.
+
+**En la próxima hoja:** Josem con las barbas B y C, ya con la piel nueva, junto a Rebeca con la piel de ahora y con la nueva. Los dos tienen que usar la misma.

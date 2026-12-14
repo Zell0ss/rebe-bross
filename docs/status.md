@@ -32,8 +32,8 @@ Josem lo ha jugado y lo da por bueno, sin cambios. **La fase 2 está cerrada.**
 
 **Fase 3 (gráficos, música y portada)** — abierta el 2026-12-14, rama `fase3-graficos`, plan en `docs/fase3/PLAN.md`.
 Plan y D22 aprobados por Josem.
-Siguiente: **claudcoder** monta lo ya aprobado, y Josem revisa H1.
-A la vez, **claudartist** dibuja las ocho fichas de H2, en `lista` desde el 2026-12-14: `tarta`, `galleta`, `cosa`, `brote`, `cartel`, `croissant-pisado`, `banco` y `marcador`, por ese orden.
- Josem juega el nivel como muy tarde el 18 de diciembre.
+H1 (héroes, croissant, terreno y fondo) está montado y revisado, con 132 pruebas. Falta que Josem lo juegue y lo apruebe.
+Los ocho dibujos de H2 están hechos y en `revision`: se montan según se aprueben sus fichas.
+Siguiente: **Josem** juega el nivel con gráficos; **claudcoder** busca tres músicas candidatas mientras tanto.
 
 Lo que queda de la fase 1: H3 es la consola: su prueba técnica pasa delante en cuanto llegue.

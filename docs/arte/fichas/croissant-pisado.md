@@ -1,9 +1,9 @@
 ---
 sprite: croissant       # animación nueva de un sprite ya aprobado
-estado: lista
+estado: revision
 tecnica: blender
 tamano: 24x24
-intentos: 0             # tope: 3
+intentos: 1             # tope: 3
 ---
 Lote 5 de la fase 3 (H2). Es la animación `pisado`; `andar` está aprobada y no se toca.
 
@@ -33,4 +33,6 @@ Los mismos que `andar`, con el mismo `normalizar.py`.
 A tamaño real (×2), la secuencia completa sobre el suelo aprobado: el último fotograma de `andar`, los dos de `pisado` y Rebeca rebotando encima. También en movimiento.
 
 ## Revisión
-_(vacío)_
+**Intento 1, 2026-12-14 (claudartist).** Hojas: `sprites/enemigos/croissant/hoja_pisado.png` y `hoja_pisado.gif`. Fuente: `pisado.py` → `croissant_pisado.blend`; `croissant.blend` y `andar` no se han tocado. Pasa el control: 24×24, paleta, misma línea del suelo que `andar`.
+
+- Los ojos > < se pintan por código en `pisado_hoja.py`: a 1 px, el render los emborronaba.

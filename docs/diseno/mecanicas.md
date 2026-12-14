@@ -1,7 +1,7 @@
 # Mecánicas
 
 Estado: **aprobadas por Josem el 2026-12-14 (D14).** Viabilidad respondida el 2026-12-14.
-Los números son puntos de partida para el gimnasio, no medidas. 1 tile = 16 px; los héroes miden 2 de alto.
+Medidas fijadas en el gimnasio (§7, D18). 1 tile = 16 px; los héroes miden 2 de alto.
 
 ## 1. Controles
 
@@ -26,7 +26,7 @@ Corren igual y su salto normal es el mismo. Cambia lo que cada uno añade:
 
 **Cuándo vuelve el segundo salto:** al pisar suelo y al rebotar en un enemigo. El rebote cuenta como un despegue nuevo, y vale aunque rebote Josem y luego se cambie a Rebeca. Se confirma jugando el gimnasio.
 
-**La carga se acaba al salirse de una plataforma,** para que no sirva de salto.
+**La carga se acaba al saltar y al salirse de una plataforma,** para que no sirva de salto.
 
 **Cambio de héroe**
 - Instantáneo, en el sitio y sin límite, también en el aire. Durante la carga, espera a que acabe.
@@ -36,7 +36,7 @@ Corren igual y su salto normal es el mismo. Cambia lo que cada uno añade:
 ## 3. Daño y volver a intentarlo
 
 - **Tres corazones compartidos.** Tras un golpe, 1,5 segundos de parpadeo sin recibir más.
-- **Caer al caramelo** quita un corazón y devuelve al último suelo firme. Quema al hundirse medio tile, no al rozarlo.
+- **Caer al caramelo** quita un corazón y devuelve al último suelo firme. Quema al hundirse medio tile, no al rozarlo, y retiene 0,7 segundos antes de devolver.
 - **Sin corazones**, se vuelve al último banco con los tres. No hay vidas ni fin de partida.
 - **El banco** es el punto de control: al pasar, los dos quedan apuntados. Uno a mitad de cada nivel.
 - Al volver al banco, los bloques, plataformas y enemigos se colocan de nuevo. Lo recogido no se pierde.
@@ -82,13 +82,14 @@ Una sala con cajas que debe contestar, en este orden:
 
 Necesita escalones de 1 a 6 tiles de alto, huecos de 2 a 10 de largo, un bizcocho agrietado, un croissant y una zona de caramelo. Con los sonidos provisionales de `sonidos.md`.
 
-**Medidas aprobadas:** _(vacío hasta que Josem lo juegue)_
+**Medidas aprobadas por Josem el 2026-12-14** (D18). En tiles:
 
 | Medida | Josem | Rebeca |
 |---|---|---|
-| Altura máxima que sube | | |
-| Hueco máximo que cruza | | |
-| Recorrido de la carga | | no tiene |
+| Altura máxima que sube | 3 | 5 |
+| Hueco máximo con margen, el que usan los mapas | 5 | 9 |
+| Hueco justísimo, no se usa | 6 | 10 |
+| Recorrido de la carga | 4 | no tiene |
 
 ## Viabilidad
 

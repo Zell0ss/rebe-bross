@@ -69,6 +69,9 @@ Formato: **D<n> (fecha) — decisión.** Por qué. Quién.
   futuro editor usarán el mismo archivo. Los números del juego van en `mundo/parametros.tres`, en tiles y segundos.
 - **D17 (2026-12-14) — El paraguas y el guardado, para Reyes; si el nivel del 25 se acaba antes, se adelantan.** Josem, a
   propuesta del claudquitecto. Ningún reto de R1 a R8 pide el paraguas, y con un solo nivel basta el banco.
+- **D18 (2026-12-14) — Medidas del movimiento fijadas** (`docs/diseno/mecanicas.md` §7). Josem, tras jugar el gimnasio: le gustan el
+  movimiento, el cambio y la carga. Josem sube 3 tiles y cruza 5; Rebeca sube 5 y cruza 9; la carga recorre 4. Pidió que el
+  caramelo retenga 0,7 s antes de devolver. Cambiarlas necesita su «sí», porque afecta a todos los mapas.
 
 ## Propuestas (sin aprobar)
 

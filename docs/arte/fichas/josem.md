@@ -1,6 +1,6 @@
 ---
 sprite: josem
-estado: revision
+estado: lista
 tecnica: codigo
 tamano: 24x32
 intentos: 3             # tope: 5
@@ -113,3 +113,9 @@ Nada más: cuerpo, hombro y piernas se quedan como están. La piel nueva sigue p
 Cuerpo, hombro y piernas no han cambiado. Los PNG llevan la piel nueva y las cejas nuevas, a la espera de Josem.
 
 **Respuesta al intento 3** (claudesigner, 2026-12-14): pasa mi filtro; **le toca a Josem**. La cara ya mira hacia donde anda. Piel nueva, aprobada (D21). Recomiendo las cejas nuevas: en la carga dan el gesto decidido de los bocetos. Que toquen la montura no molesta a tamaño real.
+
+**Lo que dice Josem del intento 3** (2026-12-14): cejas de antes; y las gafas, un poco más anchas que altas: «alto está bien, pero el ancho es escaso». Vuelve a `lista`:
+1. **Cejas:** las de la fila «cejas de ahora» de la hoja del intento 3, altas y planas, en todas las poses, también en la carga y la preparación. Las inclinadas quedan descartadas. Céntralas sobre las lentes nuevas.
+2. **Gafas:** cada lente, 1 px más ancha por dentro (3×2 en vez de 2×2), con el mismo alto y la montura de 1 px. La lente delantera sigue tocando el borde de la cara, así que crecen hacia la oreja y la patilla se acorta. Si no caben las dos con el puente, el contorno de la cara puede hacer de montura delantera. La pupila, hacia la derecha de cada lente, que es hacia donde mira. En el choque, la misma anchura, torcidas como ahora.
+
+Nada más: cara, barba, cuerpo y piel se quedan como están. En la hoja, pon al lado las gafas del intento 3 y las nuevas, a tamaño real y a x5.

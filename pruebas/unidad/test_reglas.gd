@@ -76,8 +76,11 @@ func test_saltar_corta_la_carga_y_no_se_lleva_su_velocidad() -> void:
 func test_la_carga_descansa_antes_de_repetirse() -> void:
 	var s := _partida(Partida.Heroe.JOSEM)
 	s.paso(Entrada.de(0, false, true))
-	while s.cargando:
+	for i in 60:
+		if not s.cargando:
+			break
 		s.paso(Entrada.new())
+	assert_false(s.cargando, "la carga no acaba en un segundo")
 	s.paso(Entrada.de(0, false, true))
 	assert_false(s.cargando)
 	for i in 18:

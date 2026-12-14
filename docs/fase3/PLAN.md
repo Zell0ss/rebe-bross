@@ -3,7 +3,7 @@ fase: 3
 titulo: El nivel 1, con gráficos y música
 plan: arquitecto        # crea un contrato: cómo entrega el arte sus ficheros y cómo los lee el juego
 fecha: 2026-12-14
-aprobado: pendiente de Josem
+aprobado: Josem, 2026-12-14, con la portada y D22
 ---
 
 # Fase 3: el regalo del 25 — plan
@@ -141,7 +141,7 @@ Lo que falta por dibujar, con el nombre y el lienzo con que el juego lo buscará
 
 Responde a: e08d6ad (anexo de H2 de la fase 2)
 
-1. **No empieces hasta que la cabecera diga que Josem lo ha aprobado.** Rama `fase3-graficos`, que sale de `fase2-nivel1`. Empieza por la tarea 1 y **para en H1**.
+1. Josem lo ha aprobado. Rama `fase3-graficos`, que sale de `fase2-nivel1`. Empieza por la tarea 1 y **para en H1**.
 2. Las normas pasan en un prototipo desechable mío con los PNG de verdad, junto a las 104 pruebas que ya había. Los sprites aprobados cumplen todos: ficheros, lienzo y paleta.
 3. Puedes adelantar la búsqueda de música (tarea 6) mientras esperas una revisión.
 4. Si llega la consola, su prueba pasa delante.

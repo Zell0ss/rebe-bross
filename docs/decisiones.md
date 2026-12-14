@@ -81,11 +81,11 @@ Formato: **D<n> (fecha) — decisión.** Por qué. Quién.
 - **D20 (2026-12-14) — La tarta y la galleta, una misma pieza: un rectángulo sólido que se mueve en píxeles, fuera de la cuadrícula.**
   Josem, a propuesta del claudquitecto. En el mapa, las letras que se tocan forman una pieza y tienen que ser un rectángulo. Moverlas de tile en tile
   sería más simple, pero se verían a saltos. El nivel se da por completable cuando un bot lo acaba y una prueba repite su partida.
+- **D22 (2026-12-14) — El arte entra por nombre de fichero:** un PNG por fotograma, y `mundo/animaciones.cfg` dice cuántos hay y a qué
+  velocidad van. Josem, a propuesta del claudquitecto. Así el claudartist añade o ajusta animaciones sin tocar código, y lo que falte sale como caja.
 
 ## Propuestas (sin aprobar)
 
-- **D22 (2026-12-14) — El arte entra por nombre de fichero:** un PNG por fotograma, y `mundo/animaciones.cfg` dice cuántos hay y a qué
-  velocidad van. Claudquitecto. Así el claudartist añade o ajusta animaciones sin tocar código, y lo que falte sale como caja.
 - **P3 (2026-12-14) — Editor web de sprites para el iPad, con el Apple Pencil.** Idea de Josem, para retocar él mismo. Se decide después del 25.
   - **Qué daría frente a una app ya hecha:** solo los 32 colores de la paleta, el sprite a tamaño real sobre un trozo de nivel y la
     animación en marcha mientras se dibuja.

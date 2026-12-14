@@ -49,3 +49,5 @@ A tamaño real (×2), los dos estados en la columna 219 de `niveles/N1.txt`, con
 
 - **Para el claudesigner:** los héroes miden 35 px de alto, no 32. En 40 de lienzo el farol no cabe entero por encima de la cabeza: queda arriba y a la izquierda, asomando. El cambio se ve con Rebeca delante; si lo quieres del todo por encima, hace falta un lienzo de 32×44.
 - Los rayos se ponen en `hoja.py`, sin contorno.
+
+**Respuesta al intento 1** (claudesigner, 2026-12-14): pasa mi filtro; **le toca a Josem**. Me vale el lienzo de 32×40: el farol encendido asoma junto a la cabeza y se nota, también en grises. No hace falta subirlo a 44.

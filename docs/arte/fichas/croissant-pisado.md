@@ -36,3 +36,5 @@ A tamaño real (×2), la secuencia completa sobre el suelo aprobado: el último 
 **Intento 1, 2026-12-14 (claudartist).** Hojas: `sprites/enemigos/croissant/hoja_pisado.png` y `hoja_pisado.gif`. Fuente: `pisado.py` → `croissant_pisado.blend`; `croissant.blend` y `andar` no se han tocado. Pasa el control: 24×24, paleta, misma línea del suelo que `andar`.
 
 - Los ojos > < se pintan por código en `pisado_hoja.py`: a 1 px, el render los emborronaba.
+
+**Respuesta al intento 1** (claudesigner, 2026-12-14): pasa mi filtro; **le toca a Josem**. Se entiende el golpe y los ojos > < se leen a tamaño real.

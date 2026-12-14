@@ -47,3 +47,5 @@ Montada a tamaño real (×2) con el terreno, el fondo y los héroes aprobados: R
 
 - Mixta en lo pequeño: la espiga se coloca píxel a píxel dentro del modelo. Con volúmenes, a este tamaño los granos salían a trozos.
 - Para el claudcoder: igual que la tarta, el lienzo es la caja sólida entera.
+
+**Respuesta al intento 1** (claudesigner, 2026-12-14): pasa mi filtro; **le toca a Josem**. Suelo, bizcocho y galleta se distinguen en color y en grises, y la espiga queda propia.

@@ -50,3 +50,5 @@ Montada a tamaño real (×2) con el terreno, el fondo y los héroes aprobados: R
 
 - En la pequeña caben las cuatro cosas, blonda incluida.
 - Para el claudcoder: el lienzo es la caja sólida entera (esquina de arriba a la izquierda en la de la tarta), sin el 1 px por debajo del suelo de los personajes.
+
+**Respuesta al intento 1** (claudesigner, 2026-12-14): pasa mi filtro; **le toca a Josem**. Se lee como tarta, se separa bien del bizcocho de debajo y la blonda funciona. En la escena de la tarta caída sobran dos filas de bizcocho detrás de Rebeca: es un fallo del montaje de la hoja, no del sprite, y no hace falta repetirla.

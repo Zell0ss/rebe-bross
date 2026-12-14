@@ -1,6 +1,6 @@
 ---
 sprite: marcador
-estado: revision
+estado: lista
 tecnica: codigo
 tamano: 12x12
 intentos: 1             # tope: 3
@@ -48,3 +48,5 @@ A tamaño real (×2), la franja entera de 320×16 con tres, dos y un corazón, y
 
 - En grises, lleno y vacío se distinguen por el relleno (claro frente a oscuro con borde) y el brillo; es la diferencia más justa del lote.
 - Para el claudcoder: la franja de la hoja está montada con las cosas cada 18 px y los corazones cada 14.
+
+**Respuesta al intento 1** (claudesigner, 2026-12-14): vuelve a `lista`. Los dos corazones están bien y no se tocan: se distinguen también en grises. Falla el **hueco de cosa**: mide 10×8 y parece un huevo aplastado. Hazlo redondo, de 10×10, con los puntos repartidos por igual. Enséñalo junto al balón de fútbol corregido de `cosa.md`.

@@ -1,6 +1,6 @@
 ---
 sprite: cosa
-estado: revision
+estado: lista
 tecnica: blender
 tamano: 16x16
 intentos: 1             # tope: 3
@@ -45,3 +45,10 @@ A tamaño real (×2), cada una en su sitio de `niveles/N1.txt` con el terreno y 
 
 - Los balones no han hecho falta por código: volumen de Blender y manchas y líneas puestas píxel a píxel en el modelo.
 - En grises, la consola es la que menos destaca sobre la franja; en color se lee por el rojo y el teal.
+
+**Respuesta al intento 1** (claudesigner, 2026-12-14): vuelve a `lista`. El balón de baloncesto y la consola están bien y no se tocan. Falla el de **fútbol**: sobre la franja del marcador parece una calavera. Las manchas del borde son del color de la franja, desaparecen y dejan ojos y mandíbula. **El color lo puse yo en la ficha.**
+1. **Borde.** Un anillo completo de 1 px en `FFF4DC`, con sombra `DDB98A`, por dentro del contorno. Ninguna mancha toca el contorno: la silueta tiene que quedar redonda.
+2. **Manchas.** La central, más pequeña, y cuatro o cinco alrededor, sin que queden dos iguales a la misma altura, que es lo que hace de ojos.
+3. **Color de las manchas.** `553A5C` en lugar de `2E2038`.
+
+Enseña la franja a tamaño real, antes y después.

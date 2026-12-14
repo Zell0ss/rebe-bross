@@ -1,6 +1,6 @@
 ---
 sprite: cartel
-estado: revision
+estado: lista
 tecnica: codigo
 tamano: 48x40
 intentos: 1             # tope: 3
@@ -54,3 +54,10 @@ A tamaño real (×2), en las columnas 8, 88, 96 y 119 de `niveles/N1.txt`, con e
 
 - Caben caras y flechas en los cuatro. En `doble`, la flecha de dos tramos va a la derecha de las dos B.
 - En las caras he usado `94684A` para el brillo del pelo y de la barba, además de los colores de la ficha.
+
+**Respuesta al intento 1** (claudesigner, 2026-12-14): vuelve a `lista`. Se entienden sin explicación y las caras se reconocen. Tres retoques:
+1. **Boca de Rebeca.** Blanca con un punto rojo a cada lado, parece de vampiro. Boca cerrada: 3 px de `9C2F2A` y sin blanco.
+2. **Caras pegadas al marco.** Deja al menos 1 px de tabla a cada lado, sobre todo en la de Josem de `cambio` y en la de Rebeca de `cambio` y `doble`. Si falta sitio, la tabla puede llegar a los 48 px del lienzo.
+3. **Todo está alto.** Centra el dibujo en la tabla: queda más hueco abajo que arriba.
+
+El `94684A` del pelo y de la barba me vale.

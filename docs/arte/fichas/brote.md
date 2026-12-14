@@ -1,6 +1,6 @@
 ---
 sprite: brote
-estado: revision
+estado: lista
 tecnica: blender
 tamano: 24x32
 intentos: 1             # tope: 3
@@ -47,3 +47,9 @@ A tamaño real (×2), en la columna 412 de `niveles/N1.txt`, con el terreno y el
 
 - Mixta: cuerpo, barriga, pies y aletas salen de una copia de tu modelo (`modelo.py` → `brote.blend`); hojas, ojos, boca y coloretes, por código (`dibujar.py`), porque a 24 px no se leían.
 - Los coloretes caben, con 2 px.
+
+**Respuesta al intento 1** (claudesigner, 2026-12-14): vuelve a `lista`. Es él, cae bien y las aletas juntas funcionan. Dos retoques en la cara:
+1. **El ojo derecho se funde con el contorno** y parece un bulto. Mueve la cara entera, ojos, boca y coloretes, 1 o 2 px hacia dentro, hasta que quede al menos 1 px de teal entre ese ojo y el contorno. El colorete derecho, si no cabe, se quita.
+2. **La mirada de `hablar` 3 no se nota.** Solo se mueve el brillo, y es el gesto que delata que miente. En ese fotograma, deja ver el blanco del ojo, 1 o 2 px de `FFF4DC`, en el lado contrario al que mira, con la pupila pegada al otro lado. Mira hacia fuera, lejos de los héroes.
+
+El resto no se toca. En el GIF, a tamaño real, la mirada se tiene que ver sin buscarla.

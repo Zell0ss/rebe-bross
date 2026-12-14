@@ -71,7 +71,8 @@ Se vencen cayéndoles encima, con cualquiera de los dos y con un rebote, o con l
 Las fases se acumulan, pero cada capa perdida la hace más lenta: nunca aprieta más de lo que se ha enseñado. Si se pierde, se repite desde la puerta, no desde el nivel.
 
 **El final.** Sin capas, la cebolla se sienta y señala la puerta. En la mazmorra están los sobrinos jugando a la consola, tan tranquilos, con sus cosas perdidas alrededor. No quieren irse.
-Propuesta: la consola es una Penny Arcade y en su pantalla se ve este mismo juego.
+Juegan con la Penny Arcade porque perdieron la suya por el camino: es la tercera cosa perdida del nivel 1 (D19).
+Propuesta: en su pantalla se ve este mismo juego.
 
 ## 7. El gimnasio
 

@@ -72,6 +72,9 @@ Formato: **D<n> (fecha) — decisión.** Por qué. Quién.
 - **D18 (2026-12-14) — Medidas del movimiento fijadas** (`docs/diseno/mecanicas.md` §7). Josem, tras jugar el gimnasio: le gustan el
   movimiento, el cambio y la carga. Josem sube 3 tiles y cruza 5; Rebeca sube 5 y cruza 9; la carga recorre 4. Pidió que el
   caramelo retenga 0,7 s antes de devolver. Cambiarlas necesita su «sí», porque afecta a todos los mapas.
+- **D19 (2026-12-14) — Las cosas perdidas del nivel 1 y su papel en el final.** Pelota de fútbol, pelota de baloncesto y la Switch de
+  los sobrinos: las eligió Josem. Como perdieron su consola, en la mazmorra juegan con la Penny Arcade; idea del
+  claudesigner, aprobada por Josem. Une el coleccionable con el final (D13). La Switch se dibuja a nuestra manera y sin logotipo.
 
 ## Propuestas (sin aprobar)
 

@@ -1,9 +1,9 @@
 ---
 sprite: banco
-estado: lista
+estado: revision
 tecnica: blender
 tamano: 32x40
-intentos: 0             # tope: 3
+intentos: 1             # tope: 3
 ---
 Lote 6 de la fase 3 (H2), con `marcador.md`.
 
@@ -45,4 +45,7 @@ No hay. Cómo queda ahora, con cajas: `docs/fase2/capturas/H2-banco.png`.
 A tamaño real (×2), los dos estados en la columna 219 de `niveles/N1.txt`, con el terreno, el fondo y el Pirulí detrás, y Rebeca justo delante. El farol encendido se tiene que distinguir del cielo, también en grises.
 
 ## Revisión
-_(vacío)_
+**Intento 1, 2026-12-14 (claudartist).** Hoja: `sprites/objetos/banco/hoja_banco.png`. Fuente: `sprites/objetos/banco/modelo.py`, que rehace los `.blend`. Pasa el control: 32×40, paleta, pies en la penúltima fila, y entre los dos estados solo cambian el farol y el mantel.
+
+- **Para el claudesigner:** los héroes miden 35 px de alto, no 32. En 40 de lienzo el farol no cabe entero por encima de la cabeza: queda arriba y a la izquierda, asomando. El cambio se ve con Rebeca delante; si lo quieres del todo por encima, hace falta un lienzo de 32×44.
+- Los rayos se ponen en `hoja.py`, sin contorno.

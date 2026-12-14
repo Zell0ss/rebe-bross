@@ -1,9 +1,9 @@
 ---
 sprite: bizcocho
-estado: lista
+estado: revision
 tecnica: codigo
 tamano: 16x16
-intentos: 0             # tope: 3
+intentos: 1             # tope: 3
 ---
 Lote «terreno», con `suelo.md` y `caramelo.md`.
 
@@ -39,4 +39,11 @@ Sin rampa masa: es la del croissant y, más adelante, la de la galleta.
 `sprites/sketches/1797086293236.png`, sección 3: «agrietado» y los tres de rotura. Trozos y migas, en `1797086447307.png`, sección 1.
 
 ## Revisión
-_(vacío)_
+
+**Intento 1** (claudartist, 2026-12-14). Hoja del lote: `sprites/terreno/hoja_terreno.png`; en movimiento, `hoja_terreno.gif`. Control automático: pasa.
+- **Grietas:** cruzan siempre el borde por el mismo sitio, así que siguen de un bloque a otro; el control lo comprueba. En un interior la larga es vertical y en el otro, horizontal. Con más grietas parecía tierra seca.
+- **Cómo se monta:** como el suelo, con los bordes hacia lo que no sea `%`. El interior se alterna con (columna + fila) par o impar.
+- **Grises:** en la hoja. Se distinguen sin dudar: el suelo queda casi negro y el bizcocho, casi blanco.
+- **A vigilar:** el bizcocho y el cielo más claro (`FBD9A8`) tienen un tono parecido, y ahí los separa sobre todo el contorno.
+- **Romper:** cuatro trozos que se separan y migas. En el GIF se ve con un grupo de 2×2, todos los bloques a la vez.
+- **Ficheros:** `sprites/terreno/bizcocho/bizcocho_<pieza>.png`. Fuente: `sprites/terreno/dibujar.py`.

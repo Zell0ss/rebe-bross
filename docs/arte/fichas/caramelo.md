@@ -1,9 +1,9 @@
 ---
 sprite: caramelo
-estado: lista
+estado: revision
 tecnica: codigo
 tamano: 16x16
-intentos: 0             # tope: 3
+intentos: 1             # tope: 3
 ---
 Lote «terreno», con `suelo.md` y `bizcocho.md`.
 
@@ -38,3 +38,10 @@ Opaco, sin transparencias: el héroe se hunde por detrás. Sin contorno en la su
 
 ## Revisión
 **Para la hoja del lote** (vale para las tres fichas): además de las piezas sueltas, monta a tamaño real un trozo del nivel 1, de la columna 116 a la 162 de `niveles/N1.txt` (R4), y el río de R5, con Rebeca, Josem y el croissant encima y un cielo liso de la paleta detrás. Ahí se decide si se lee.
+
+**Intento 1** (claudartist, 2026-12-14). Hoja del lote: `sprites/terreno/hoja_terreno.png`; en movimiento, `hoja_terreno.gif`. Control automático: pasa.
+- **Superficie:** la onda queda entre 2 y 3 px por debajo del borde. Esas filas de arriba van transparentes; de la onda hacia abajo, todo es opaco. La burbuja sube, se hincha y estalla en los 4 fotogramas; es lo único que asoma por encima de la onda.
+- **Repetición:** todas las casillas van a la vez, así que en el río la burbuja estalla cada 16 px al mismo tiempo. Si molesta, basta con que el juego desfase el fotograma por columnas, pero entonces la onda dejaría de encajar; la otra salida es una superficie sin burbuja.
+- **Salpicadura:** la última fila del lienzo va sobre la superficie, a 3 px del borde del bloque, y se dibuja por delante del líquido.
+- **Prueba:** charco de 3 y río de 9, con Josem hundido hasta la cintura, en la hoja y en el GIF.
+- **Ficheros:** `sprites/terreno/caramelo/caramelo_<pieza>_<n>.png`. Fuente: `sprites/terreno/dibujar.py`.

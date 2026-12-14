@@ -1,9 +1,9 @@
 ---
 sprite: suelo
-estado: lista
+estado: revision
 tecnica: codigo
 tamano: 16x16
-intentos: 0             # tope: 3
+intentos: 1             # tope: 3
 ---
 Lote «terreno», con `bizcocho.md` y `caramelo.md`. Se adelanta al nivel con cajas porque estas tres cosas ya las ha jugado Josem en el gimnasio y salen en todos los retos.
 
@@ -43,4 +43,11 @@ Sin animación. El juego pinta el interior y encima los bordes que den al aire, 
 `sprites/sketches/1797086293236.png`, sección 1: «ladrillo chocolate» y «bloque imperforable». La nata, como la de «bizcocho / merengue» de la sección 3. Los bloques con interrogación y los tubos de esa hoja no se usan.
 
 ## Revisión
-_(vacío)_
+
+**Intento 1** (claudartist, 2026-12-14). Hoja del lote: `sprites/terreno/hoja_terreno.png`; en movimiento, `hoja_terreno.gif`. Control automático: pasa.
+- **Cómo se monta:** interior; encima `arriba`, luego `izquierda`, `derecha` y `abajo`, y al final los `arriba_fin`, que solo ocupan la esquina y pueden ir los dos en un pilar de 1. Cada borde, hacia lo que no sea `#`. `montar()`, en `sprites/terreno/hoja.py`, lo hace así.
+- **Excepción:** debajo del caramelo, el suelo va sin nata ni contorno. Con ellos parecía que se podía pisar el fondo.
+- **Pies:** la nata lleva contorno en su primera fila, así que los personajes se dibujan 1 px más abajo, con su contorno sobre el del suelo. Si no, la línea sale doble.
+- **Interior:** el brillo del bisel va solo en la esquina de cada onza, para que de lejos no moleste. La almendra sale en 1 de cada 17 bloques y nunca en la fila de arriba.
+- **Casos probados en la hoja:** suelo largo, pared de 6, balda, pilar, escalón y hoyo.
+- **Ficheros:** `sprites/terreno/suelo/suelo_<pieza>.png`, con `_1` y `_2` si hay varias. Fuente: `sprites/terreno/dibujar.py`.

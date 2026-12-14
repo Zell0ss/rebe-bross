@@ -26,6 +26,7 @@ Viabilidad del N1 respondida: se puede montar tal cual.
 **Fase 2 (el nivel 1 con cajas)** — abierta el 2026-12-14, rama `fase2-nivel1`, plan en `docs/fase2/PLAN.md`.
 Un prototipo desechable ya acaba el nivel con las tres cosas: el mapa se puede completar.
 Plan y D20 aprobados por Josem.
-Siguiente: **claudcoder**, H1 (las reglas del nivel y el bot). Josem juega el nivel como muy tarde el 18 de diciembre.
+H1 (las reglas del nivel y el bot que lo acaba) está aprobado, con 91 pruebas.
+Siguiente: **claudcoder**, H2 (el nivel jugable con cajas). Josem juega el nivel como muy tarde el 18 de diciembre.
 
 Lo que queda de la fase 1: H3 es la consola: su prueba técnica pasa delante en cuanto llegue.

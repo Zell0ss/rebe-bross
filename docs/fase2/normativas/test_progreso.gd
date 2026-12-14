@@ -79,6 +79,7 @@ func test_brote_acaba_el_nivel_aunque_se_llegue_por_el_aire() -> void:
 		var ev := _n(s, 20, Entrada.de(1)) + _n(s, 100, Entrada.de(1, salta))
 		assert_eq(ev.count(&"brote"), 1)
 		assert_true(s.fin)
+		assert_true(s.en_suelo, "no se queda colgado en el aire")
 		var quieto := s.pos
 		assert_eq(_n(s, 30, Entrada.de(1, true, true, true)).size(), 0)
 		assert_eq(s.pos, quieto, "acabado, ya no se mueve nada")

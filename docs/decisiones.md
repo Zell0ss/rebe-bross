@@ -59,6 +59,14 @@ Formato: **D<n> (fecha) — decisión.** Por qué. Quién.
     el tamaño del personaje, así que no toca los huecos ni obliga a redibujarlo. No sirve para planear, porque le
     quitaría valor al doble salto. El objeto definitivo está por cerrar.
   - Los números son puntos de partida: las medidas las fija Josem jugando el gimnasio.
+- **D15 (2026-12-14) — Las reglas del juego, en una simulación propia, sin nodos ni física de Godot** (`nucleo/`). Claudquitecto.
+  Avanza a pasos fijos de 1/60 s y la escena solo dibuja. Así un bot juega miles de pasos por segundo sin ventana y
+  puede comprobar que un reto no se pasa sin su habilidad; volver al banco es rehacer unos datos; y el salto mide lo
+  que dice su número. El precio es escribir los choques con los tiles, que en un mapa de cuadros son pocas líneas.
+  Se descartó `CharacterBody2D`: ahorra esos choques, pero ata las reglas a la escena.
+- **D16 (2026-12-14) — Formato de los mapas:** texto con cabecera, una línea `mapa:` y una letra por tile. Claudquitecto.
+  Un símbolo desconocido es un error con línea y columna. Detalle en `docs/fase1/PLAN.md`, tarea 1. El visor y el
+  futuro editor usarán el mismo archivo. Los números del juego van en `mundo/parametros.tres`, en tiles y segundos.
 
 ## Propuestas (sin aprobar)
 

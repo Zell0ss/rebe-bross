@@ -1,6 +1,6 @@
 # Catálogo de retos
 
-Estado: **R1 a R8 aprobados por Josem el 2026-12-14 (D14).** Falta la viabilidad del claudquitecto.
+Estado: **R1 a R8 aprobados por Josem el 2026-12-14 (D14).** Viabilidad respondida el 2026-12-14.
 Sin medidas ni mapas hasta que se juegue el gimnasio (`mecanicas.md` §7). Ningún reto está probado.
 
 ## Para el nivel del 25
@@ -88,7 +88,20 @@ El donut y el cupcake son rosas y la paleta no tiene rosa: se decide antes de ha
 
 ## Viabilidad
 
-_(la rellena el claudquitecto)_
+_Claudquitecto, 2026-12-14._
+
+**1. R6 y R7 comparten la pieza.** Es un bloque sólido que se mueve: la tarta cae y la galleta se desliza por su carril. El primero cuesta casi todo; el segundo añade el empujón y los topes. Si falta tiempo, quitar R7 ahorra poco código, pero sí su dibujo y su prueba.
+
+**2. Sí, el bot puede, con dos grados de seguridad.**
+- **R3 y R5:** el medidor prueba todos los momentos de salto, así que dice si una altura o un hueco se puede pasar sin doble salto.
+- **R6 y R7:** el bot juega sin la habilidad y se comprueba que no llega. Es una búsqueda amplia, no una demostración.
+
+**Avisos para el mapa, con los números de partida**
+- **R3:** la pared, de 4 o 5 tiles. Con 3 sube cualquiera.
+- **R5:** el río, de 7 a 9. El de 6 todavía lo cruza Josem si apura.
+- **R4 y R8:** la carga sigue después de romper. Detrás de cada bizcocho hacen falta al menos 4 tiles de suelo, o Josem acaba en el caramelo. En la isla de R8 se nota más.
+- **R6, sin resolver:** para romper el bizcocho, Josem acaba justo debajo de la tarta. Propongo que la tarta tiemble medio segundo y no caiga mientras haya alguien debajo. Decide el claudesigner.
+- **Bizcochos que se tocan se rompen juntos.** Para separarlos, basta un tile de aire o de suelo.
 
 Preguntas para el claudquitecto:
 1. R6 y R7 piden piezas que se mueven. ¿Comparten la misma, o son dos trabajos?

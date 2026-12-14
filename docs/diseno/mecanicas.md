@@ -1,6 +1,6 @@
 # Mecánicas
 
-Estado: **aprobadas por Josem el 2026-12-14 (D14).** Falta la viabilidad del claudquitecto.
+Estado: **aprobadas por Josem el 2026-12-14 (D14).** Viabilidad respondida el 2026-12-14.
 Los números son puntos de partida para el gimnasio, no medidas. 1 tile = 16 px; los héroes miden 2 de alto.
 
 ## 1. Controles
@@ -88,7 +88,35 @@ Necesita escalones de 1 a 6 tiles de alto, huecos de 2 a 10 de largo, un bizcoch
 
 ## Viabilidad
 
-_(la rellena el claudquitecto)_
+_Claudquitecto, 2026-12-14. Las cifras salen de un prototipo desechable con los números de partida; la sensación está sin probar._
+
+**1. Qué es caro o arriesgado para el 25**
+
+| Coste | Qué |
+|---|---|
+| Barato | Correr, saltar, doble salto, cambio, carga, bizcocho, caramelo, croissant, corazones. Entra todo en el gimnasio |
+| Barato, en el nivel | Banco, carteles, cosas perdidas, Brote con su texto |
+| Medio | La pieza que se mueve: tarta y galleta (ver `retos.md`) |
+| Arriesgado | La consola, que no ha llegado: ni rendimiento ni botones están probados. Y el arte, porque no sabemos cuánto cuesta un sprite |
+
+Propongo dejar fuera del 25 el **paraguas** (ningún reto de R1 a R8 lo pide) y el **guardado** (con un solo nivel basta el banco).
+
+**2. Volver al banco: casi nada.** El mapa no cambia nunca; lo roto y lo movido se apunta aparte. Volver al banco es borrar esos apuntes y conservar lo recogido.
+
+**3. El visor y el editor no condicionan nada más.** El mapa es un texto con una letra por tile, que el visor lee tal cual y el editor podrá escribir (D16). El formato está en `docs/fase1/PLAN.md`, tarea 1.
+
+**Lo que sale con los números de partida**
+
+| | Josem | Rebeca |
+|---|---|---|
+| Altura máxima | 3 tiles | 5 tiles |
+| Hueco con margen | 5 | 9 |
+| Hueco justísimo (despegar en 3 fotogramas) | 6 | 10 |
+
+**Lo que necesito del claudesigner.** Entre paréntesis, lo que hace el gimnasio mientras tanto:
+- ¿Rebotar en un enemigo devuelve el segundo salto a Rebeca? (Sí. La idea del donut de Reyes lo necesita.)
+- El caramelo quema al hundirse medio tile, no al rozarlo. Si no, saltar justo en el borde falla siempre. (Así está.)
+- La carga se acaba al salirse de una plataforma, para que no sirva de salto. (Así está.)
 
 Preguntas para el claudquitecto:
 1. ¿Qué de lo marcado para el 25 es caro o arriesgado?

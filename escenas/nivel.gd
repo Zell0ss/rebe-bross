@@ -18,6 +18,7 @@ const TILE := Mapa.TILE
 const ERRORES_A_LA_VISTA := 6
 const FIN_SIN_TEXTOS := "FIN"
 const TAMANO_LETRA := 10
+const PIEZA_GRANDE := {Pieza.Tipo.TARTA: 64.0, Pieza.Tipo.GALLETA: 48.0}   # ancho desde el que es la grande
 
 enum Cierre { NO, FRASES, PANTALLA }        # qué se ve al llegar a Brote
 
@@ -653,15 +654,22 @@ func _dibujar_brote(celda: Vector2i) -> void:
 		draw_rect(Rect2(p + Vector2(lado * 4 - 1, -15), Vector2(3, 3)), _color(Tono.BORDE))
 
 
+## El sprite y la animación de una tarta o galleta. El lienzo es su caja entera.
+func dibujo_de_pieza(z: Pieza) -> Array:
+	var sprite := "tarta" if z.tipo == Pieza.Tipo.TARTA else "galleta"
+	return [sprite, "grande" if z.caja.size.x >= PIEZA_GRANDE[z.tipo] else "pequena"]
+
+
 ## Rosa con nata y guindas. Antes de caer tiembla, y suelta migas mientras tiembla y cae.
 func _dibujar_tarta(z: Pieza) -> void:
 	var r := z.caja
 	if z.estado == Pieza.Estado.TIEMBLA:
 		r.position.x += 1 if _reloj % 4 < 2 else -1
-	_caja(r, Tono.TARTA)
-	draw_rect(Rect2(r.position + Vector2(1, 1), Vector2(r.size.x - 2, 5)), _color(Tono.BORDE))
-	for x in range(8, int(r.size.x), TILE):
-		draw_circle(r.position + Vector2(x, 3), 2.5, _color(Tono.CARAMELO))
+	if not _pintar_en(dibujo_de_pieza(z), r.position):
+		_caja(r, Tono.TARTA)
+		draw_rect(Rect2(r.position + Vector2(1, 1), Vector2(r.size.x - 2, 5)), _color(Tono.BORDE))
+		for x in range(8, int(r.size.x), TILE):
+			draw_circle(r.position + Vector2(x, 3), 2.5, _color(Tono.CARAMELO))
 	if z.estado == Pieza.Estado.TIEMBLA or z.estado == Pieza.Estado.CAE:
 		for i in migas:
 			var x := z.caja.position.x + 4 + i * (z.caja.size.x - 8) / maxi(migas - 1, 1)
@@ -670,11 +678,33 @@ func _dibujar_tarta(z: Pieza) -> void:
 
 
 func _dibujar_galleta(z: Pieza) -> void:
+	if _pintar_en(dibujo_de_pieza(z), z.caja.position):
+		return
 	_caja(z.caja, Tono.GALLETA)
 	_caja(z.caja.grow(-3), Tono.GALLETA)
 	for y in range(9, int(z.caja.size.y) - 4, 11):
 		for x in range(8, int(z.caja.size.x) - 4, 11):
 			draw_circle(z.caja.position + Vector2(x + (y % 2) * 4, y), 2, _color(Tono.TINTA))
+
+
+## Pinta con la esquina de arriba a la izquierda en «sitio». Falso si no hay dibujo.
+func _pintar_en(dibujo: Array, sitio: Vector2) -> bool:
+	var textura := sprites.textura(dibujo[0], dibujo[1], sprites.fotograma(dibujo[0], dibujo[1], _reloj))
+	if textura:
+		draw_texture(textura, sitio.round())
+	return textura != null
+
+
+## Lo mismo, para lo que se apoya en el suelo.
+func _pintar_en_el_suelo(dibujo: Array, pies: Vector2, direccion := 1) -> bool:
+	var textura := sprites.textura(dibujo[0], dibujo[1], sprites.fotograma(dibujo[0], dibujo[1], _reloj))
+	if textura:
+		_pintar_apoyado(textura, pies, direccion)
+	return textura != null
+
+
+func _pies(celda: Vector2i) -> Vector2:
+	return Vector2((celda.x + 0.5) * TILE, (celda.y + 1) * TILE)
 
 
 # --- Paleta ---

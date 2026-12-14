@@ -134,6 +134,7 @@ Lo que falta por dibujar, con el nombre y el lienzo con que el juego lo buscará
 
 ### Tarea 8: el paquete
 
+- [ ] Renombrar el lanzador a `Rebe Bross.sh` (D23), también en `## Comandos` y en las instrucciones de copia. La carpeta `ports/rebebros/` se queda igual.
 - [ ] Paquete final, instrucciones de copia a la SD y comprobación desde una carpeta vacía.
 
 **PARADA H3. Pasa** si Josem lo juega entero **en la consola**, a unos 60 fps y con los botones bien.

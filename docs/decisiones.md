@@ -83,8 +83,8 @@ Formato: **D<n> (fecha) — decisión.** Por qué. Quién.
   sería más simple, pero se verían a saltos. El nivel se da por completable cuando un bot lo acaba y una prueba repite su partida.
 - **D22 (2026-12-14) — El arte entra por nombre de fichero:** un PNG por fotograma, y `mundo/animaciones.cfg` dice cuántos hay y a qué
   velocidad van. Josem, a propuesta del claudquitecto. Así el claudartist añade o ajusta animaciones sin tocar código, y lo que falte sale como caja.
-- **D23 (2026-12-14) — El juego se llama «Rebe Bross»,** con dos eses, como la carpeta del proyecto. Josem. Los nombres internos
-  (`rebebros`, `RebeBros.sh`) no cambian: no se ven al jugar y cambiarlos obligaría a rehacer la copia a la SD.
+- **D23 (2026-12-14) — El juego se llama «Rebe Bross»,** con dos eses, como la carpeta del proyecto. Josem. El lanzador pasa a
+  llamarse `Rebe Bross.sh`, porque su nombre sale en el menú de la consola. La carpeta interna `rebebros` no cambia: no se ve.
 
 ## Propuestas (sin aprobar)
 

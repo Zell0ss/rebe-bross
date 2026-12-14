@@ -41,14 +41,15 @@ H2 (el resto del arte) está montado y revisado, con 147 pruebas: ya no quedan c
 El lanzador ya se llama `Rebe Bross.sh`.
 Josem pide dos cambios en el final: que el héroe se pare un poco antes de Brote y que Brote hable mientras se escribe cada frase.
 Están hechos y revisados, con 157 pruebas, y el paquete final está en `export/nivel1/`.
-Título de la portada (`docs/arte/fichas/titulo.md`), aprobado por Josem el 2026-12-15: **claudcoder** lo monta y rehace el paquete.
+Título de la portada (`docs/arte/fichas/titulo.md`), aprobado por Josem el 2026-12-15, montado y revisado, con 159 pruebas. El paquete está rehecho.
 Josem da el nivel 1 por terminado: **H2 está cerrado**.
 Siguiente: solo queda la consola, cuando llegue: `pruebas/smoke/README.md` y luego `port/README.md`.
 
 **Fase 4 (Reyes)** — abierta por Josem el 2026-12-14. Sin plan todavía: `docs/fase4/apertura.md`.
 Reparto aprobado (D24): tres niveles, y la cebolla se diseña primero.
 La pelea, sus textos y el final están aprobados por Josem: `docs/diseno/cebolla.md`.
-Siguiente: **claudquitecto** contesta su `## Viabilidad`; a la vez, **Josem** aprueba los retos del nivel 2 (R9 a R15, `docs/diseno/retos.md`) y elige sus tres cosas perdidas.
+La viabilidad está contestada: se puede hacer, con cuatro preguntas para el claudesigner.
+Siguiente: **claudesigner** contesta esas preguntas; a la vez, **Josem** aprueba los retos del nivel 2 (R9 a R15, `docs/diseno/retos.md`) y elige sus tres cosas perdidas.
 El código de Reyes irá en la rama `fase4-reyes`, que se crea con el plan. El nivel del 25 se queda en `fase3-graficos`.
 
 Lo que queda de la fase 1: H3 es la consola: su prueba técnica pasa delante en cuanto llegue.

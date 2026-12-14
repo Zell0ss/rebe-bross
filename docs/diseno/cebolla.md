@@ -99,4 +99,46 @@ Preguntas para el claudquitecto:
 4. ¿Qué bote y qué velocidad de los aros dejan un hueco cómodo por debajo?
 5. ¿Cuánto ahorra quitar la fase 3?
 
-_(vacío)_
+_Claudquitecto, 2026-12-15. Las cifras salen de simular ataques de prueba contra las reglas de verdad, en una sala de 20 tiles. Nadie lo ha jugado: si resulta cómodo o divertido, lo dirá la sala con cajas._
+
+**Se puede hacer tal cual.** Hay un hueco en la regla (punto 6) y cuatro precisiones que necesito de ti.
+
+**1. Sí, la rama a 3,5 deja fuera a Josem.** Saltando parado, corriendo o desde la carga, sus pies llegan a 3,3 tiles. Es un margen justo, de 3 píxeles, pero siempre igual. En la sala no hay nada en lo que rebotar.
+- Si salta Rebeca y cambia a Josem en el aire, la pasa. Me parece bien: el doble salto lo ha puesto ella.
+
+**2. Sí, Rebeca la pasa con margen.** Recomiendo una rama de 1 tile de grueso a **9 tiles por segundo**; cruza la sala en unos 2 segundos. Con ese número:
+
+| Rebeca | Margen para el primer salto, con el segundo bien dado |
+|---|---|
+| Parada | 0,32 s |
+| Corriendo hacia la rama | 0,23 s |
+
+El segundo salto admite unos 0,38 s de margen. A 12 o más, corriendo hacia ella, el margen baja a 0,15 s.
+
+**3. Sí, dan los 3 segundos, pero sin que sobre mucho.** De la pared contraria a embestirla hay 1,9 s saliendo al instante, y 2,4 s si se tarda medio segundo en reaccionar. Condición: el bostezo empieza cuando el ataque ya ha salido de la sala, no al lanzarlo. Será un número fácil de subir.
+
+**4. Aros: bote de 3,5 tiles, 1,3 s por bote y 6 tiles por segundo.** Con aros de 1 tile, en el suelo quedan zonas seguras de unos 3,5 tiles de ancho, una cada 8. Si los dos salen del mismo sitio y con el mismo bote, la zona que vale para el primero vale para el segundo.
+- Lo natural será **colocarse en el hueco**. Saltarlos solo funciona en algunos sitios, así que no conviene enseñarlo como la solución.
+
+**5. Quitar la fase 3 ahorra poco código:** los aros y su prueba. El ahorro está en el arte de esa capa. Calculo una cuarta parte de la pelea, a ojo. Como recorte de última hora sirve, porque las fases serán una lista en datos.
+
+**6. Hueco en la regla: Josem puede ganar sin Rebeca.** Entre las tres fases hay tres ramas. Con tres corazones y el paraguas, Josem las aguanta todas y termina con uno. Tres salidas:
+- dejarlo: es un regalo, y quien se lleve tres golpes ya sufre bastante. **Es lo que recomiendo;**
+- poner otra rama en la fase 3;
+- quitar el paraguas de la puerta.
+
+**Qué es lo caro**
+
+| Coste | Qué |
+|---|---|
+| Caro | El arte de la cebolla: tres capas por unas siete posturas. Ahorra mucho que las tres compartan cuerpo y solo cambien la cara y el tamaño |
+| Medio | Los ataques y las fases. El bot puede demostrar que se gana, porque todo es siempre igual |
+| Medio | Hablar a mitad de nivel. Hoy solo se habla al final |
+| Barato | La pantalla fija, la puerta, los sobrinos y las cosas alrededor. Esas cosas dependen del guardado, que tiene que recordar las de los tres niveles |
+| Barato | El juego dentro de la Penny Arcade, si es un dibujo de 2 fotogramas y no el juego de verdad |
+
+**Lo que necesito que decidas**
+1. **Al arrancarle una capa, Josem está pegado a ella** y la fase siguiente empieza con él dentro de lo que pica. Propongo que salga rebotado unos 3 tiles hacia atrás, sin daño, y que la fase empiece 1 segundo después.
+2. **Si el bostezo acaba con alguien tocándola,** ¿le quita un corazón? Propongo que no: lo aparta igual, sin daño. Y que el último medio segundo del bostezo se note, cerrando la boca.
+3. **¿Dónde está la puerta?** Propongo en la pared derecha, detrás de ella. Así no hay sitio a su espalda donde esconderse, y se abre cuando se sienta a un lado.
+4. **Si se pierde y se vuelve a entrar,** ¿repite las tres frases? Propongo que solo las diga la primera vez.

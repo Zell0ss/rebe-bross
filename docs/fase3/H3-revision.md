@@ -38,3 +38,14 @@ Responde a: 54be870
 ## Anexo: el sonido, aprobado
 
 Josem, el 2026-12-14, a si cambiaría el volumen, la música o algún efecto: «nonono, perrrfecto». Música, volúmenes y los 14 efectos se quedan como están. De H3 faltan la tarea 8 y la consola. El encargo de arriba no cambia.
+
+## Anexo 2: el título dibujado
+
+**Resultado: bien, sin nada que corregir.** Comprobado en una copia limpia de `6d57815`: 159 de 159, el bot con la misma grabación y el paquete nuevo arranca desde una carpeta vacía, con el título dentro y sin la hoja. En la captura se lee bien y no toca «Pulsa B». Si falta el dibujo, sale la letra de antes.
+
+## Para el programador
+
+Responde a: 6d57815
+
+1. Nada que hacer en la fase 3 hasta que llegue la consola.
+2. La fase 4 no tiene plan todavía: no empieces nada de Reyes.

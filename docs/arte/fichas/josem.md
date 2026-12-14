@@ -1,11 +1,11 @@
 ---
 sprite: josem
-estado: boceto
+estado: lista
 tecnica: codigo
 tamano: 24x32
 intentos: 0             # tope: 5
 ---
-Boceto de la carga elegido. Falta que Josem confirme la hoja del cuerpo. Va en el mismo lote que Rebeca, el primero de todos.
+Va en el mismo lote que Rebeca, el primero de todos: marcan la escala del resto.
 
 ## Para qué sirve
 Héroe jugable, en todos los retos. Lo suyo es la carga: R4, R6, R7 y R8. El jugador tiene que distinguirlo de Rebeca de un vistazo y ver, sin leer nada, que embiste con el hombro.
@@ -54,9 +54,9 @@ Velocidades de partida: se ajustan al verlas en el juego.
 La paleta no tiene gris. Si la barba se ve morada a tamaño real, no se cambia la paleta: se enseña en la hoja junto a una versión en `6E4630` `94684A` y decide Josem.
 
 ## Boceto
-- **Cuerpo, quieto, correr y salto:** `sprites/sketches/1797071910301.png`, fila «JOSE GRANDE». Las filas de pequeño no se usan.
+- **Cuerpo, quieto, correr y salto:** `sprites/sketches/1797071910301.png`, fila «JOSE GRANDE», confirmada por Josem el 2026-12-14. Las filas de pequeño no se usan.
 - **Carga y choque:** `sprites/sketches/jose charge.jpeg`, elegido por Josem el 2026-12-14. De él salen la barba gris, la mueca y las gafas torcidas del choque. La postura de la embestida se corrige como dice «La carga».
-- **Descartado:** `sprites/sketches/jose charge 2.jpg`. En el choque empuja con la mano y parece que dice «alto».
+- **Descartado:** el segundo candidato. En el choque empuja con la mano y parece que dice «alto».
 
 ## Revisión
 _(vacío)_

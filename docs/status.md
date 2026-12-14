@@ -1,13 +1,12 @@
 # Estado
 
-**Fase 0 (visión, sin código)** — en curso, 2026-12-13.
+**Fase 0 (visión, sin código)** — cerrada el 2026-12-14, salvo la prueba en la consola.
 
 Hecho: visión, decisiones D1-D14, mecánicas y retos del primer nivel (`docs/diseno/`), flujo de trabajo (`docs/flujo.md`), estilo A elegido (`docs/estilo.md`, `mundo/paleta.hex`), rutina de
 sprites con Grok, hojas de prueba en `sprites/sketches/` y un enemigo de prueba hecho con Blender
 (`sprites/enemigos/croissant/`, método en `sprites/sketches/automation.md`).
 
-Falta para cerrar la fase 0:
-1. Josem elige la hoja definitiva de Rebeca y Josem (hay una de prueba en `sprites/sketches/`).
+Hoja definitiva de Rebeca y Josem elegida: `sprites/sketches/1797071910301.png`. Sus fichas (`docs/arte/fichas/`) están en `lista`: le toca al **claudartist**.
 
 Preparado: smoke test en `pruebas/smoke/` (D8), pendiente de probar en la consola, que aún no ha llegado (se espera esta semana).
 

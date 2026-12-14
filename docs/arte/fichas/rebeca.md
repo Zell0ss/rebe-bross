@@ -1,0 +1,57 @@
+---
+sprite: rebeca
+estado: lista
+tecnica: codigo
+tamano: 24x32
+intentos: 0             # tope: 5
+---
+Va en el mismo lote que Josem, el primero de todos: marcan la escala del resto.
+
+## Para qué sirve
+Heroína jugable, en todos los retos; el juego empieza con ella. Lo suyo es el segundo salto: R3, R5, R6, R7 y R8. El jugador tiene que distinguirla de Josem de un vistazo y ver cuándo ha gastado el segundo salto.
+
+## Rasgos
+1. Melena castaña por los hombros.
+2. Gafas.
+3. Bufanda amarilla, que se mueve con ella.
+4. Abrigo largo oscuro.
+
+Las zapatillas blancas acompañan y ayudan a leer los pasos.
+
+## Animaciones
+Velocidades de partida: se ajustan al verlas en el juego.
+
+| Nombre | Fotogramas | Velocidad | Notas |
+|---|---|---|---|
+| quieto | 2 | 2 por segundo | Respira: sube y baja 1 px. La bufanda cuelga |
+| correr | 6 | 12 por segundo | Ya existe: `sprites/personajes/rebe/`. Es el punto de partida, no se rehace sin motivo |
+| salto | 1 | | Subiendo, con la bufanda hacia abajo |
+| caida | 1 | | Bajando, con la bufanda hacia arriba. También cuando ya ha gastado el segundo salto |
+| segundo salto | 2 | 10 por segundo | Rodillas recogidas y brazos abiertos; la bufanda da un latigazo. Sin voltereta ni giro de espaldas |
+| golpe | 1 | | Al recibir daño y hundida en el caramelo |
+
+**Prueba:** las siluetas en negro de salto, segundo salto y caída se distinguen entre sí.
+
+**Medidas:** el cuerpo ocupa 24×32. El lienzo de correr mide 38×36 para que quepa la bufanda; el mismo en todas las animaciones, con los pies en la misma línea y el cuerpo en el mismo sitio. La caja de choque mide 12×28 y no cambia.
+
+## Colores
+Los que ya usa `sprites/personajes/rebe/dibujar.py`.
+
+| Parte | Colores |
+|---|---|
+| Piel | `F3DDB3` `DDB98A` |
+| Pelo | `4A2A1A` `6E4630` `94684A` |
+| Gafas | `23585C` |
+| Bufanda | `E8A33D` `C97A28` |
+| Abrigo | `2E2038` `553A5C` `85607F` |
+| Pantalón | `3C8582` `23585C` |
+| Zapatillas | `FFF4DC` `B893A4` |
+| Contorno | `2B1408` |
+
+**Ojo al verlos juntos:** el pantalón de Rebeca y el chaleco de Josem usan el mismo teal. Si en la hoja se confunden, el pantalón pasa a `23585C` y `16343A`, más oscuro, como en el boceto.
+
+## Boceto
+`sprites/sketches/1797071910301.png`, fila «REBE GRANDE», confirmada por Josem el 2026-12-14. Las filas de pequeña no se usan. No hay boceto del segundo salto: se parte de la pose de salto y de la descripción de arriba.
+
+## Revisión
+_(vacío)_

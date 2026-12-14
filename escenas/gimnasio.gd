@@ -46,8 +46,9 @@ var automatico: bool
 var _salida: Vector2                        # dónde empezó el modo automático
 var _pasos_auto: int
 var _fotogramas: int                        # desde el último informe de fps
-var _reloj_fps: float
-var _peor_s: float
+var _reloj_us: int
+var _peor_us: int
+var _previo_us: int
 var _paleta: PackedColorArray
 var _pausado: bool
 var _pausa_antes: bool
@@ -123,15 +124,19 @@ func camara() -> Vector2:
 	return (centro - PANTALLA / 2).round().clamp(Vector2.ZERO, tope)
 
 
-func _process(delta: float) -> void:
-	_fotogramas += 1
-	_reloj_fps += delta
-	_peor_s = maxf(_peor_s, delta)
-	if _reloj_fps >= informe_fps_s:
-		print("GIMNASIO fps=%.1f peor_ms=%.1f" % [_fotogramas / _reloj_fps, _peor_s * 1000])
+## Con el reloj de verdad: el `delta` que da Godot viene suavizado y escondería los tirones.
+func _process(_delta: float) -> void:
+	var ahora := Time.get_ticks_usec()
+	if _previo_us > 0:
+		_fotogramas += 1
+		_reloj_us += ahora - _previo_us
+		_peor_us = maxi(_peor_us, ahora - _previo_us)
+	_previo_us = ahora
+	if _reloj_us >= informe_fps_s * 1e6:
+		print("GIMNASIO fps=%.1f peor_ms=%.1f" % [_fotogramas * 1e6 / _reloj_us, _peor_us / 1000.0])
 		_fotogramas = 0
-		_reloj_fps = 0
-		_peor_s = 0
+		_reloj_us = 0
+		_peor_us = 0
 
 
 func _physics_process(_delta: float) -> void:

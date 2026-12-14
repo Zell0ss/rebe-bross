@@ -343,9 +343,10 @@ func _draw() -> void:
 		origen.x += temblor_px if _temblor % 2 == 0 else -temblor_px
 	draw_set_transform(-origen)
 	_dibujar_marcas(origen)
+	_dibujar_objetos()                      # detrás del héroe, para no taparle la cara
 	_dibujar_heroe()                        # antes que el mapa, para que el caramelo lo tape
 	_dibujar_mapa(origen)
-	_dibujar_objetos()
+	_dibujar_piezas()
 	for c in partida.croissants:
 		if c.vivo:
 			_caja(c.caja(), Tono.CROISSANT)
@@ -436,6 +437,9 @@ func _dibujar_objetos() -> void:
 			draw_circle(centro, 4, _color(Tono.COSA))
 	if m.brote != Mapa.NINGUNA:
 		_dibujar_brote(m.brote)
+
+
+func _dibujar_piezas() -> void:
 	for z in partida.piezas:
 		if z.tipo == Pieza.Tipo.TARTA:
 			_dibujar_tarta(z)

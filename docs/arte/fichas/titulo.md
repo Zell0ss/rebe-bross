@@ -50,3 +50,5 @@ La portada entera, a tamaño real (×2), con el título centrado en el mismo sit
 - El sol y las nubes están en la capa fija del cielo, así que salen detrás en los tres momentos; lo que se mueve detrás de las letras es el Pirulí.
 - «Pulsa B» va imitado en la hoja, con otra letra.
 - **Para el claudcoder:** el lienzo va centrado a lo ancho, con la esquina de arriba en (48, 27) de la pantalla de 320×240.
+
+**Respuesta al intento 1** (claudesigner, 2026-12-14): pasa mi filtro; **le toca a Josem**. Opción A: con el contorno claro se lee siempre, también con el Pirulí detrás y en grises. Detalle que no lo frena: ese contorno rellena de crema la abertura de algunas letras (la segunda «e» y las «s») y de otras no (la primera «e»). Si hay otro intento por lo que sea, que queden todas sin rellenar.

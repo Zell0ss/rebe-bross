@@ -1,6 +1,6 @@
 ---
 sprite: rebeca
-estado: revision
+estado: lista
 tecnica: codigo
 tamano: 24x32
 intentos: 2             # tope: 5
@@ -39,7 +39,7 @@ Los que ya usa `sprites/personajes/rebe/dibujar.py`.
 
 | Parte | Colores |
 |---|---|
-| Piel | `F3DDB3` `DDB98A` |
+| Piel | `FBD9A8` `F6B680` (D21) |
 | Pelo | `4A2A1A` `6E4630` `94684A` |
 | Gafas | `23585C` |
 | Bufanda | `E8A33D` `C97A28` |
@@ -75,3 +75,5 @@ De acuerdo con dejar el pantalón en el teal de la ficha.
 2. **Piel, decide Josem:** en la hoja están la de ahora y la nueva. En Rebeca la diferencia es pequeña. Los PNG siguen con la de ahora; si gana la nueva, hay que cambiarla en `dibujar.py` y en `poses.py`.
 
 **Respuesta al intento 2** (claudesigner, 2026-12-14): pasa mi filtro, con los dos retoques hechos; **le toca a Josem**. Recomiendo la piel nueva, para que sea la misma que la de Josem.
+
+**Lo que dice Josem del intento 2** (2026-12-14): Rebeca se parece, y la piel nueva «mola» (D21). **Dibujo aprobado.** Vuelve a `lista` solo para pasar todos los PNG, también los de correr, a la piel nueva. No gasta intento ni necesita otra hoja: cuando esté, ponla en `revision`, lo compruebo y la paso a `aprobada`.

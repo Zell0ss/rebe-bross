@@ -23,8 +23,8 @@ Ningún sprite usa un color de fuera.
 |---|---|---|
 | tinta | `2B1408` `4A2A1A` `6E4630` `94684A` | contorno, chocolate, madera |
 | masa | `8A4513` `C97A28` `E8A33D` `FFD27A` | galleta, hojaldre, dorados |
-| crema | `B98A5E` `DDB98A` `F3DDB3` `FFF4DC` | nata, piel, luces |
-| cielo | `C8604A` `E88A5A` `F6B680` `FBD9A8` | atardecer |
+| crema | `B98A5E` `DDB98A` `F3DDB3` `FFF4DC` | nata, luces, brillo de la piel |
+| cielo | `C8604A` `E88A5A` `F6B680` `FBD9A8` | atardecer; y la piel de las personas, `FBD9A8` con sombra `F6B680` (D21) |
 | oliva | `36401C` `5C6B2A` `8C9A3E` `BFC668` | vegetación, colinas |
 | rojo | `5E1B1B` `9C2F2A` `CF5240` `EE8A6A` | peligro, fruta, daño |
 | teal | `16343A` `23585C` `3C8582` `7DB8A8` | chaleco de Josem, agua |

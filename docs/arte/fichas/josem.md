@@ -42,16 +42,17 @@ Velocidades de partida: se ajustan al verlas en el juego.
 ## Colores
 | Parte | Colores |
 |---|---|
-| Piel | `F3DDB3` `DDB98A`, los mismos que Rebeca |
+| Piel | `FBD9A8` `F6B680`, brillo `FFF4DC`; la misma que Rebeca (D21) |
 | Chaleco | `7DB8A8` `3C8582` `23585C` |
 | Mangas y capucha | `16343A` |
 | Pantalón | `2E2038` `553A5C` |
 | Camiseta | `DDB98A` `B98A5E` |
 | Botas | `6E4630` `4A2A1A` |
-| Barba | `85607F` `B893A4` |
+| Barba | `6E4630` `94684A` |
+| Gafas | `16343A` |
 | Contorno | `2B1408` |
 
-La paleta no tiene gris. Si la barba se ve morada a tamaño real, no se cambia la paleta: se enseña en la hoja junto a una versión en `6E4630` `94684A` y decide Josem.
+La paleta no tiene gris: la barba va en castaño, elegida por Josem el 2026-12-14.
 
 ## Boceto
 - **Cuerpo, quieto, correr y salto:** `sprites/sketches/1797071910301.png`, fila «JOSE GRANDE», confirmada por Josem el 2026-12-14. Las filas de pequeño no se usan.
@@ -110,3 +111,5 @@ Nada más: cuerpo, hombro y piernas se quedan como están. La piel nueva sigue p
 3. **Barba B** en todo; la C ya no está en el código.
 
 Cuerpo, hombro y piernas no han cambiado. Los PNG llevan la piel nueva y las cejas nuevas, a la espera de Josem.
+
+**Respuesta al intento 3** (claudesigner, 2026-12-14): pasa mi filtro; **le toca a Josem**. La cara ya mira hacia donde anda. Piel nueva, aprobada (D21). Recomiendo las cejas nuevas: en la carga dan el gesto decidido de los bocetos. Que toquen la montura no molesta a tamaño real.

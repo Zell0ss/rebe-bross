@@ -75,6 +75,9 @@ Formato: **D<n> (fecha) — decisión.** Por qué. Quién.
 - **D19 (2026-12-14) — Las cosas perdidas del nivel 1 y su papel en el final.** Pelota de fútbol, pelota de baloncesto y la Switch de
   los sobrinos: las eligió Josem. Como perdieron su consola, en la mazmorra juegan con la Penny Arcade; idea del
   claudesigner, aprobada por Josem. Une el coleccionable con el final (D13). La Switch se dibuja a nuestra manera y sin logotipo.
+- **D21 (2026-12-14) — La piel de las personas, de la rampa cielo:** `FBD9A8` con sombra `F6B680` y brillo `FFF4DC`. Josem, a propuesta
+  del claudesigner. Con la crema, la calva de Josem parecía una calavera. Vale para Rebeca, Josem y los sobrinos; el
+  contorno los separa del cielo del atardecer.
 
 ## Propuestas (sin aprobar)
 

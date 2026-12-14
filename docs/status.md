@@ -38,6 +38,8 @@ Música elegida por Josem: A en el nivel y B en la portada (`musica/LICENCIAS.md
 La música y la portada (H3, tareas 6 y 7) están hechas y revisadas, con 139 pruebas.
 Música y efectos, aprobados por Josem sin cambios.
 H2 (el resto del arte) está montado y revisado, con 147 pruebas: ya no quedan cajas en el nivel.
-Siguiente: **Josem** juega el nivel completo y decide si el héroe se para antes de llegar a Brote; **claudcoder** prepara el lanzador «Rebe Bross».
+El lanzador ya se llama `Rebe Bross.sh`.
+Josem pide dos cambios en el final: que el héroe se pare un poco antes de Brote y que Brote hable mientras se escribe cada frase.
+Siguiente: **claudcoder** los hace y prepara el paquete final (`docs/fase3/H2-revision.md`, anexo).
 
 Lo que queda de la fase 1: H3 es la consola: su prueba técnica pasa delante en cuanto llegue.

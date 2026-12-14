@@ -28,6 +28,7 @@ var banco: Vector2i                         # el último que se tocó, o Mapa.NI
 var llegando: bool                          # en la columna de Brote: ya no obedece y cae recto
 var fin: bool                               # ha llegado a Brote y pisa suelo
 var eventos: Array[StringName]              # lo ocurrido en el último paso
+var rotos_ahora: Array[Vector2i]            # bizcochos rotos en el último paso
 
 var _p: Parametros
 var _rotos := {}                            # celdas de bizcocho ya rotas
@@ -105,6 +106,7 @@ func copia() -> Partida:
 	s.llegando = llegando
 	s.fin = fin
 	s.eventos = eventos.duplicate()
+	s.rotos_ahora = rotos_ahora.duplicate()
 	s._rotos = _rotos.duplicate()
 	s._suelo_firme = _suelo_firme
 	s._salto_cortable = _salto_cortable
@@ -130,6 +132,7 @@ func caja() -> Rect2:
 
 func paso(e: Entrada) -> void:              # 1/60 s
 	eventos.clear()
+	rotos_ahora.clear()
 	if llegando:
 		e = Entrada.new()
 	var pulsa_saltar := e.saltar and not _saltar_antes
@@ -233,6 +236,8 @@ func _mover_x(direccion: int) -> void:
 		avance = vel.x * DT
 	pos.x += avance
 	if avance != 0 and _choca_de_lado(1 if avance > 0 else -1):
+		if cargando:
+			eventos.append(&"choque")
 		_acabar_carga()
 		vel.x = 0
 	elif cargando and _carga_restante <= 0:
@@ -267,6 +272,7 @@ func _romper(origen: Vector2i) -> void:
 		if celda(c.x, c.y) != Mapa.BIZCOCHO:
 			continue
 		_rotos[c] = true
+		rotos_ahora.append(c)
 		for v in Mapa.VECINAS:
 			pendientes.append(c + v)
 	eventos.append(&"bizcocho")

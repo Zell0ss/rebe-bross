@@ -175,6 +175,8 @@ func test_la_copia_lleva_todo_el_estado() -> void:
 					valor[0].pos.x += 7
 				elif campo == "piezas":
 					valor[0].caja.position.x += 7
+				elif campo == "rotos_ahora":
+					valor.append(Vector2i(7, 7))
 				elif campo == "cogidas":
 					valor[0] = true
 				else:

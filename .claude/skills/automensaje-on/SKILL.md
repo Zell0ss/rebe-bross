@@ -15,13 +15,17 @@ El trabajo se sigue pasando por archivos del repo, con commit (`docs/flujo.md` �
 | De | A | Cuándo | Ejemplo |
 |---|---|---|---|
 | Claudesigner | Claudquitecto | Retos o mecánicas aprobados por Josem, sin viabilidad | «Tienes retos: docs/diseno/retos.md, ## Viabilidad» |
+| Claudesigner | Claudquitecto | Duda de diseño contestada | «Tienes respuesta: docs/diseno/retos.md, ## Viabilidad» |
 | Claudquitecto | Claudesigner | Viabilidad contestada | «Tienes viabilidad: docs/diseno/retos.md» |
 | Claudquitecto | Claudcoder | Plan aprobado, encargo o revisión | «Tienes revisión: docs/fase1/H1-revision.md §2» |
 | Claudcoder | Claudquitecto | Informe | «Tienes informe: docs/fase1/H1-informe.md» |
+| Claudcoder | Claudesigner | Un reto no funciona o no se puede completar, ya escrito en el informe | «Reto con problema: docs/fase2/H1-informe.md, R6» |
 | Claudesigner | Claudcoder | Mapa nuevo o cambiado | «Tienes mapa: niveles/N1.txt» |
 | Claudesigner | Claudartist | Ficha en `lista` | «Tienes ficha: docs/arte/fichas/croissant.md» |
 | Claudartist | Claudesigner | Ficha en `revision`, o devuelta por llegar al tope | «Tienes hoja: docs/arte/fichas/croissant.md, ## Revisión» |
 | Claudesigner | Claudcoder | Ficha en `aprobada`, con el «sí» de Josem | «Sprite aprobado: docs/arte/fichas/croissant.md» |
+
+**Solo estos avisos.** Para cualquier otro cruce, díselo a Josem.
 
 **Si el rol no está abierto,** no abras ninguna sesión: dile a Josem cuál toca y la ruta.
 

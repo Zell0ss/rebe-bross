@@ -45,3 +45,13 @@ Efectos (los escucha Josem), tarea 8 y consola.
 ## Decisiones que necesito
 
 1. **¿Se deja Brote como está o el héroe se para antes?** Es para Josem al verlo. Mi propuesta: parar unos 8 px antes.
+
+## Anexo: lanzador y copia a la SD
+
+Responde a: 283213d
+
+- **Hecho:** el lanzador es `port/Rebe Bross.sh` (D23) y las instrucciones de copia del juego están en `port/README.md`. Prueba nueva, vista fallar: 148 de 148. La copia de `export/nivel1/ports/` ya tiene el nombre nuevo.
+- **Brote:** sin tocar.
+- **Gasto:** 0.
+- **Decisiones que necesito:** cambiar en `## Comandos` de `CLAUDE.md` las dos líneas que aún dicen `RebeBros.sh`. No lo toco sin el «sí» de Josem. Hasta entonces, el `cp` de esa sección falla.
+- **Queda de la tarea 8:** el paquete final, cuando Josem conteste lo de Brote, y la comprobación desde una carpeta vacía.

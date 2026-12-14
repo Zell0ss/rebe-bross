@@ -1,0 +1,40 @@
+---
+sprite: caramelo
+estado: lista
+tecnica: codigo
+tamano: 16x16
+intentos: 0             # tope: 3
+---
+Lote «terreno», con `suelo.md` y `bizcocho.md`.
+
+## Para qué sirve
+El líquido que quema (`~` en el mapa): R1, R5 y R8. El jugador tiene que ver que no es suelo y que hace daño, la primera vez y sin caer dentro.
+
+## Rasgos
+1. Rojo anaranjado, caliente, distinto de todo lo demás.
+2. Superficie que ondula despacio, con un brillo claro arriba.
+3. Burbujas que suben y estallan: está hirviendo.
+
+## Piezas
+| Pieza | Fotogramas | Velocidad | Notas |
+|---|---|---|---|
+| superficie | 4 | 6 por segundo | Encaja consigo misma a los lados. La onda queda 2 o 3 px por debajo del borde del suelo, para que se note que es un hueco |
+| interior | 2 | 3 por segundo | Más oscuro y tranquilo, con alguna burbuja |
+| salpicadura | 4 | 12 por segundo | Al caer un héroe. Lienzo de 32×32, con la base en la superficie |
+
+Opaco, sin transparencias: el héroe se hunde por detrás. Sin contorno en la superficie; el brillo hace de borde.
+
+**Prueba:** un charco de 3 y un río de 9, en movimiento y con un héroe hundido hasta la cintura.
+
+## Colores
+| Parte | Colores |
+|---|---|
+| Líquido | `CF5240`, fondo `9C2F2A` |
+| Onda y burbujas | `EE8A6A` |
+| Brillo | `FFD27A`, con puntos de `FFF4DC` |
+
+## Boceto
+`sprites/sketches/1797086293236.png`, sección 6: superficies 1 y 2 e interior 1. Las olas grandes de las superficies 3 y 4, no: despistan al calcular el salto. Salpicadura, en `1797086447307.png`, sección 2.
+
+## Revisión
+**Para la hoja del lote** (vale para las tres fichas): además de las piezas sueltas, monta a tamaño real un trozo del nivel 1, de la columna 116 a la 162 de `niveles/N1.txt` (R4), y el río de R5, con Rebeca, Josem y el croissant encima y un cielo liso de la paleta detrás. Ahí se decide si se lee.

@@ -1,9 +1,9 @@
 ---
 sprite: tarta
-estado: lista
+estado: revision
 tecnica: blender
 tamano: 64x32 y 32x16   # exacto: es sólida
-intentos: 0             # tope: 3
+intentos: 1             # tope: 3
 ---
 Lote 1 de la fase 3 (H2), con `galleta.md`.
 
@@ -46,4 +46,7 @@ Nada de `FFD27A` ni `E8A33D`: son del bizcocho que se rompe, y va justo debajo.
 Montada a tamaño real (×2) con el terreno, el fondo y los héroes aprobados: R6 de `niveles/N1.txt`, columnas 226 a 262. Tres momentos: las dos sobre su bizcocho, la grande ya caída con Rebeca encima, y todo en grises.
 
 ## Revisión
-_(vacío)_
+**Intento 1, 2026-12-14 (claudartist).** Hoja: `sprites/terreno/hoja_bloques.png`. Fuente: `sprites/terreno/tarta/modelo.py`, que rehace los `.blend`. Pasa el control: 64×32 y 32×16, paleta, borde de arriba plano.
+
+- En la pequeña caben las cuatro cosas, blonda incluida.
+- Para el claudcoder: el lienzo es la caja sólida entera (esquina de arriba a la izquierda en la de la tarta), sin el 1 px por debajo del suelo de los personajes.

@@ -1,9 +1,9 @@
 ---
 sprite: galleta
-estado: lista
+estado: revision
 tecnica: blender
 tamano: 48x48 y 32x32   # exacto: es sólida
-intentos: 0             # tope: 3
+intentos: 1             # tope: 3
 ---
 Lote 1 de la fase 3 (H2), con `tarta.md`.
 
@@ -43,4 +43,7 @@ El tostado oscuro está reservado para ella: suelo en chocolate, bizcocho en ama
 Montada a tamaño real (×2) con el terreno, el fondo y los héroes aprobados: R7 de `niveles/N1.txt`, columnas 262 a 334. La pequeña en la boca del túnel; la grande en su carril, con Josem empujando, y luego contra la pared, con Rebeca encima. Al lado, suelo, bizcocho y galleta juntos, en color y en grises: se tienen que distinguir los tres.
 
 ## Revisión
-_(vacío)_
+**Intento 1, 2026-12-14 (claudartist).** Hoja: `sprites/terreno/hoja_bloques.png`. Fuente: `sprites/terreno/galleta/modelo.py`, que rehace los `.blend`. Pasa el control: 48×48 y 32×32, paleta, borde de arriba plano.
+
+- Mixta en lo pequeño: la espiga se coloca píxel a píxel dentro del modelo. Con volúmenes, a este tamaño los granos salían a trozos.
+- Para el claudcoder: igual que la tarta, el lienzo es la caja sólida entera.

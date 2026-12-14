@@ -16,7 +16,8 @@ Preparado: smoke test en `pruebas/smoke/` (D8), pendiente de probar en la consol
 **Fase 1 (gimnasio y consola)** — abierta el 2026-12-14, rama `fase1-gimnasio`, plan en `docs/fase1/PLAN.md`.
 La viabilidad de mecánicas y retos está respondida.
 
-Siguiente: **claudcoder**, H1 (las reglas). Después, H2 (la sala jugable) y Josem la juega, como muy tarde el 17 de
+H1 (las reglas) está aprobado, con 38 pruebas.
+Siguiente: **claudcoder**, H2 (la sala jugable). Después Josem la juega, como muy tarde el 17 de
 diciembre, para fijar las medidas. H3 es la consola: su prueba técnica pasa delante en cuanto llegue.
 
 Esperan al **claudesigner**: las preguntas de `## Viabilidad` en `docs/diseno/mecanicas.md` y `retos.md`. No frenan H1.

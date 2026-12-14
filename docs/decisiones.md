@@ -78,12 +78,13 @@ Formato: **D<n> (fecha) — decisión.** Por qué. Quién.
 - **D21 (2026-12-14) — La piel de las personas, de la rampa cielo:** `FBD9A8` con sombra `F6B680` y brillo `FFF4DC`. Josem, a propuesta
   del claudesigner. Con la crema, la calva de Josem parecía una calavera. Vale para Rebeca, Josem y los sobrinos; el
   contorno los separa del cielo del atardecer.
+- **D20 (2026-12-14) — La tarta y la galleta, una misma pieza: un rectángulo sólido que se mueve en píxeles, fuera de la cuadrícula.**
+  Josem, a propuesta del claudquitecto. En el mapa, las letras que se tocan forman una pieza y tienen que ser un rectángulo. Moverlas de tile en tile
+  sería más simple, pero se verían a saltos. El nivel se da por completable cuando un bot lo acaba y una prueba repite su partida.
 
 ## Propuestas (sin aprobar)
 
-- **D20 (2026-12-14) — La tarta y la galleta, una misma pieza: un rectángulo sólido que se mueve en píxeles, fuera de la cuadrícula.**
-  Claudquitecto. En el mapa, las letras que se tocan forman una pieza y tienen que ser un rectángulo. Moverlas de tile en tile
-  sería más simple, pero se verían a saltos. El nivel se da por completable cuando un bot lo acaba y una prueba repite su partida.
+_(ninguna)_
 
 ## Pendientes
 

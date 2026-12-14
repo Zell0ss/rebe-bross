@@ -3,7 +3,7 @@ fase: 2
 titulo: El nivel 1, con cajas
 plan: arquitecto        # crea contratos: letras del mapa, piezas, textos, grabación del bot
 fecha: 2026-12-14
-aprobado: pendiente de Josem
+aprobado: Josem, 2026-12-14, con D20
 ---
 
 # Fase 2: el nivel 1 con cajas — plan
@@ -123,6 +123,6 @@ Las piezas son sólidas por los cuatro lados para los héroes. En cada paso se m
 
 Responde a: ninguno, es el primer mensaje de la fase.
 
-1. **No empieces hasta que la cabecera diga que Josem lo ha aprobado.** Rama `fase2-nivel1`, que sale de `fase1-gimnasio`. Empieza por la tarea 1 y **para en H1**.
+1. Josem lo ha aprobado. Rama `fase2-nivel1`, que sale de `fase1-gimnasio`. Empieza por la tarea 1 y **para en H1**.
 2. Las normas se han ejecutado contra un prototipo desechable mío, con el mapa, el guion y los parámetros de verdad: pasan todas, y el bot acaba el nivel con las tres cosas en 90 segundos de juego. La única prueba antigua que falla es la de `test_reglas.gd` que nombra la tarea 3.
 3. Si llega la consola, el H3 de la fase 1 pasa delante.

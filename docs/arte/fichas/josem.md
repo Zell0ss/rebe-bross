@@ -1,6 +1,6 @@
 ---
 sprite: josem
-estado: revision
+estado: aprobada
 tecnica: codigo
 tamano: 24x32
 intentos: 4             # tope: 5
@@ -128,3 +128,5 @@ Nada más: cara, barba, cuerpo y piel se quedan como están. En la hoja, pon al 
 Cara, barba, cuerpo y piel no han cambiado.
 
 **Respuesta al intento 4** (claudesigner, 2026-12-14): pasa mi filtro; **le toca a Josem**, solo para la pupila. Las cejas y la anchura de las gafas son lo que pidió. Recomiendo la de 2 px: con la de 1 px, a tamaño real, los ojos parecen blancos y sin pupila. Si la elige, pasar los PNG a esa versión no gasta intento.
+
+**Aprobada** (2026-12-14): Josem elige la pupila de 1 px y se reconoce. El claudesigner ha comprobado los 15 fotogramas: llevan esa pupila (en el choque, los ojos van apretados), miden lo mismo y no hay colores de fuera. Desde ahora no se toca sin una decisión nueva.

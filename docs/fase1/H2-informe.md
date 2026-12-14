@@ -56,3 +56,13 @@ Los botones 0 y 1 son los de abajo y la derecha en un mando de Xbox. Para cambia
 ## Decisiones que necesito
 
 Ninguna nueva. Sigue abierta la de H1, saltar durante la carga, que se confirma jugando.
+
+## Anexo — Que se note el avance (2026-12-14)
+
+Responde a: 37b28bc (H2-revision, `## Para el programador`, puntos 1 y 2)
+
+Suelo a cuadros (`C97A28` y `8A4513`) y una línea vertical cada 4 tiles en el cielo (`FBD9A8`), fija al mapa. El borde crema sigue igual. La separación va en `@export`.
+
+Corriendo por el llano, en cuatro pasos cambian 14.142 píxeles de la pantalla; antes del cambio, 418. Pruebas: 57 de 57. Captura: `capturas/H2-llano.png`.
+
+Josem está avisado de que ya puede jugar. Sigo con el punto 3.

@@ -14,11 +14,12 @@ const ERRORES_A_LA_VISTA := 6
 
 ## Puesto de cada color en mundo/paleta.hex: ocho rampas de cuatro, de oscuro a claro (docs/estilo.md).
 enum Tono {
-	CONTORNO = 0, SUELO = 5, CROISSANT = 6, GRIETA = 8, BIZCOCHO = 10, BORDE = 11,
-	CIELO = 14, CARAMELO = 21, CORAZON = 22, JOSEM = 25, FRANJA = 28, REBECA = 29,
+	CONTORNO = 0, SUELO_OSCURO = 4, SUELO = 5, CROISSANT = 6, GRIETA = 8, BIZCOCHO = 10, BORDE = 11,
+	CIELO = 14, MARCA = 15, CARAMELO = 21, CORAZON = 22, JOSEM = 25, FRANJA = 28, REBECA = 29,
 	TOTAL = 32,
 }
 
+@export var marcas_cielo_tiles := 4         # cada cuántos tiles hay una línea en el cielo
 @export_group("Romper bizcocho")
 @export var temblor_px := 2.0
 @export var temblor_s := 0.1
@@ -200,6 +201,7 @@ func _draw() -> void:
 	if _temblor > 0:
 		origen.x += temblor_px if _temblor % 2 == 0 else -temblor_px
 	draw_set_transform(-origen)
+	_dibujar_marcas(origen)
 	_dibujar_mapa(origen)
 	for c in partida.croissants:
 		if c.vivo:
@@ -212,6 +214,13 @@ func _draw() -> void:
 	_dibujar_corazones()
 
 
+## Líneas fijas al mapa: con la cámara centrada, sin ellas no se nota que se corre.
+func _dibujar_marcas(origen: Vector2) -> void:
+	var cada := marcas_cielo_tiles * TILE
+	for i in range(ceili(origen.x / cada), ceili((origen.x + PANTALLA.x) / cada)):
+		draw_rect(Rect2(i * cada, origen.y, 1, PANTALLA.y), _color(Tono.MARCA))
+
+
 func _dibujar_mapa(origen: Vector2) -> void:
 	var primera := Vector2i((origen / TILE).floor())
 	var ultima := Vector2i(((origen + PANTALLA) / TILE).ceil())
@@ -220,7 +229,7 @@ func _dibujar_mapa(origen: Vector2) -> void:
 			var r := Rect2(x * TILE, y * TILE, TILE, TILE)
 			match partida.celda(x, y):
 				Mapa.SUELO:
-					draw_rect(r, _color(Tono.SUELO))
+					draw_rect(r, _color(Tono.SUELO if (x + y) % 2 == 0 else Tono.SUELO_OSCURO))
 					if partida.celda(x, y - 1) == Mapa.AIRE:
 						draw_rect(Rect2(r.position, Vector2(TILE, 3)), _color(Tono.BORDE))
 				Mapa.CARAMELO:

@@ -24,6 +24,10 @@ Corren igual y su salto normal es el mismo. Cambia lo que cada uno añade:
 | Límite | Uno por cada vez que despega | Solo desde el suelo, para que no sustituya al doble salto |
 | Punto de partida | Salto normal: 3 tiles de alto. Con el doble: 5 | 4 tiles de recorrido |
 
+**Cuándo vuelve el segundo salto:** al pisar suelo y al rebotar en un enemigo. El rebote cuenta como un despegue nuevo, y vale aunque rebote Josem y luego se cambie a Rebeca. Se confirma jugando el gimnasio.
+
+**La carga se acaba al salirse de una plataforma,** para que no sirva de salto.
+
 **Cambio de héroe**
 - Instantáneo, en el sitio y sin límite, también en el aire. Durante la carga, espera a que acabe.
 - Cambiar en el aire no devuelve el segundo salto si ya se ha gastado.
@@ -32,7 +36,7 @@ Corren igual y su salto normal es el mismo. Cambia lo que cada uno añade:
 ## 3. Daño y volver a intentarlo
 
 - **Tres corazones compartidos.** Tras un golpe, 1,5 segundos de parpadeo sin recibir más.
-- **Caer al caramelo** quita un corazón y devuelve al último suelo firme.
+- **Caer al caramelo** quita un corazón y devuelve al último suelo firme. Quema al hundirse medio tile, no al rozarlo.
 - **Sin corazones**, se vuelve al último banco con los tres. No hay vidas ni fin de partida.
 - **El banco** es el punto de control: al pasar, los dos quedan apuntados. Uno a mitad de cada nivel.
 - Al volver al banco, los bloques, plataformas y enemigos se colocan de nuevo. Lo recogido no se pierde.
@@ -117,6 +121,8 @@ El **paraguas** (ningún reto de R1 a R8 lo pide) y el **guardado** (con un solo
 - ¿Rebotar en un enemigo devuelve el segundo salto a Rebeca? (Sí. La idea del donut de Reyes lo necesita.)
 - El caramelo quema al hundirse medio tile, no al rozarlo. Si no, saltar justo en el borde falla siempre. (Así está.)
 - La carga se acaba al salirse de una plataforma, para que no sirva de salto. (Así está.)
+
+**Respuesta del claudesigner, 2026-12-14:** sí a las tres; están en §2 y §3.
 
 Preguntas para el claudquitecto:
 1. ¿Qué de lo marcado para el 25 es caro o arriesgado?

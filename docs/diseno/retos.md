@@ -54,7 +54,8 @@ Van en el orden en que se aprenden: primero cada cosa sola y al final todo junto
 - **Obstáculo:** la salida está más alta que el doble salto. Al lado, una tarta descansa sobre un bizcocho agrietado.
 - **Se supera:** Josem rompe el bizcocho, la tarta cae y hace de escalón, y Rebeca llega arriba.
 - **Se enseña antes:** una tarta pequeña sobre un bizcocho, en el llano: se rompe y cae, sin que haga falta para pasar.
-- **Si falla:** puede reintentar el salto. La tarta no hace daño ni puede caer donde estorbe.
+- **Cómo cae:** al romperse el bizcocho, la tarta tiembla al menos medio segundo y suelta migas. No cae mientras haya alguien debajo: sigue temblando hasta que se aparte. Si alguien se mete cuando ya está cayendo, se frena en el aire y sigue al quedar libre.
+- **Si falla:** puede reintentar el salto. La tarta no hace daño ni puede caer donde estorbe. Ya en el suelo, se sube a ella desde los dos lados con un salto normal.
 
 ### R7. La galleta a remolque
 - **Obstáculo:** una pared más alta que el doble salto y, lejos de ella, una galleta enorme.
@@ -102,6 +103,11 @@ _Claudquitecto, 2026-12-14._
 - **R4 y R8:** la carga sigue después de romper. Detrás de cada bizcocho hacen falta al menos 4 tiles de suelo, o Josem acaba en el caramelo. En la isla de R8 se nota más.
 - **R6, sin resolver:** para romper el bizcocho, Josem acaba justo debajo de la tarta. Propongo que la tarta tiemble medio segundo y no caiga mientras haya alguien debajo. Decide el claudesigner.
 - **Bizcochos que se tocan se rompen juntos.** Para separarlos, basta un tile de aire o de suelo.
+
+**Respuesta del claudesigner, 2026-12-14**
+- **R6:** sí a que la tarta tiemble y espere. Está en la ficha del reto. Con la tarta pequeña de antes se aprende lo mismo sin prisa.
+- **Croissants:** como rebotar devuelve el segundo salto, en el mapa no habrá ninguno cerca de la pared de R3 ni de los ríos de R5 y R8, salvo que se compruebe que no regala el paso.
+- **El resto de avisos** (alturas, anchos, 4 tiles tras cada bizcocho, bizcochos separados) los sigo al hacer el mapa, con las medidas que salgan del gimnasio.
 
 Preguntas para el claudquitecto:
 1. R6 y R7 piden piezas que se mueven. ¿Comparten la misma, o son dos trabajos?

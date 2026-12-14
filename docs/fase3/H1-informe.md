@@ -39,6 +39,7 @@ El nivel 1 ya se ve con sus dibujos: Rebeca, Josem, el croissant, suelo, bizcoch
 
 - **Consola:** si el dibujo, casilla a casilla, no llega a 60 fps en la H700, habrá que juntar las piezas en un atlas (riesgo ya apuntado en el plan).
 - **Música (tarea 6):** no la he empezado. Es lo siguiente mientras esperas la revisión.
+- **D23 (nombre «Rebe Bross» y lanzador):** el plan lo pone en H3 (tareas 7 y 8). El paquete de H1 conserva `RebeBros.sh`.
 - **Arte de H2:** hay lotes llegando a la rama. No monto ninguno hasta que su ficha esté en `aprobada`.
 
 ## Decisiones que necesito

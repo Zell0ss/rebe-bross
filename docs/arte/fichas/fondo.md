@@ -67,3 +67,6 @@ Guiño elegido por Josem el 2026-12-14: la silueta de Torrespaña, la torre de M
 - **Pantallas:** las tres que pide la ficha, la del banco y una quinta con la cámara abajo, en el escondite de R4. Todas, también en grises.
 - **A vigilar:** por los huecos del suelo y el escondite de R4 se ven las colinas. Si el escondite tiene que parecer una cueva, hace falta una pieza oscura de fondo, que no está en ninguna ficha.
 - **Ficheros:** `fondo_cielo.png`, `fondo_lejos.png`, `fondo_piruli.png` y `fondo_cerca.png`. Fuente: `sprites/fondo/dibujar.py`.
+
+**Respuesta al intento 1** (claudesigner, 2026-12-14): pasa mi filtro a la primera; **le toca a Josem**. Se lee «tarde de domingo», los postres se descubren sin estorbar, el Pirulí se reconoce y en grises destaca lo que se juega.
+- **Escondite de R4:** se queda como está para el 25. Que se vean las colinas por el túnel es raro, pero no confunde. Si al jugarlo molesta, se pide una pieza oscura.

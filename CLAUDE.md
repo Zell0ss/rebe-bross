@@ -52,6 +52,10 @@ GODOT="/c/Program Files/godot/Godot_v4.7.2-stable_win64_console.exe"
 # Cuánto sube, cruza y embiste cada uno con los números de mundo/parametros.tres
 "$GODOT" --headless --path . -s herramientas/medir.gd
 
+# Bot: graba una partida entera del nivel 1 siguiendo su guion (~1 min). Debe decir fin=true cosas=3.
+# Hay que repetirlo si cambian el mapa, las reglas o los números: una prueba rejuega la grabación.
+"$GODOT" --headless --path . -s herramientas/recorrer.gd -- niveles/N1.txt pruebas/recorridos/N1.guion pruebas/recorridos/N1.txt
+
 # Sonidos: generarlos (después, importar) y comprobarlos
 python herramientas/sonidos.py
 python herramientas/sonidos.py --comprobar

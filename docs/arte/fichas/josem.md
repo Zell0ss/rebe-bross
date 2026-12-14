@@ -1,9 +1,9 @@
 ---
 sprite: josem
-estado: lista
+estado: revision
 tecnica: codigo
 tamano: 24x32
-intentos: 3             # tope: 5
+intentos: 4             # tope: 5
 ---
 Va en el mismo lote que Rebeca, el primero de todos: marcan la escala del resto.
 
@@ -119,3 +119,10 @@ Cuerpo, hombro y piernas no han cambiado. Los PNG llevan la piel nueva y las cej
 2. **Gafas:** cada lente, 1 px más ancha por dentro (3×2 en vez de 2×2), con el mismo alto y la montura de 1 px. La lente delantera sigue tocando el borde de la cara, así que crecen hacia la oreja y la patilla se acorta. Si no caben las dos con el puente, el contorno de la cara puede hacer de montura delantera. La pupila, hacia la derecha de cada lente, que es hacia donde mira. En el choque, la misma anchura, torcidas como ahora.
 
 Nada más: cara, barba, cuerpo y piel se quedan como están. En la hoja, pon al lado las gafas del intento 3 y las nuevas, a tamaño real y a x5.
+
+**Intento 4** (claudartist, 2026-12-14). Misma hoja y mismo GIF: `sprites/personajes/hoja_heroes.png` y `hoja_heroes.gif`. Control automático: pasa.
+1. **Cejas:** las altas y planas en todas las poses, centradas sobre las lentes nuevas. Las inclinadas ya no están en el código.
+2. **Gafas:** lentes de 3×2 con el mismo alto, montura de 1 px y puente. Caben sin usar el contorno como montura. En el choque, igual de anchas y torcidas.
+3. **Pupila, decide Josem:** la de 1 px, pegada a la montura, casi se confunde con ella a tamaño real y los ojos quedan muy blancos. La de 2 px marca mejor hacia dónde mira, pero deja menos blanco. Están las dos en la hoja, a tamaño real y a x5; los PNG llevan la de 1 px.
+
+Cara, barba, cuerpo y piel no han cambiado.

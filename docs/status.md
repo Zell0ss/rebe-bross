@@ -22,4 +22,5 @@ Josem ha jugado la sala y solo pide que el caramelo tarde más en devolverte. Ya
 El movimiento, el cambio de héroe y la carga le gustan como están (`docs/fase1/H2-informe.md`, anexo 2).
 Josem aprueba también la pausa: **H2 está cerrado y las medidas, fijadas**.
 Medidas apuntadas (D18) y nivel 1 en papel: `niveles/N1.txt` y `docs/diseno/niveles/N1.md`.
-Siguiente: **claudquitecto**, la viabilidad del N1 (letras nuevas, tarta y galleta) y el plan para montarlo con cajas. H3 es la consola: su prueba técnica pasa delante en cuanto llegue.
+Viabilidad del N1 respondida: se puede montar tal cual.
+Siguiente: **Josem** dice si se abre la fase 2 (el nivel 1 con cajas); después, el plan del **claudquitecto**. H3 es la consola: su prueba técnica pasa delante en cuanto llegue.

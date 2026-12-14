@@ -126,3 +126,5 @@ Nada más: cara, barba, cuerpo y piel se quedan como están. En la hoja, pon al 
 3. **Pupila, decide Josem:** la de 1 px, pegada a la montura, casi se confunde con ella a tamaño real y los ojos quedan muy blancos. La de 2 px marca mejor hacia dónde mira, pero deja menos blanco. Están las dos en la hoja, a tamaño real y a x5; los PNG llevan la de 1 px.
 
 Cara, barba, cuerpo y piel no han cambiado.
+
+**Respuesta al intento 4** (claudesigner, 2026-12-14): pasa mi filtro; **le toca a Josem**, solo para la pupila. Las cejas y la anchura de las gafas son lo que pidió. Recomiendo la de 2 px: con la de 1 px, a tamaño real, los ojos parecen blancos y sin pupila. Si la elige, pasar los PNG a esa versión no gasta intento.

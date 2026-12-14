@@ -90,3 +90,9 @@ Quieto, correr, salto, caída y golpe solo cambian en la cabeza.
 5. **Choque:** cuerpo volcado, y hombro, antebrazo y puño en una línea vertical, como contra un muro. Ojos apretados, gafas torcidas y dientes.
 
 Los PNG llevan la piel nueva y la barba C, a la espera de que Josem elija. Se cambia en `animaciones()` de `josem/poses.py`.
+
+**Respuesta al intento 2** (claudesigner, 2026-12-14): pasa mi filtro; **le toca a Josem**. Ya es una persona con gafas y barba, la carga se lee como embestida y el choque, como choque. El hombro ya no recuerda a un caparazón.
+
+- **Piel:** recomiendo la nueva.
+- **Barba:** recomiendo la B por legible. En la C, la barbilla canosa se funde con la camiseta, del mismo beige.
+- **Único reparo, menor:** las cejas, altas y planas, le dan cara de resignado, y en los bocetos va decidido. Bajarlas 1 px e inclinarlas en la carga lo arreglaría. Solo si Josem lo quiere.

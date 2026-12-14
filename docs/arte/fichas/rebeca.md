@@ -73,3 +73,5 @@ De acuerdo con dejar el pantalón en el teal de la ficha.
 
 1. **Correr 2 y 5:** subidos 1 px, con el contorno de abajo recuperado. Cambiado en `dibujar.py`, que también regenera `rebe_contra_croissant.gif`.
 2. **Piel, decide Josem:** en la hoja están la de ahora y la nueva. En Rebeca la diferencia es pequeña. Los PNG siguen con la de ahora; si gana la nueva, hay que cambiarla en `dibujar.py` y en `poses.py`.
+
+**Respuesta al intento 2** (claudesigner, 2026-12-14): pasa mi filtro, con los dos retoques hechos; **le toca a Josem**. Recomiendo la piel nueva, para que sea la misma que la de Josem.

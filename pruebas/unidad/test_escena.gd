@@ -44,8 +44,7 @@ func _textos() -> String:
 	return "\n".join(lista)
 
 
-func test_es_la_escena_principal_y_abre_el_gimnasio() -> void:
-	assert_eq(ProjectSettings.get_setting("application/run/main_scene"), ESCENA)
+func test_abre_el_gimnasio_sin_errores() -> void:
 	assert_eq(escena.errores.size(), 0, str(escena.errores))
 	assert_not_null(escena.partida)
 	if escena.partida:
@@ -213,3 +212,119 @@ func test_al_quemarse_se_hunde_del_todo_con_la_camara_quieta() -> void:
 	assert_gt(antes, Partida.ALTO - 8, "la cabeza queda por debajo de la superficie")
 	_pasos(1)
 	assert_eq(escena.hundido(), 0.0)
+
+
+const NIVEL := "res://escenas/nivel1.tscn"
+
+
+func _nivel() -> Node2D:
+	var n: Node2D = (load(NIVEL) as PackedScene).instantiate()
+	add_child_autofree(n)
+	n.set_physics_process(false)
+	return n
+
+
+## Deja al héroe de pie en la columna de Brote, y da un paso.
+func _llega_a_brote(n: Node2D) -> void:
+	var m: Mapa = n.partida.mapa
+	n.partida.pos = Vector2((m.brote.x + 0.5) * 16, (m.brote.y + 1) * 16)
+	for i in 120:                           # con B pulsado salta y tarda en posarse
+		n._physics_process(1.0 / 60)
+		if n.partida.fin:
+			break
+	assert_true(n.partida.fin)
+
+
+func _n(n: Node2D, pasos: int) -> void:
+	for i in pasos:
+		n._physics_process(1.0 / 60)
+
+
+func _b(n: Node2D) -> void:
+	Input.action_press("saltar")
+	_n(n, 1)
+	Input.action_release("saltar")
+	_n(n, 1)
+
+
+func _textos_de(n: Node2D) -> String:
+	var lista := PackedStringArray()
+	for nodo in n.find_children("*", "Label", true, false):
+		if nodo.is_visible_in_tree():
+			lista.append(nodo.text)
+	return "\n".join(lista)
+
+
+func test_la_escena_principal_es_el_nivel_1() -> void:
+	assert_eq(ProjectSettings.get_setting("application/run/main_scene"), NIVEL)
+	var n := _nivel()
+	assert_eq(n.errores.size(), 0, str(n.errores))
+	assert_eq(n.partida.mapa.nombre, "La merienda perdida")
+	assert_false("largo" in _textos_de(n), "las medidas del salto son solo del gimnasio")
+
+
+func test_en_el_nivel_select_no_reinicia() -> void:
+	var n := _nivel()
+	Input.action_press("derecha")
+	_n(n, 30)
+	Input.action_release("derecha")
+	var donde: Vector2 = n.partida.pos
+	Input.action_press("reiniciar")
+	_n(n, 2)
+	assert_gt(n.partida.pos.x, 100.0)
+	assert_almost_eq(n.partida.pos.x, donde.x, 5.0)
+
+
+func test_la_cosa_de_la_balda_alta_asoma_desde_el_suelo() -> void:
+	var n := _nivel()
+	var cosa: Vector2i = n.partida.mapa.cosas[1]
+	n.partida.pos = Vector2((cosa.x + 0.5) * 16, 16 * 16)
+	var arriba: float = cosa.y * 16 - n.camara().y
+	assert_between(arriba, 16.0, 240.0 - 16, "entera y bajo la franja")
+
+
+func test_las_frases_pasan_una_a_una_y_hay_que_soltar_b() -> void:
+	var n := _nivel()
+	Input.action_press("saltar")
+	_llega_a_brote(n)
+	var primera: String = n.textos.frases(0)[0]
+	_n(n, 30)
+	assert_string_contains(_textos_de(n), primera)
+	assert_false(n.textos.frases(0)[1] in _textos_de(n), "con B mantenido no pasa")
+	Input.action_release("saltar")
+	_n(n, 1)
+	for i in range(1, n.textos.frases(0).size()):
+		_b(n)
+		assert_string_contains(_textos_de(n), n.textos.frases(0)[i])
+
+
+func test_la_pantalla_final_y_vuelta_a_empezar() -> void:
+	var n := _nivel()
+	_llega_a_brote(n)
+	for i in n.textos.frases(0).size():
+		_b(n)
+	assert_string_contains(_textos_de(n), "Continuará...")
+	assert_false("...en Reyes" in _textos_de(n))
+	_b(n)
+	assert_true(n.partida.fin, "antes de la segunda línea, B no reinicia")
+	_n(n, 60)
+	assert_string_contains(_textos_de(n), "...en Reyes")
+	Input.action_press("saltar")
+	_n(n, 1)
+	assert_false(n.partida.fin)
+	_n(n, 10)
+	assert_true(n.partida.en_suelo, "B mantenido al reiniciar no salta")
+
+
+func test_sin_textos_sale_fin() -> void:
+	var n := _nivel()
+	n.cargar("res://niveles/N1.txt", Parametros.new())
+	_llega_a_brote(n)
+	assert_string_contains(_textos_de(n), "FIN")
+
+
+func test_unos_textos_con_errata_se_ensenan() -> void:
+	var n := _nivel()
+	n.cargar("res://niveles/N1.txt", Parametros.new(), "res://niveles/no_existe.txt")
+	assert_null(n.partida)
+	assert_string_contains(_textos_de(n), "no_existe")

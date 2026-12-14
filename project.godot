@@ -3,7 +3,7 @@ config_version=5
 [application]
 
 config/name="Rebe Bros"
-run/main_scene="res://escenas/gimnasio.tscn"
+run/main_scene="res://escenas/nivel1.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 run/flush_stdout_on_print=true
 

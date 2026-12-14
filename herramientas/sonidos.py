@@ -99,10 +99,8 @@ def cosa():
 
 
 def brote():
-    azar = random.Random(5)
-    silabas = [(0.065 * i, 0.9, tono(f, f * azar.uniform(0.85, 1.2), 0.06, (1.0, 0.6, 0.4)))
-               for i, f in enumerate((azar.uniform(230, 380) for _ in range(6)))]
-    return mezcla(*silabas)
+    """Una sílaba. El juego la repite mientras Brote escribe, cambiando el tono (voz_base_hz en escenas/nivel.gd)."""
+    return tono(300, 330, 0.06, (1.0, 0.6, 0.4))
 
 
 def tarta_cae():

@@ -51,6 +51,12 @@ enum Tono {
 @export var informe_fps_s := 5.0             # cada cuánto escribe los fps en el registro
 @export_group("Sonido")
 @export var voces_por_sonido := 4            # veces que puede sonar a la vez consigo mismo
+@export_group("Voz de Brote")
+@export var letras_por_s := 30.0
+@export var letras_por_silaba := 2
+@export var voz_hz := Vector2(230, 380)      # entre qué tonos sale cada sílaba
+@export var voz_base_hz := 300.0             # el de brote.wav (herramientas/sonidos.py)
+@export var semilla_voz := 20261214
 @export_group("Música")
 @export_file("*.ogg") var ruta_musica := ""   # vacío: sin música
 @export var musica_db := -10.0               # por debajo de los efectos
@@ -61,6 +67,7 @@ var errores: PackedStringArray
 var voces := {}                             # evento -> AudioStreamPlayer; si falta el fichero, no está
 var textos: Textos                          # null si el nivel no tiene
 var musica: AudioStreamPlayer
+var silabas := 0                            # las que ha dicho Brote en este final
 var automatico: bool
 var sprites: Sprites                        # los dibujos; lo que falte sale como caja
 var postura := Postura.new()
@@ -77,6 +84,10 @@ var _pausado: bool
 var _cierre := Cierre.NO
 var _frases: PackedStringArray
 var _frase: int
+var _pasos_frase: int                       # los que lleva escribiéndose
+var _a_la_vista: int                        # caracteres de la frase que ya salen
+var _letras: int                            # de esos, los que suenan
+var _voz_rng := RandomNumberGenerator.new()
 var _pasos_final: int
 var _b_antes: bool
 var _soltar_b: bool                         # tras reiniciar, B no vale hasta que se suelte
@@ -102,6 +113,7 @@ func _ready() -> void:
 	automatico = "--auto" in OS.get_cmdline_user_args()
 	_cargar_sonidos()
 	_cargar_dibujos()
+	_frase_label.visible_characters_behavior = TextServer.VC_CHARS_AFTER_SHAPING   # las letras no se mueven
 	musica = voz_en_bucle(ruta_musica, musica_db)
 	add_child(musica)
 	cargar(ruta_mapa, load(RUTA_PARAMETROS) as Parametros, ruta_textos)
@@ -205,6 +217,8 @@ func sonar(eventos: Array[StringName]) -> void:
 	for evento in eventos:
 		if evento == &"golpe" and &"caramelo" in eventos:
 			continue                        # el caramelo suena en su lugar
+		if evento == &"brote":
+			continue                        # su voz suena mientras escribe
 		if voces.has(evento):
 			voces[evento].play()
 
@@ -305,20 +319,63 @@ func _empezar_cierre() -> void:
 	_frases = textos.frases(partida.cogidas.count(true)) if textos else PackedStringArray()
 	_frase = 0
 	_pasos_final = 0
+	silabas = 0
+	_voz_rng.seed = semilla_voz
+	_empezar_frase()
 	_b_antes = Input.is_action_pressed("saltar")     # si ya venía pulsado, hay que soltarlo
 	_cierre = Cierre.PANTALLA if _frases.is_empty() else Cierre.FRASES
 
 
-## B pasa de frase. En la pantalla final, cuando ya salen las dos líneas, empieza el nivel otra vez.
+func _empezar_frase() -> void:
+	_pasos_frase = 0
+	_a_la_vista = 0
+	_letras = 0
+
+
+func _escribiendo() -> bool:
+	return _cierre == Cierre.FRASES and _a_la_vista < _frases[_frase].length()
+
+
+## Las letras que toquen en este paso y, cada pocas, una sílaba.
+func _escribir_frase() -> void:
+	var frase := _frases[_frase]
+	_pasos_frase += 1
+	var hasta := mini(floori(_pasos_frase * letras_por_s / Partida.PASOS_POR_SEGUNDO), frase.length())
+	var habla := false
+	while _a_la_vista < hasta:
+		var letra := frase[_a_la_vista]
+		_a_la_vista += 1
+		if letra.to_lower() != letra.to_upper() or letra.is_valid_int():   # ni espacios ni signos
+			habla = habla or _letras % letras_por_silaba == 0
+			_letras += 1
+	if habla:
+		_decir_silaba()
+
+
+func _decir_silaba() -> void:
+	silabas += 1
+	if voces.has(&"brote"):
+		voces[&"brote"].pitch_scale = _voz_rng.randf_range(voz_hz.x, voz_hz.y) / voz_base_hz
+		voces[&"brote"].play()
+
+
+## B completa la frase a medias o pasa a la siguiente. En la pantalla final, cuando ya salen las dos líneas, empieza el nivel otra vez.
 func _seguir_cierre() -> void:
 	var b := Input.is_action_pressed("saltar")
 	var pulsa := b and not _b_antes
 	_b_antes = b
 	if _cierre == Cierre.FRASES:
-		if pulsa:
+		if pulsa and _escribiendo():
+			_a_la_vista = _frases[_frase].length()
+			if voces.has(&"brote"):
+				voces[&"brote"].stop()
+		elif pulsa:
 			_frase += 1
+			_empezar_frase()
 			if _frase >= _frases.size():
 				_cierre = Cierre.PANTALLA
+		elif _escribiendo():
+			_escribir_frase()
 		return
 	_pasos_final += 1
 	if pulsa and _final_completo():
@@ -432,6 +489,7 @@ func _escribir() -> void:
 	_aviso.text = "PAUSA" if _pausado else "\n".join(_lineas_finales())
 	if _cierre == Cierre.FRASES:
 		_frase_label.text = _frases[_frase]
+		_frase_label.visible_characters = _a_la_vista
 	_marcador.text = "Josem" if partida.heroe == Partida.Heroe.JOSEM else "Rebeca"
 	if mostrar_medidas:
 		_marcador.text += "   alto %.1f   largo %.1f" % [_alto_salto / TILE, _largo_salto / TILE]
@@ -689,7 +747,7 @@ func _dibujar_banco(celda: Vector2i, apuntado: bool) -> void:
 
 
 func dibujo_de_brote() -> Array:
-	return ["brote", "hablar" if _cierre == Cierre.FRASES else "quieto"]
+	return ["brote", "hablar" if _escribiendo() else "quieto"]
 
 
 ## Siempre hacia el héroe.

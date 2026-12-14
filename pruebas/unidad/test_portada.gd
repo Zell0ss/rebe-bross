@@ -35,6 +35,13 @@ func _pulsa_b() -> void:
 	_pasos(1)
 
 
+## B completa cada frase y pasa a la siguiente.
+func _pasa_las_frases() -> void:
+	for i in juego.nivel._frases.size() * 2:
+		if juego.nivel._cierre == 1:        # Cierre.FRASES
+			_pulsa_b()
+
+
 func test_se_abre_en_la_portada_con_su_musica() -> void:
 	_abre()
 	assert_true(juego.portada.visible)
@@ -85,8 +92,7 @@ func test_la_musica_baja_en_pausa_y_se_calla_en_la_pantalla_final() -> void:
 	juego.nivel._empezar_cierre()
 	_pasos(1)
 	assert_true(juego.nivel.musica.playing, "mientras habla Brote sigue")
-	for i in juego.nivel._frases.size():
-		_pulsa_b()
+	_pasa_las_frases()
 	assert_false(juego.nivel.musica.playing)
 
 
@@ -95,8 +101,7 @@ func test_despues_del_final_se_vuelve_a_la_portada() -> void:
 	_pulsa_b()
 	juego.nivel.partida.fin = true
 	juego.nivel._empezar_cierre()
-	for i in juego.nivel._frases.size():
-		_pulsa_b()
+	_pasa_las_frases()
 	_pasos(90)
 	Input.action_press("saltar")
 	_pasos(10)

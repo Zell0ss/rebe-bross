@@ -241,6 +241,13 @@ func _n(n: Node2D, pasos: int) -> void:
 		n._physics_process(1.0 / 60)
 
 
+## B completa cada frase y pasa a la siguiente.
+func _pasa_las_frases(n: Node2D) -> void:
+	for i in n.textos.frases(0).size() * 2:
+		if n._cierre == 1:                  # Cierre.FRASES
+			_b(n)
+
+
 func _b(n: Node2D) -> void:
 	Input.action_press("saltar")
 	_n(n, 1)
@@ -295,15 +302,15 @@ func test_las_frases_pasan_una_a_una_y_hay_que_soltar_b() -> void:
 	Input.action_release("saltar")
 	_n(n, 1)
 	for i in range(1, n.textos.frases(0).size()):
-		_b(n)
+		_b(n)                               # completa la que se escribe
+		_b(n)                               # y pasa
 		assert_string_contains(_textos_de(n), n.textos.frases(0)[i])
 
 
 func test_la_pantalla_final_y_vuelta_a_empezar() -> void:
 	var n := _nivel()
 	_llega_a_brote(n)
-	for i in n.textos.frases(0).size():
-		_b(n)
+	_pasa_las_frases(n)
 	assert_string_contains(_textos_de(n), "Continuará...")
 	assert_false("...en Reyes" in _textos_de(n))
 	_b(n)

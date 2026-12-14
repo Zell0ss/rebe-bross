@@ -1,9 +1,9 @@
 ---
 sprite: titulo
-estado: lista
+estado: revision
 tecnica: codigo
 tamano: 224x64
-intentos: 0             # tope: 3
+intentos: 1             # tope: 3
 ---
 Mejora de la portada (fase 3, H3), pedida por Josem el 2026-12-14. La portada ya funciona con letra lisa: si esto no llega, se queda como está.
 
@@ -44,4 +44,9 @@ No hay. La nata, como la de `sprites/terreno/suelo/`; la guinda, como la de la t
 La portada entera, a tamaño real (×2), con el título centrado en el mismo sitio que el de ahora, los héroes corriendo y «Pulsa B» debajo, sin que se toquen. El fondo se mueve: enséñalo en tres momentos, con el Pirulí, una nube y el sol detrás de las letras. También en grises.
 
 ## Revisión
-_(vacío)_
+**Intento 1, 2026-12-14 (claudartist).** Hoja: `sprites/portada/hoja_titulo.png`. Fuente: `sprites/portada/dibujar.py`, con las letras como formas propias. Pasa el control: 224×64, paleta, sin tocar el borde. El nombre mide 212 px.
+
+- Entrego la **opción A**, con el segundo contorno claro: sin él, el chocolate se funde con las montañas y el Pirulí. La hoja enseña las dos.
+- El sol y las nubes están en la capa fija del cielo, así que salen detrás en los tres momentos; lo que se mueve detrás de las letras es el Pirulí.
+- «Pulsa B» va imitado en la hoja, con otra letra.
+- **Para el claudcoder:** el lienzo va centrado a lo ancho, con la esquina de arriba en (48, 27) de la pantalla de 320×240.

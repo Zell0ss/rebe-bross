@@ -4,6 +4,10 @@ extends Node2D
 const RUTA_MAPA := "res://niveles/gimnasio.txt"
 const RUTA_PARAMETROS := "res://mundo/parametros.tres"
 const RUTA_PALETA := "res://mundo/paleta.hex"
+const RUTA_SONIDO := "res://sonidos/%s.wav"
+const SONIDOS: Array[StringName] = [
+	&"salto", &"salto_doble", &"carga", &"bizcocho", &"cambio_rebeca", &"cambio_josem", &"golpe", &"croissant",
+]
 const PANTALLA := Vector2(320, 240)
 const TILE := Mapa.TILE
 const ERRORES_A_LA_VISTA := 6
@@ -26,9 +30,12 @@ enum Tono {
 @export var semilla := 20261214
 @export_group("Parpadeo")
 @export var parpadeo_pasos := 4              # pasos visible y pasos invisible
+@export_group("Sonido")
+@export var voces_por_sonido := 4            # veces que puede sonar a la vez consigo mismo
 
 var partida: Partida                        # null si hay errores
 var errores: PackedStringArray
+var voces := {}                             # evento -> AudioStreamPlayer; si falta el fichero, no está
 
 var _paleta: PackedColorArray
 var _pausado: bool
@@ -48,6 +55,7 @@ var _rng := RandomNumberGenerator.new()
 
 
 func _ready() -> void:
+	_cargar_sonidos()
 	cargar(RUTA_MAPA, load(RUTA_PARAMETROS) as Parametros)
 
 
@@ -76,6 +84,13 @@ func leer_entrada() -> Entrada:
 		Input.is_action_pressed("carga"), Input.is_action_pressed("cambiar"))
 
 
+## Toca lo que tenga voz. Lo demás es silencio, no un error.
+func sonar(eventos: Array[StringName]) -> void:
+	for evento in eventos:
+		if voces.has(evento):
+			voces[evento].play()
+
+
 ## Esquina de arriba a la izquierda de lo que se ve, en píxeles del mapa.
 func camara() -> Vector2:
 	var tope := Vector2(partida.mapa.ancho, partida.mapa.alto) * TILE - PANTALLA
@@ -100,10 +115,23 @@ func _physics_process(_delta: float) -> void:
 	elif not _pausado:
 		var antes := partida.pos
 		partida.paso(leer_entrada())
+		sonar(partida.eventos)              # solo tras un paso: reiniciar() no vacía los eventos
 		_medir_salto(antes)
 		_mover_efectos()
 	_escribir()
 	queue_redraw()
+
+
+func _cargar_sonidos() -> void:
+	for evento in SONIDOS:
+		var ruta := RUTA_SONIDO % evento
+		if not ResourceLoader.exists(ruta):
+			continue
+		var voz := AudioStreamPlayer.new()
+		voz.stream = load(ruta)
+		voz.max_polyphony = voces_por_sonido
+		add_child(voz)
+		voces[evento] = voz
 
 
 func _empezar_de_nuevo() -> void:

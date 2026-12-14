@@ -145,3 +145,34 @@ func test_la_camara_no_se_sale_del_mapa_y_va_en_pixeles_enteros() -> void:
 		assert_eq(c, c.round())
 		assert_between(c.x, 0.0, m.ancho * 16.0 - 320)
 		assert_between(c.y, 0.0, m.alto * 16.0 - 240)
+
+
+func _suenan() -> Array:
+	return escena.voces.keys().filter(func(v): return escena.voces[v].playing)
+
+
+func test_cada_evento_de_sonido_tiene_su_voz() -> void:
+	for evento in [&"salto", &"salto_doble", &"carga", &"bizcocho", &"cambio_rebeca", &"cambio_josem", &"golpe", &"croissant"]:
+		assert_true(escena.voces.has(evento), evento)
+
+
+func test_lo_que_pasa_en_la_partida_suena() -> void:
+	assert_eq(_suenan(), [])
+	Input.action_press("saltar")
+	_pasos(1)
+	assert_eq(_suenan(), [&"salto"])
+
+
+func test_un_evento_sin_fichero_es_silencio() -> void:
+	escena.sonar([&"reinicio", &"esto_no_existe"] as Array[StringName])
+	assert_eq(_suenan(), [])
+
+
+func test_reiniciar_no_repite_los_sonidos_del_paso_anterior() -> void:
+	Input.action_press("saltar")
+	_pasos(1)
+	for voz in escena.voces.values():
+		voz.stop()
+	Input.action_press("reiniciar")
+	_pasos(1)
+	assert_eq(_suenan(), [])

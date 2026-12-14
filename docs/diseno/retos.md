@@ -71,16 +71,80 @@ Van en el orden en que se aprenden: primero cada cosa sola y al final todo junto
 - **Si falla:** vuelve a la última orilla firme, con un corazón menos.
 - **Después:** Brote, que dice que los sobrinos ya no están allí, y el «continuará».
 
-## Para Reyes (solo ideas)
+## Para el nivel 2 (Reyes)
+
+Estado: **propuesta del claudesigner, 2026-12-15.** Falta el «sí» de Josem y la viabilidad.
+
+Estrena el hojaldre, el paraguas y el donut (D24), y prepara la pelea de `cebolla.md`. Sube un punto la dificultad: aquí ya se sabe cambiar de héroe, y ahora hay que hacerlo deprisa.
+
+| # | Reto | Pide | Enseña |
+|---|---|---|---|
+| R9 | El suelo que cruje | Ritmo | El hojaldre se rompe al pisarlo |
+| R10 | Un paraguas en la merienda | Cogerlo | Aguanta un golpe |
+| R11 | Donut de paseo | Caer encima | También se pisa, y está en el aire |
+| R12 | De donut en donut | Rebeca | Rebotar devuelve el segundo salto |
+| R13 | Caer embistiendo | Los dos, deprisa | Esquivar con ella y golpear con él |
+| R14 | El barrido | Rebeca | Algo alto que viene hacia ti: es la rama de la cebolla |
+| R15 | La puerta de la cebolla | Todo | Nada nuevo: es el examen |
+
+El banco va después de R12.
+
+### R9. El suelo que cruje
+- **Obstáculo:** una fila de hojaldres sobre caramelo. Cada uno cruje al pisarlo, cae 0,6 segundos después y vuelve a salir a los 2 segundos.
+- **Se supera:** sin pararse, con cualquiera.
+- **Se enseña antes:** dos hojaldres sobre un hoyo de fondo firme, con rampa para volver.
+- **Si falla:** pierde un corazón y vuelve al borde. Al volver, los hojaldres ya están otra vez en su sitio.
+
+### R10. Un paraguas en la merienda
+- **Obstáculo:** ninguno para cogerlo: está en el camino, sobre un mantel. Detrás, dos croissants en un paso estrecho.
+- **Se supera:** como siempre; si uno te toca, el paraguas se da la vuelta, sale volando y no pierdes corazón.
+- **Se enseña antes:** se ve puesto en la espalda del héroe y en el marcador desde que se coge.
+- **Si falla:** sin paraguas se sigue igual. Nunca hace falta para pasar.
+
+### R11. Donut de paseo
+- **Obstáculo:** un donut con alas sube y baja en medio de un hueco de fondo firme.
+- **Se supera:** pasando por debajo cuando está arriba, o cayéndole encima para rebotar.
+- **Se enseña antes:** el croissant ya enseñó que se cae encima. Aquí se ve la ruta entera desde el borde.
+- **Al pisarlo:** baja un poco y sigue volando. A diferencia del croissant, no desaparece, porque en R12 hace de apoyo.
+
+### R12. De donut en donut
+- **Obstáculo:** un río de caramelo tan ancho que no se cruza ni con el doble salto, con dos donuts quietos en el aire.
+- **Se supera:** con Rebeca, rebotando en cada uno y gastando el segundo salto entre uno y otro.
+- **Se enseña antes:** el mismo salto con un solo donut y fondo firme.
+- **Si falla:** pierde un corazón y vuelve al borde.
+- **Después:** el banco.
+
+### R13. Caer embistiendo
+- **Obstáculo:** un río que solo cruza Rebeca. Al otro lado, unos hojaldres y, pegado a ellos, un muro de bizcocho.
+- **Se supera:** cruza Rebeca, se cambia en el aire y Josem embiste nada más pisar, antes de que el hojaldre caiga.
+- **Se enseña antes:** lo mismo con suelo firme en lugar de hojaldre, así que sin prisa.
+- **Si falla:** vuelve al borde con un corazón menos. El muro, si ya está roto, se queda roto.
+- **Por qué:** es el gesto de la pelea, esquivar con ella y golpear con él.
+
+### R14. El barrido
+- **Obstáculo:** un pasillo llano por el que vienen donuts en formación: primero uno a ras de suelo; luego una columna de tres, más alta que el salto normal.
+- **Se supera:** el primero, saltando con cualquiera; la columna, con el doble salto de Rebeca.
+- **Se enseña antes:** la fila de uno pasa dos veces antes de que llegue la primera columna.
+- **Si falla:** pierde un corazón. Entre columna y columna hay tiempo de sobra para colocarse.
+- **Por qué:** el de uno es la onda y la columna es la rama. Quien pasa R14 llega a la cebolla sabiendo esquivar.
+
+### R15. La puerta de la cebolla
+- **Obstáculo:** hojaldres sobre caramelo con un donut en medio, un muro de bizcocho y una última columna.
+- **Se supera:** R9, R12, R13 y R14 seguidos, con medidas más cómodas.
+- **Después:** Brote, muy nervioso, delante de la puerta. Sus frases irán con el mapa.
+
+**Si falta tiempo,** se cae primero R11, porque R12 ya enseña el donut con fondo firme. R13 y R14 no se quitan: son el ensayo de la pelea.
+
+**Cosas perdidas del nivel 2:** tres, las elige Josem. Propuesta: una zapatilla de deporte, una medalla y una botella de agua.
+
+## Guardado para más adelante
 
 | Reto | Pide | Idea |
 |---|---|---|
-| Hojaldre quebradizo | Ritmo | Plataformas que crujen, caen y vuelven a aparecer |
 | La palmera rodante | Los dos | Se esquiva hasta que choca; mareada, hace de escalón |
-| Relevo en el aire | Los dos | Saltar con uno y acabar el salto con el otro |
 | Lluvia de gominolas | Paraguas | Un cupcake lanza desde arriba y hay paraguas al principio |
-| Ruta del donut | Rebeca | Rebotar de donut en donut sobre el caramelo |
-| La cebolla | Todo | Tres capas (`mecanicas.md` §6) |
+
+El relevo en el aire ya está dentro de R13.
 
 ## Originalidad
 
@@ -112,3 +176,12 @@ _Claudquitecto, 2026-12-14._
 Preguntas para el claudquitecto:
 1. R6 y R7 piden piezas que se mueven. ¿Comparten la misma, o son dos trabajos?
 2. ¿Puede el bot demostrar que R3, R5, R6 y R7 no se pasan sin la habilidad que piden?
+
+### Del nivel 2
+
+Preguntas para el claudquitecto, cuando Josem apruebe los retos:
+1. El hojaldre, ¿aprovecha la pieza de la tarta o es terreno con un reloj?
+2. ¿Bastan 0,6 segundos para cambiar, frenar y embestir en R13, con margen para quien no es rápido?
+3. La columna de tres donuts de R14, ¿deja fuera a Josem siempre? ¿Y rebotando encima?
+4. ¿Cuánto mide de ancho el río de R12 para que no se pase sin rebotar, y cada cuánto va un donut?
+5. ¿Un donut que no desaparece al pisarlo da problemas al bot o regala algún paso?

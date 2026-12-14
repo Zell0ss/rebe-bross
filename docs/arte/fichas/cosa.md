@@ -1,9 +1,9 @@
 ---
 sprite: cosa
-estado: lista
+estado: revision
 tecnica: blender
 tamano: 16x16
-intentos: 0             # tope: 3
+intentos: 1             # tope: 3
 ---
 Lote 2 de la fase 3 (H2).
 
@@ -41,4 +41,7 @@ No hace falta: son objetos conocidos. De `sprites/sketches/1797085913336.png` no
 A tamaño real (×2), cada una en su sitio de `niveles/N1.txt` con el terreno y el fondo aprobados: columnas 132, 173 y 322. Y las tres juntas sobre la franja del marcador, `2E2038`, que es casi el color de las manchas del balón: ahí se tiene que seguir leyendo.
 
 ## Revisión
-_(vacío)_
+**Intento 1, 2026-12-14 (claudartist).** Hoja: `sprites/objetos/cosa/hoja_cosas.png`. Fuente: `sprites/objetos/cosa/modelo.py`, que rehace los `.blend`. Pasa el control: 16×16 y paleta.
+
+- Los balones no han hecho falta por código: volumen de Blender y manchas y líneas puestas píxel a píxel en el modelo.
+- En grises, la consola es la que menos destaca sobre la franja; en color se lee por el rojo y el teal.

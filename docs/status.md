@@ -17,7 +17,8 @@ Preparado: smoke test en `pruebas/smoke/` (D8), pendiente de probar en la consol
 La viabilidad de mecánicas y retos está respondida.
 
 H1 (las reglas) está aprobado, con 38 pruebas.
-Siguiente: **claudcoder**, H2 (la sala jugable). Después Josem la juega, como muy tarde el 17 de
+H2 (la sala jugable) está aprobado con un retoque: que se note el avance al correr en llano.
+Siguiente: **claudcoder**, ese retoque y preparar el export. **Josem** juega la sala con `jugar.bat`, como muy tarde el 17 de
 diciembre, para fijar las medidas. H3 es la consola: su prueba técnica pasa delante en cuanto llegue.
 
 Esperan al **claudesigner**: las preguntas de `## Viabilidad` en `docs/diseno/mecanicas.md` y `retos.md`. No frenan H1.

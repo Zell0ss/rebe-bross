@@ -64,7 +64,7 @@ var musica: AudioStreamPlayer
 var automatico: bool
 var sprites: Sprites                        # los dibujos; lo que falte sale como caja
 var postura := Postura.new()
-var efectos: Array[Dictionary] = []         # trozos y salpicaduras: {sprite, animacion, pos, edad}
+var efectos: Array[Dictionary] = []         # se animan una vez: {sprite, animacion, edad} y pos, o pies y direccion
 
 var _salida: Vector2                        # dónde empezó el modo automático
 var _pasos_auto: int
@@ -90,6 +90,7 @@ var _alto_salto: float                      # píxeles
 var _largo_salto: float
 var _temblor: int                           # pasos que quedan
 var _pausa_caramelo: int                    # pasos que dura el hundimiento en curso
+var _vivos: Array[bool] = []                # croissants vivos en el paso anterior
 
 @onready var _marcador: Label = $Marcador
 @onready var _aviso: Label = $Aviso
@@ -345,6 +346,10 @@ func _empezar_de_nuevo() -> void:
 	_pausa_caramelo = 0
 	efectos.clear()
 	postura.reiniciar()
+	_vivos.clear()
+	if partida:
+		for c in partida.croissants:
+			_vivos.append(c.vivo)
 
 
 ## Alto y largo del último salto, medidos en los pies, del despegue al suelo.
@@ -378,6 +383,11 @@ func _lanzar_efectos() -> void:
 		_efecto("bizcocho", "romper", Vector2(celda * TILE) - Vector2(TILE, TILE) / 2)
 	if &"caramelo" in partida.eventos:
 		_salpicar()
+	for i in partida.croissants.size():
+		var c := partida.croissants[i]
+		if _vivos[i] and not c.vivo:
+			efectos.append({"sprite": "croissant", "animacion": "pisado", "pies": c.pos, "direccion": c.direccion, "edad": 0})
+		_vivos[i] = c.vivo
 
 
 ## La base del lienzo va sobre la superficie, a 3 px del borde del bloque.
@@ -453,7 +463,11 @@ func _draw() -> void:
 	for e in efectos:
 		var n := sprites.fotograma(e.sprite, e.animacion, e.edad)
 		var textura := sprites.textura(e.sprite, e.animacion, n)
-		if textura:
+		if textura == null:
+			continue
+		if e.has("pies"):
+			_pintar_apoyado(textura, e.pies, e.direccion)
+		else:
 			draw_texture(textura, e.pos)
 	draw_set_transform(Vector2.ZERO)
 	_dibujar_franja()

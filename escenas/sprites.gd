@@ -43,6 +43,11 @@ func fotograma(sprite: String, animacion: String, pasos: int) -> int:
 	return int(pasos * velocidad / PASOS_POR_SEGUNDO) % total
 
 
+## Fotogramas por segundo; 0 si no se anima sola o no está.
+func velocidad(sprite: String, animacion: String) -> float:
+	return _velocidad.get(sprite + "/" + animacion, 0.0)
+
+
 func textura(sprite: String, animacion: String, n := 0) -> Texture2D:
 	var lista: Array = _texturas.get(sprite + "/" + animacion, [])
 	return lista[n] if n >= 0 and n < lista.size() else null

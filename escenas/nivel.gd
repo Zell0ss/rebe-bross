@@ -1,10 +1,12 @@
 extends Node2D
-## Cualquier nivel, con cajas: lee botones, llama a Partida.paso() y dibuja. Las reglas están en nucleo/ (D15).
+## Cualquier nivel: lee botones, llama a Partida.paso() y dibuja. Las reglas están en nucleo/ (D15).
 ## Con "-- --auto" corre solo hacia la derecha y sale con 0 (hay partida y avanza) o 1.
 
 const RUTA_PARAMETROS := "res://mundo/parametros.tres"
 const RUTA_PALETA := "res://mundo/paleta.hex"
 const RUTA_SONIDO := "res://sonidos/%s.wav"
+const RUTA_ANIMACIONES := "res://mundo/animaciones.cfg"
+const NOMBRES := {Partida.Heroe.REBECA: "rebe", Partida.Heroe.JOSEM: "josem"}
 const SONIDOS: Array[StringName] = [
 	&"salto", &"salto_doble", &"carga", &"bizcocho", &"cambio_rebeca", &"cambio_josem", &"golpe", &"croissant",
 	&"caramelo", &"banco", &"cosa", &"brote", &"tarta_cae", &"empuje",
@@ -32,15 +34,11 @@ enum Tono {
 @export var mirar_arriba_tiles := 2          # la cámara apunta más arriba que el héroe
 @export var final_espera_s := 1.0            # entre las dos líneas de la pantalla final
 @export var marcas_cielo_tiles := 4         # cada cuántos tiles hay una línea en el cielo
-@export_group("Romper bizcocho")
+@export_group("Bizcocho y tarta")
 @export var temblor_px := 2.0
 @export var temblor_s := 0.1
 @export var migas := 4
-@export var migas_s := 0.5
-@export var migas_velocidad := 90.0          # px/s
-@export var migas_gravedad := 500.0          # px/s²
 @export var migas_lado := 3.0                # px
-@export var semilla := 20261214
 @export_group("Parpadeo")
 @export var parpadeo_pasos := 4              # pasos visible y pasos invisible
 @export_group("Consola")
@@ -54,11 +52,15 @@ var errores: PackedStringArray
 var voces := {}                             # evento -> AudioStreamPlayer; si falta el fichero, no está
 var textos: Textos                          # null si el nivel no tiene
 var automatico: bool
+var sprites: Sprites                        # los dibujos; lo que falte sale como caja
+var postura := Postura.new()
+var efectos: Array[Dictionary] = []         # trozos y salpicaduras: {sprite, animacion, pos, edad}
 
 var _salida: Vector2                        # dónde empezó el modo automático
 var _pasos_auto: int
 var _fotogramas: int                        # desde el último informe de fps
 var _reloj_us: int
+var _base := {}                             # capa del fondo -> color con el que sigue por debajo
 var _peor_us: int
 var _previo_us: int
 var _paleta: PackedColorArray
@@ -77,10 +79,7 @@ var _despegue: Vector2
 var _alto_salto: float                      # píxeles
 var _largo_salto: float
 var _temblor: int                           # pasos que quedan
-var _migas: Array[Dictionary] = []          # {pos, vel}
-var _migas_quedan: int
 var _pausa_caramelo: int                    # pasos que dura el hundimiento en curso
-var _rng := RandomNumberGenerator.new()
 
 @onready var _marcador: Label = $Marcador
 @onready var _aviso: Label = $Aviso
@@ -90,6 +89,7 @@ var _rng := RandomNumberGenerator.new()
 func _ready() -> void:
 	automatico = "--auto" in OS.get_cmdline_user_args()
 	_cargar_sonidos()
+	_cargar_dibujos()
 	cargar(ruta_mapa, load(RUTA_PARAMETROS) as Parametros, ruta_textos)
 
 
@@ -204,8 +204,10 @@ func _physics_process(_delta: float) -> void:
 		var antes := partida.pos
 		partida.paso(leer_entrada())
 		sonar(partida.eventos)              # solo tras un paso: reiniciar() no vacía los eventos
+		postura.paso(partida)
 		_medir_salto(antes)
 		_mover_efectos()
+		_lanzar_efectos()
 		if partida.fin:
 			_empezar_cierre()
 	_escribir()
@@ -222,6 +224,17 @@ func _cargar_sonidos() -> void:
 		voz.max_polyphony = voces_por_sonido
 		add_child(voz)
 		voces[evento] = voz
+
+
+func _cargar_dibujos() -> void:
+	sprites = Sprites.desde_archivo(RUTA_ANIMACIONES)
+	for error in sprites.errores:
+		printerr("NIVEL dibujo: ", error)
+	for capa in ["lejos", "cerca"]:         # el color de la última fila sigue hasta abajo
+		var textura := sprites.textura("fondo", capa)
+		if textura:
+			var imagen := textura.get_image()
+			_base[capa] = imagen.get_pixel(0, imagen.get_height() - 1)
 
 
 func _acabar_auto() -> void:
@@ -277,8 +290,8 @@ func _empezar_de_nuevo() -> void:
 	_largo_salto = 0
 	_temblor = 0
 	_pausa_caramelo = 0
-	_migas.clear()
-	_rng.seed = semilla
+	efectos.clear()
+	postura.reiniciar()
 
 
 ## Alto y largo del último salto, medidos en los pies, del despegue al suelo.
@@ -296,22 +309,49 @@ func _medir_salto(antes: Vector2) -> void:
 		_saltando = not partida.en_suelo
 
 
+## El temblor y lo que se anima una vez y desaparece.
 func _mover_efectos() -> void:
 	_pausa_caramelo = maxi(_pausa_caramelo, partida.quemandose) if partida.quemandose > 0 else 0
 	_temblor = maxi(_temblor - 1, 0)
-	_migas_quedan = maxi(_migas_quedan - 1, 0)
-	if _migas_quedan == 0:
-		_migas.clear()
-	for miga in _migas:
-		miga.vel.y += migas_gravedad * Partida.DT
-		miga.pos += miga.vel * Partida.DT
-	if &"bizcocho" in partida.eventos:
+	for efecto in efectos:
+		efecto.edad += 1
+	efectos = efectos.filter(func(e: Dictionary) -> bool: return e.edad < _duracion(e))
+
+
+func _lanzar_efectos() -> void:
+	if not partida.rotos_ahora.is_empty():
 		_temblor = roundi(temblor_s * Partida.PASOS_POR_SEGUNDO)
-		_migas_quedan = roundi(migas_s * Partida.PASOS_POR_SEGUNDO)
-		var origen := partida.caja().get_center() + Vector2(partida.mirando * TILE, 0)
-		for i in migas:
-			var angulo := _rng.randf_range(-PI, 0)
-			_migas.append({"pos": origen, "vel": Vector2.from_angle(angulo) * migas_velocidad})
+	for celda in partida.rotos_ahora:          # 32x32 centrado en el bloque
+		_efecto("bizcocho", "romper", Vector2(celda * TILE) - Vector2(TILE, TILE) / 2)
+	if &"caramelo" in partida.eventos:
+		_salpicar()
+
+
+## La base del lienzo va sobre la superficie, a 3 px del borde del bloque.
+func _salpicar() -> void:
+	var c := partida.caja()
+	var y := floori((partida.pos.y - 1) / TILE)
+	for px in [partida.pos.x, c.position.x, c.end.x - 1]:
+		var x := floori(px / TILE)
+		for fila in [y, y + 1]:
+			if partida.celda(x, fila) != Mapa.CARAMELO:
+				continue
+			while partida.celda(x, fila - 1) == Mapa.CARAMELO:
+				fila -= 1
+			_efecto("caramelo", "salpicadura", Vector2(roundf(partida.pos.x) - TILE, fila * TILE - 28))
+			return
+
+
+func _efecto(sprite: String, animacion: String, pos: Vector2) -> void:
+	efectos.append({"sprite": sprite, "animacion": animacion, "pos": pos, "edad": 0})
+
+
+## En pasos, lo que tarda en dar una vuelta entera.
+func _duracion(e: Dictionary) -> int:
+	var velocidad := sprites.velocidad(e.sprite, e.animacion)
+	if velocidad <= 0:
+		return 0
+	return ceili(sprites.fotogramas(e.sprite, e.animacion) * Partida.PASOS_POR_SEGUNDO / velocidad)
 
 
 func _escribir() -> void:
@@ -338,62 +378,144 @@ func _draw() -> void:
 		draw_rect(Rect2(Vector2.ZERO, PANTALLA), _color(Tono.FRANJA))
 		return
 	draw_rect(Rect2(Vector2.ZERO, PANTALLA), _color(Tono.CIELO))
+	_dibujar_fondo(camara())
 	var origen := camara()
 	if _temblor > 0:
 		origen.x += temblor_px if _temblor % 2 == 0 else -temblor_px
 	draw_set_transform(-origen)
+	var hundiendose := partida.quemandose > 0
 	_dibujar_marcas(origen)
 	_dibujar_objetos()                      # detrás del héroe, para no taparle la cara
-	_dibujar_heroe()                        # antes que el mapa, para que el caramelo lo tape
-	_dibujar_mapa(origen)
+	if hundiendose:
+		_dibujar_heroe()                    # detrás de todo lo que hay abajo, para que se hunda
+	_dibujar_terreno(origen)
 	_dibujar_piezas()
+	if not hundiendose:
+		_dibujar_heroe()                    # por delante: el dibujo es más ancho que la caja
+	_dibujar_caramelo(origen)
 	for c in partida.croissants:
 		if c.vivo:
-			_caja(c.caja(), Tono.CROISSANT)
-			_ojo(c.caja(), c.direccion)
-	for miga in _migas:
-		draw_rect(Rect2(miga.pos.round(), Vector2.ONE * migas_lado), _color(Tono.BIZCOCHO))
+			_dibujar_croissant(c)
+	for e in efectos:
+		var n := sprites.fotograma(e.sprite, e.animacion, e.edad)
+		var textura := sprites.textura(e.sprite, e.animacion, n)
+		if textura:
+			draw_texture(textura, e.pos)
 	draw_set_transform(Vector2.ZERO)
 	_dibujar_franja()
 	if _cierre == Cierre.FRASES:
 		_caja(_frase_label.get_rect(), Tono.FRANJA)
 
 
-## Líneas fijas al mapa: con la cámara centrada, sin ellas no se nota que se corre.
+func _dibujar_fondo(origen: Vector2) -> void:
+	var cielo := sprites.textura("fondo", "cielo")
+	if cielo:
+		draw_texture(cielo, Vector2.ZERO)
+	var sitios := Fondo.sitios(origen)
+	var piruli := sprites.textura("fondo", "piruli")
+	if piruli:
+		draw_texture(piruli, sitios.piruli)
+	for capa in ["lejos", "cerca"]:
+		var textura := sprites.textura("fondo", capa)
+		if textura == null:
+			continue
+		for sitio in sitios[capa]:
+			draw_texture(textura, sitio)
+		var abajo: float = sitios[capa][0].y + textura.get_height()
+		if abajo < PANTALLA.y:              # por debajo sigue con su color
+			draw_rect(Rect2(0, abajo, PANTALLA.x, PANTALLA.y - abajo), _base[capa])
+
+
+## Líneas fijas al mapa: en el gimnasio sirven para calcular distancias.
 func _dibujar_marcas(origen: Vector2) -> void:
+	if marcas_cielo_tiles <= 0:
+		return
 	var cada := marcas_cielo_tiles * TILE
 	for i in range(ceili(origen.x / cada), ceili((origen.x + PANTALLA.x) / cada)):
 		draw_rect(Rect2(i * cada, origen.y, 1, PANTALLA.y), _color(Tono.MARCA))
 
 
-func _dibujar_mapa(origen: Vector2) -> void:
+## Las casillas que se ven, con una de margen.
+func _casillas(origen: Vector2) -> Rect2i:
 	var primera := Vector2i((origen / TILE).floor())
-	var ultima := Vector2i(((origen + PANTALLA) / TILE).ceil())
-	for y in range(primera.y, ultima.y):
-		for x in range(primera.x, ultima.x):
-			var r := Rect2(x * TILE, y * TILE, TILE, TILE)
-			match partida.celda(x, y):
-				Mapa.SUELO:
-					draw_rect(r, _color(Tono.SUELO if (x + y) % 2 == 0 else Tono.SUELO_OSCURO))
-					if partida.celda(x, y - 1) == Mapa.AIRE:
-						draw_rect(Rect2(r.position, Vector2(TILE, 3)), _color(Tono.BORDE))
-				Mapa.CARAMELO:
-					draw_rect(r, _color(Tono.CARAMELO))
-				Mapa.BIZCOCHO:
-					_caja(r, Tono.BIZCOCHO)
-					var grieta := PackedVector2Array([Vector2(4, 1), Vector2(8, 6), Vector2(6, 10), Vector2(11, 15)])
-					for i in grieta.size():
-						grieta[i] += r.position
-					draw_polyline(grieta, _color(Tono.GRIETA), 1)
+	return Rect2i(primera, Vector2i(((origen + PANTALLA) / TILE).ceil()) - primera)
+
+
+## Fuera del mapa se repite la celda del borde, como en montar().
+func _celda_dibujo(x: int, y: int) -> String:
+	return partida.celda(clampi(x, 0, partida.mapa.ancho - 1), clampi(y, 0, partida.mapa.alto - 1))
+
+
+func _dibujar_terreno(origen: Vector2) -> void:
+	var vista := _casillas(origen)
+	for y in range(vista.position.y, vista.end.y):
+		for x in range(vista.position.x, vista.end.x):
+			for pieza in Terreno.solido(_celda_dibujo, x, y):
+				_dibujar_casilla(pieza, Vector2(x * TILE, y * TILE))
+
+
+## Aparte y después del héroe: el líquido va por delante de quien se hunde. Las burbujas, encima.
+func _dibujar_caramelo(origen: Vector2) -> void:
+	var vista := _casillas(origen)
+	var burbujas := []
+	for y in range(vista.position.y, vista.end.y + 1):
+		for x in range(vista.position.x, vista.end.x):
+			var pieza := Terreno.caramelo(_celda_dibujo, x, y, _reloj, sprites)
+			if pieza.is_empty():
+				continue
+			_dibujar_casilla(pieza, Vector2(x * TILE, y * TILE))
+			var k := Terreno.burbuja(_celda_dibujo, x, y, _reloj, sprites)
+			if k >= 0:
+				burbujas.append([k, Vector2(x * TILE, y * TILE - TILE / 2)])
+	for b in burbujas:
+		var textura := sprites.textura("caramelo", "burbuja", b[0])
+		if textura:
+			draw_texture(textura, b[1])
+
+
+func _dibujar_casilla(pieza: Array, sitio: Vector2) -> void:
+	var textura := sprites.textura(pieza[0], pieza[1], pieza[2])
+	if textura:
+		draw_texture(textura, sitio)
+		return
+	if pieza[1] == "interior" or pieza[1] == "superficie":
+		var tonos := {"suelo": Tono.SUELO, "bizcocho": Tono.BIZCOCHO, "caramelo": Tono.CARAMELO}
+		draw_rect(Rect2(sitio, Vector2(TILE, TILE)), _color(tonos[pieza[0]]))
+
+
+## Esquina de un dibujo que se apoya en el suelo: centrado en los pies y con su última fila 1 px más abajo.
+static func esquina_apoyada(medida: Vector2, pies: Vector2) -> Vector2:
+	return Vector2(roundf(pies.x) - floorf(medida.x / 2), roundf(pies.y) + 1 - medida.y)
+
+
+## Dibujados mirando a la derecha; con un ancho negativo, Godot los voltea en su sitio.
+func _pintar_apoyado(textura: Texture2D, pies: Vector2, direccion: int) -> void:
+	var medida := textura.get_size()
+	draw_texture_rect(textura, Rect2(esquina_apoyada(medida, pies), Vector2(medida.x * direccion, medida.y)), false)
 
 
 func _dibujar_heroe() -> void:
 	if partida.quemandose == 0 and (partida.invulnerable / parpadeo_pasos) % 2 == 1:
 		return
+	var nombre: String = NOMBRES[partida.heroe]
+	var n := sprites.fotograma(nombre, postura.animacion, postura.pasos)
+	var textura := sprites.textura(nombre, postura.animacion, n)
+	if textura:
+		_pintar_apoyado(textura, partida.pos + Vector2(0, hundido()), partida.mirando)
+		return
 	var r := partida.caja()
 	r.position = (r.position + Vector2(0, hundido())).round()
 	_caja(r, Tono.JOSEM if partida.heroe == Partida.Heroe.JOSEM else Tono.REBECA)
 	_ojo(r, partida.mirando)
+
+
+func _dibujar_croissant(c: Croissant) -> void:
+	var textura := sprites.textura("croissant", "andar", sprites.fotograma("croissant", "andar", _reloj))
+	if textura:
+		_pintar_apoyado(textura, c.pos, c.direccion)
+		return
+	_caja(c.caja(), Tono.CROISSANT)
+	_ojo(c.caja(), c.direccion)
 
 
 func _caja(r: Rect2, tono: Tono) -> void:

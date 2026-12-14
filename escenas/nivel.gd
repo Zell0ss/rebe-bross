@@ -19,6 +19,7 @@ const ERRORES_A_LA_VISTA := 6
 const FIN_SIN_TEXTOS := "FIN"
 const TAMANO_LETRA := 10
 const COSAS: Array[String] = ["futbol", "baloncesto", "consola"]   # de izquierda a derecha en el mapa
+const CARTELES: Array[String] = ["salto", "cambio", "doble", "carga"]   # por el número del mapa
 const PIEZA_GRANDE := {Pieza.Tipo.TARTA: 64.0, Pieza.Tipo.GALLETA: 48.0}   # ancho desde el que es la grande
 
 enum Cierre { NO, FRASES, PANTALLA }        # qué se ve al llegar a Brote
@@ -607,7 +608,9 @@ func _dibujar_piezas() -> void:
 
 ## El botón de la consola que hay que usar: 0 B · 1 R1 · 2 B dos veces (Rebeca) · 3 A (Josem).
 func _dibujar_cartel(celda: Vector2i, numero: int) -> void:
-	var suelo := Vector2((celda.x + 0.5) * TILE, (celda.y + 1) * TILE)
+	var suelo := _pies(celda)
+	if numero < CARTELES.size() and _pintar_en_el_suelo(["cartel", CARTELES[numero]], suelo):
+		return
 	draw_rect(Rect2(suelo + Vector2(-1, -12), Vector2(3, 12)), _color(Tono.TINTA))
 	_caja(Rect2(suelo + Vector2(-15, -28), Vector2(30, 17)), Tono.BORDE)
 	var centro := suelo + Vector2(0, -20)

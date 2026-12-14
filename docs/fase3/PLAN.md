@@ -129,6 +129,7 @@ Lo que falta por dibujar, con el nombre y el lienzo con que el juego lo buscará
 
 ### Tarea 7: la portada
 
+- [ ] El nombre es **«Rebe Bross»**, con dos eses (D23): en la portada y en `config/name` de `project.godot`.
 - [ ] Una pantalla con el nombre del juego, el fondo del nivel moviéndose despacio y Rebeca y Josem corriendo. B empieza. Después del «Continuará...» se vuelve aquí. Con `--auto` se salta.
 
 ### Tarea 8: el paquete

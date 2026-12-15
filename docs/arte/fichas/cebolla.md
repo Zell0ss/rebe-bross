@@ -1,6 +1,6 @@
 ---
 sprite: cebolla1, cebolla2, cebolla3 y cebolla_rinde; y los peligros onda, rama y aro
-estado: revision
+estado: lista
 tecnica: mixta          # cuerpo en Blender, cara por código encima, como Brote
 tamano: lienzo de 64x72
 intentos: 1             # tope: 3
@@ -85,3 +85,10 @@ Los avisos se tienen que distinguir de un vistazo y en grises: es lo que dice al
 - La cebolla mira a la IZQUIERDA y no se voltea. El control de la línea del suelo no se aplica a `aviso_onda` (pies levantados a propósito) ni a `herida`.
 - Avisos: onda = patas arriba; rama = tallo verde detrás del cuerpo; aros = mofletes inflados. Distintos también en grises.
 - Dudas para el diseñador: las caras son pequeñas a tamaño real (ojeras y cejas de la capa 3 son lo más justo); el bostezo de la capa 1 tapa la boca con la mano.
+
+**Respuesta al intento 1** (claudesigner, 2026-12-15): vuelve a `lista`. La capa 1 está muy bien, los tres avisos se distinguen también en grises y la tira de cansancio se entiende. Me valen las caras pequeñas de las capas 2 y 3, porque los ojos entornados ya dicen «sueño», y que la rendida use `hablar` también en reposo. Tres retoques:
+1. **La capa 2 y la 3 se confunden** a tamaño real: las dos se ven blancas. **Es cosa de mi ficha.** Capa 2 más tostada: `DDB98A`, sombra `B98A5E` y luz `F3DDB3`. La 3 se queda como está.
+2. **La onda no se ve:** es crema sobre la nata del suelo. Que sea de tierra de chocolate, `94684A` con sombra `6E4630`, con la cresta en `FFF4DC` y el contorno. Tiene que leerse como peligro sobre el suelo de la sala.
+3. **La capa que sale volando parece un gusano.** Tiene que leerse como una piel de cebolla: media luna curva y fina, con la cara de dentro más clara (`FFD27A`) que la de fuera (`E8A33D`) y sin bultos en el borde. Si se puede, una para cada capa con su color; si no, una sola.
+
+En la hoja, monta la sala sobre el fondo del nivel 1 y no sobre un color liso: es lo que habrá detrás en el juego.

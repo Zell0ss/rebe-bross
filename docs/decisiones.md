@@ -100,6 +100,15 @@ Formato: **D<n> (fecha) — decisión.** Por qué. Quién.
   - **Relación:** puede ser la misma herramienta que el futuro editor de niveles de `docs/vision.md`.
   - **Antes de hacerlo:** probar una app de iPad o un editor web ya existente, y ver si Josem retoca a menudo.
 
+- **P4 (2026-12-15) — La fábrica de personajes: muñecos 3D (KayKit, CC0) llevados a pixel art con Blender y Python.** Guía en el vault de
+  Josem, `00-inbox/gaceta/2026-12-15-character-factory.md`. Se decide en Reyes, si hay tiempo.
+  - **Primero, los sobrinos:** base de la fábrica, ropa deportiva y la cara retocada por Josem. KayKit trae la postura de sentado en
+    el suelo que pide el final. La prueba la hace el claudartist con un solo sobrino.
+  - **Después, si queda tiempo, rehacer a Rebeca y a Josem:** a Josem le gustan mucho como salen. Sabe que tira trabajo aprobado.
+  - **Condiciones:** que salga con los 32 colores de la paleta (las rampas de 4 tonos casan con los 4 tonos de la fábrica), con los
+    tamaños y nombres de fichero del juego (D22), con la licencia apuntada y sin la jarra de cerveza: lo juegan los sobrinos.
+  - **Sin comprobar aquí:** la guía dice probado en Linux con Blender 5.2; en este PC no se ha ejecutado.
+
 ## Pendientes
 
 - Objeto definitivo del escudo (provisional: un paraguas).

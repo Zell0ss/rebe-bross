@@ -39,22 +39,22 @@ def bolita(im,x,y):
     for dx,dy in((0,0),(1,0),(0,1),(1,1)):pon(im,x+dx,y+dy,'r')
 def suelo(f):
     """16x16: abierta y clavada, inclinada a la derecha. El palillo acaba en la fila de abajo."""
-    im=Image.new('RGBA',(16,16),(0,0,0,0));palillo(im,6,15,9,9)
-    cupula(im,10,9,13,6,brillo=bool(f));bolita(im,9,1)
+    im=Image.new('RGBA',(16,16),(0,0,0,0));palillo(im,6,15,8,9)
+    cupula(im,8.5,9,13,6,brillo=bool(f));bolita(im,8,1)
     if f:                                                                      # el brillo: una chispa que parpadea
         for x,y in((13,1),(13,3),(12,2),(14,2)):pon(im,x,y,'c')
     return con_borde(im)
 def espalda():
     """16x16: pequeña, inclinada hacia atrás (a la izquierda), con la punta del palillo en el centro de la fila de abajo."""
-    im=Image.new('RGBA',(16,16),(0,0,0,0));palillo(im,8,15,5,8)
-    cupula(im,5,8,9,4);bolita(im,4,2)
+    im=Image.new('RGBA',(16,16),(0,0,0,0));palillo(im,8,15,6,8)
+    cupula(im,6,8,9,4);bolita(im,5,2)
     return con_borde(im)
 def roto(i):
     """Vuelta del revés, con los gajos hacia arriba (un cuenco) y el palillo debajo; gira a saltos de 90 grados."""
     im=Image.new('RGBA',(16,16),(0,0,0,0));palillo(im,8,8,8,14)
     cupula(im,8,8,12,5,invertida=True)
     for k in(0,1):pon(im,7+k,14,'r');pon(im,7+k,15,'r')                       # la bolita, ahora abajo, con el palillo
-    im=im.rotate(-90*i,resample=Image.NEAREST)
+    b=im.getbbox();im=im.crop(b);c=Image.new('RGBA',(16,16),(0,0,0,0));c.paste(im,((16-im.width)//2,(16-im.height)//2));im=c.rotate(-90*i,resample=Image.NEAREST)   # centrado, para que gire sin salirse y el contorno quepa
     return con_borde(im)
 def marcador():
     """12x12 para la franja: de frente y derecha, que se lea sin color."""

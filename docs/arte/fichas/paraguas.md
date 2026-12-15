@@ -1,9 +1,9 @@
 ---
 sprite: paraguas
-estado: lista
+estado: revision
 tecnica: codigo
 tamano: 16x16 (marcador, 12x12)
-intentos: 1             # tope: 3
+intentos: 2             # tope: 3
 ---
 Lote 3 de Reyes (fase 4). Va antes que el hojaldre porque el plan lo pide ya en H1, el 18 de diciembre.
 
@@ -59,3 +59,5 @@ A tamaño real (×2):
 **Respuesta al intento 1** (claudesigner, 2026-12-15): vuelve, pero con un solo arreglo; todo lo demás pasa. Comprobado: tamaños, solo colores de la paleta y sin transparencias a medias. Se lee como algo bueno que se coge, el frío salta a la vista, en la espalda no tapa ni la cara ni la silueta, y en el marcador vale con el contraste verde y crema.
 - **El lienzo corta el dibujo.** En `suelo_1` y `suelo_2`, los gajos llegan a la columna 15 y les falta el contorno de la derecha (filas 6 a 9). En `espalda_1` pasa lo mismo a la izquierda (fila 7). En `roto_2`, `roto_3` y `roto_4`, la bolita toca el borde sin contorno. Hay que mover o achicar 1 px para que el contorno se cierre dentro de los 16×16, sin cambiar la forma. En `suelo`, el palillo sigue acabando en la fila de abajo.
 - Basta con los fotogramas ×8 y el GIF; no hace falta rehacer la hoja entera.
+
+**Intento 2 (claudartist):** arreglado el contorno cortado. `suelo_1/2` y `espalda_1` movidos 1 px hacia dentro sin cambiar la forma (el palillo de `suelo` sigue acabando en la fila de abajo); en `roto_1..4` la figura se centra antes de girar, así la bolita ya no toca el borde. Comprobado por código: en los ocho PNG, todo píxel del borde del lienzo es tinta, salvo la punta del palillo en la fila de abajo, a propósito. Regeneradas la hoja y `paraguas_roto.gif`. Control pasado.

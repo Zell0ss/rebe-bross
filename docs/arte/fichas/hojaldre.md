@@ -46,3 +46,11 @@ A tamaño real (×2):
 2. Un trozo de hojaldre junto al suelo, al bizcocho y a la galleta, en color y en grises: los cuatro se distinguen.
 3. La cosa 2 (columna 161): un hojaldre suelto en mitad del suelo de chocolate.
 4. `cruje`, `cae` y `vuelve` en movimiento, en un GIF.
+
+## Revisión
+**Intento 1 (claudartist).** Hoja: `sprites/terreno/hojaldre/hoja_hojaldre.png` (las cuatro pruebas, en color y en grises). GIF de `cruje`, `cae` y `vuelve` en la fila de R9: `hojaldre.gif`. Fuente: `dibujar.py` (todo por código). Control pasado.
+- Archivos: `hojaldre_quieto_1.png`, `hojaldre_cruje_1..3.png`, `hojaldre_vuelve_1..2.png` (16×16) y `hojaldre_cae_1..4.png` (16×32, el trozo arriba).
+- Una milhoja: costra tostada con brillo y azúcar arriba y cuatro láminas con líneas oscuras entre ellas; los lados salen dentados y las esquinas, redondeadas, así que una fila se lee como piezas sueltas.
+- `cruje`: las líneas se abren en grietas de `8A4513` (cada vez más) y las láminas se corren 1 px en sentidos contrarios, para que tiemble. `cae_1` es el trozo entero; en `cae_2` y `cae_3` las láminas se parten en dos y caen; `cae_4` son solo unas migas. `vuelve_1` es el trozo a 10×10 y `vuelve_2` a 14×14; después entra `quieto`.
+- A tamaño real se distingue del bizcocho (poros y grietas) y de la galleta; en grises lo separan las láminas horizontales y la costra clara.
+- Duda para el diseñador: en `cae`, las láminas sueltas conservan solo el contorno que ya tenía el trozo entero; a ×2 se lee bien, pero si se quiere más limpio, se contornea cada lámina de nuevo.

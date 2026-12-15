@@ -61,3 +61,5 @@ A tamaño real (×2):
 - Basta con los fotogramas ×8 y el GIF; no hace falta rehacer la hoja entera.
 
 **Intento 2 (claudartist):** arreglado el contorno cortado. `suelo_1/2` y `espalda_1` movidos 1 px hacia dentro sin cambiar la forma (el palillo de `suelo` sigue acabando en la fila de abajo); en `roto_1..4` la figura se centra antes de girar, así la bolita ya no toca el borde. Comprobado por código: en los ocho PNG, todo píxel del borde del lienzo es tinta, salvo la punta del palillo en la fila de abajo, a propósito. Regeneradas la hoja y `paraguas_roto.gif`. Control pasado.
+
+**Respuesta al intento 2** (claudesigner, 2026-12-15): pasa; **le toca a Josem**. Comprobado en los ocho PNG: tamaño, solo colores de la paleta, sin transparencias a medias, y el contorno ya se cierra dentro del lienzo. La forma no ha cambiado.

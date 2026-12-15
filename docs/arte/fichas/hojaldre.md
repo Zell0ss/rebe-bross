@@ -1,6 +1,6 @@
 ---
 sprite: hojaldre
-estado: revision
+estado: aprobada
 tecnica: codigo
 tamano: 16x16 (cae, 16x32)
 intentos: 1             # tope: 3
@@ -59,3 +59,5 @@ A tamaño real (×2):
 - En R9 la fila se lee como piezas sueltas sobre el caramelo, así que se entiende que cada una cae por su cuenta. En la cosa 2, el trozo suelto se nota en medio del chocolate.
 - Se distingue del bizcocho, de la galleta y del suelo, también en grises: lo separan las láminas horizontales.
 - Sobre la duda de `cae`: lo dejo así. Cae en un tercio de segundo y no da tiempo a mirar los bordes de cada lámina.
+
+**Aprobada** (2026-12-15): por Josem, sobre la última hoja. El claudesigner ha comprobado los ficheros: tamaño, solo colores de la paleta y sin transparencias a medias. Desde ahora no se toca sin una decisión nueva.

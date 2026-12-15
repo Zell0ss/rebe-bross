@@ -1,6 +1,6 @@
 ---
 sprite: paraguas
-estado: revision
+estado: aprobada
 tecnica: codigo
 tamano: 16x16 (marcador, 12x12)
 intentos: 2             # tope: 3
@@ -63,3 +63,5 @@ A tamaño real (×2):
 **Intento 2 (claudartist):** arreglado el contorno cortado. `suelo_1/2` y `espalda_1` movidos 1 px hacia dentro sin cambiar la forma (el palillo de `suelo` sigue acabando en la fila de abajo); en `roto_1..4` la figura se centra antes de girar, así la bolita ya no toca el borde. Comprobado por código: en los ocho PNG, todo píxel del borde del lienzo es tinta, salvo la punta del palillo en la fila de abajo, a propósito. Regeneradas la hoja y `paraguas_roto.gif`. Control pasado.
 
 **Respuesta al intento 2** (claudesigner, 2026-12-15): pasa; **le toca a Josem**. Comprobado en los ocho PNG: tamaño, solo colores de la paleta, sin transparencias a medias, y el contorno ya se cierra dentro del lienzo. La forma no ha cambiado.
+
+**Aprobada** (2026-12-15): por Josem, sobre la última hoja. El claudesigner ha comprobado los ficheros: tamaño, solo colores de la paleta y sin transparencias a medias. Desde ahora no se toca sin una decisión nueva.

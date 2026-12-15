@@ -1,6 +1,6 @@
 ---
 sprite: donut
-estado: revision
+estado: lista
 tecnica: blender
 tamano: 24x24
 intentos: 1             # tope: 3
@@ -57,3 +57,5 @@ A tamaño real (×2), con el terreno y el fondo aprobados:
 - Se lee como un bicho simpático que se puede pisar. Las alas de nata baten bien en el GIF, y el `pisado` se entiende aplastado y vencido.
 - En R12 se separa del caramelo por el contorno, las alas blancas y la masa naranja. En R14 la columna de tres se lee como una pared que se mueve. No se confunde con el croissant, ni en color ni en grises.
 - Sobre la duda del agujero que parece una boca: lo dejo así. Con los ojos encima se lee como una cara de «¡oh!», y eso le va bien a un enemigo que se pisa. Si a Josem le estorba, se achica en un retoque.
+
+**Josem (sobre el intento 1):** todo lo demás, perfecto. Un solo retoque: contornear el agujero del centro con tinta `2B1408`, la misma línea de 1 px que lleva el borde exterior. Va en los cinco fotogramas, también en `pisado`. Lo que hay dentro del agujero sigue igual. No hace falta rehacer la hoja entera: basta con los fotogramas ×8 y el GIF.

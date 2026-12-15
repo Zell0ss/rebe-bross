@@ -1,9 +1,9 @@
 ---
 sprite: paraguas
-estado: lista
+estado: revision
 tecnica: codigo
 tamano: 16x16 (marcador, 12x12)
-intentos: 0             # tope: 3
+intentos: 1             # tope: 3
 ---
 Lote 3 de Reyes (fase 4). Va antes que el hojaldre porque el plan lo pide ya en H1, el 18 de diciembre.
 
@@ -48,3 +48,10 @@ A tamaño real (×2):
 3. La secuencia de `roto` sobre un trozo del nivel.
 4. La franja del marcador con tres corazones, dos cosas y el paraguas.
 5. Todo en grises: el paraguas se distingue del fondo y de los héroes sin el color.
+
+## Revisión
+**Intento 1 (claudartist).** Hoja: `sprites/objetos/paraguas/hoja_paraguas.png` (las cinco pruebas, color y grises). GIF de `roto`: `paraguas_roto.gif`. Fuente: `dibujar.py` (todo por código, sin Blender). Control pasado.
+- Archivos: `paraguas_suelo_1/2.png`, `paraguas_espalda_1.png`, `paraguas_roto_1..4.png` (16×16) y `paraguas_marcador_1.png` (12×12).
+- `suelo`: el palillo acaba en la fila de abajo (15); el segundo fotograma lleva una chispa y un brillo crema en un gajo. `espalda`: inclinada hacia atrás (a la izquierda), con la punta del palillo en la columna 8 de la fila de abajo. En la hoja va detrás del héroe, 6 px a la izquierda del centro de sus pies y con la punta a 17 px de la coronilla: son los números de partida para el desplazamiento en datos.
+- `roto`: el cuenco del revés, girando a saltos de 90°; el juego lo mueve. El marcador va tras los corazones, en la franja `2E2038`.
+- Duda para el diseñador: a 12×12 los gajos se leen sobre todo por el contraste verde/crema, no por el contorno.

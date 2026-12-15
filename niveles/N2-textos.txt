@@ -1,0 +1,13 @@
+; Textos del nivel 2, aprobados por Josem el 2026-12-15 (docs/diseno/niveles/N2.md).
+; Ninguna frase pasa de 30 letras. «cosas n» es la frase segun las cosas perdidas que se lleven.
+frase: ¿Ya? ¡Qué rápidos sois!
+frase: La cebolla vive ahí dentro.
+frase: Es terrible. Tiene capas.
+frase: Muchas capas. Y ojeras.
+frase: Yo no os he dicho nada.
+cosas 0: Se dejaron más cosas, ¿eh?
+cosas 1: Os falta alguna cosa, ¿eh?
+cosas 2: Os falta alguna cosa, ¿eh?
+cosas 3: ¡Cómo corren esos dos!
+; PROVISIONAL (el diseño no dice qué sigue): el nivel 3 sigue sin existir.
+final: Continuará...

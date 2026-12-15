@@ -14,6 +14,8 @@ const SONIDOS: Array[StringName] = [
 	&"caramelo", &"banco", &"cosa", &"brote", &"tarta_cae", &"empuje",
 	&"aviso", &"ataque", &"capa", &"paraguas", &"paraguas_roto",
 ]
+## Qué evento suena con qué sonido, para los que no tienen el suyo (el arte y el sonido del nivel 2 llegan en H4).
+const SUENA_COMO := {&"donut": &"croissant", &"hojaldre_cae": &"tarta_cae", &"hojaldre_tiembla": &"bizcocho"}
 const PANTALLA := Vector2(320, 240)
 const TILE := Mapa.TILE
 const ERRORES_A_LA_VISTA := 6
@@ -37,6 +39,7 @@ enum Tono {
 
 @export_file("*.txt") var ruta_mapa := "res://niveles/gimnasio.txt"
 @export_file("*.txt") var ruta_textos := ""  # vacío: el nivel no tiene
+@export var nombres_cosas: Array[String] = COSAS   # sus dibujos, de izquierda a derecha; "" = sin dibujo todavía
 @export var mostrar_medidas := true          # alto y largo del último salto, para el gimnasio
 @export var permitir_reiniciar := true       # Select vuelve al principio
 @export var mirar_arriba_tiles := 2          # la cámara apunta más arriba que el héroe
@@ -229,6 +232,8 @@ func sonar(eventos: Array[StringName]) -> void:
 			continue                        # su voz suena mientras escribe
 		if voces.has(evento):
 			voces[evento].play()
+		elif SUENA_COMO.has(evento) and voces.has(SUENA_COMO[evento]):
+			voces[SUENA_COMO[evento]].play()
 
 
 ## Esquina de arriba a la izquierda de lo que se ve, en píxeles del mapa.
@@ -575,6 +580,7 @@ func _draw() -> void:
 	if hundiendose:
 		_dibujar_heroe()                    # detrás de todo lo que hay abajo, para que se hunda
 	_dibujar_terreno(origen)
+	_dibujar_hojaldres()
 	_dibujar_puertas()
 	_dibujar_piezas()
 	_dibujar_cebolla()
@@ -585,6 +591,8 @@ func _draw() -> void:
 	for c in partida.croissants:
 		if c.vivo:
 			_dibujar_croissant(c)
+	for d in partida.donuts:
+		_dibujar_donut(d)
 	for e in efectos:
 		var n := sprites.fotograma(e.sprite, e.animacion, e.edad)
 		var textura := sprites.textura(e.sprite, e.animacion, n)
@@ -683,6 +691,26 @@ func _dibujar_heroe() -> void:
 	_ojo(r, partida.mirando)
 
 
+## Sin dibujo: una caja crema; avisa temblando.
+func _dibujar_hojaldres() -> void:
+	for h in partida.mapa.hojaldres:
+		if partida.celda(h.x, h.y) != Mapa.HOJALDRE:
+			continue
+		var r := Rect2(Vector2(h * TILE), Vector2.ONE * TILE)
+		if partida.hojaldre_tiembla(h):
+			r.position.x += 1 if _reloj % 4 < 2 else -1
+		_caja(r, Tono.TARTA)
+		draw_rect(Rect2(r.position + Vector2(3, 5), Vector2(10, 1)), _color(Tono.CONTORNO))
+		draw_rect(Rect2(r.position + Vector2(3, 10), Vector2(10, 1)), _color(Tono.CONTORNO))
+
+
+## Sin dibujo: un anillo rosa con su agujero; sin color mientras no hace daño.
+func _dibujar_donut(d: Donut) -> void:
+	var r := d.caja()
+	_caja(r, Tono.JOSEM if d.inofensivo > 0 else Tono.CORAZON)
+	draw_rect(Rect2((r.position + r.size / 2).round() - Vector2(2, 2), Vector2(4, 4)), _color(Tono.CONTORNO))
+
+
 func _dibujar_croissant(c: Croissant) -> void:
 	var textura := sprites.textura("croissant", "andar", sprites.fotograma("croissant", "andar", _reloj))
 	if textura:
@@ -747,7 +775,7 @@ func _dibujar_objetos() -> void:
 		if not partida.cogidas[i]:
 			var centro := Vector2(m.cosas[i] * TILE) + Vector2.ONE * TILE / 2
 			centro.y += roundf(sin(_reloj * 0.08) * 1.5)
-			if i < COSAS.size() and _pintar_en(["cosa", COSAS[i]], centro - Vector2.ONE * TILE / 2):
+			if i < nombres_cosas.size() and _pintar_en(["cosa", nombres_cosas[i]], centro - Vector2.ONE * TILE / 2):
 				continue
 			draw_circle(centro, 7, _color(Tono.CONTORNO))
 			draw_circle(centro, 6, _color(Tono.BORDE))

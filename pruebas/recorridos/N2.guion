@@ -1,0 +1,47 @@
+; N2 entero, con las tres cosas. Columnas y filas de los pies, como en niveles/N2.txt.
+ir 14 16
+ir 24 16        ; R9, ensayo
+ir 45 16        ; R9
+ir 51 13        ; el escalon de hojaldre
+ir 56 9         ; cosa 1: la balda
+ir 66 16        ; el paraguas
+josem
+ir 72 16
+cargar d        ; R10: el tunel
+ir 80 16
+cargar d
+ir 90 16
+rebeca
+ir 104 16       ; R11
+ir 112 16
+ir 127 16       ; R12, ensayo
+ir 148 16       ; R12
+ir 153 16       ; banco
+ir 160 16
+ir 161 16
+centrar 163     ; el hojaldre suelto: hay que quedar en su centro
+esperar 60
+ir 168 20       ; cosa 2: la cueva
+ir 175 16
+ir 188 16       ; R13, ensayo
+josem
+cargar d
+rebeca
+ir 198 16
+ir 207 16       ; R13
+josem
+cargar_ya d
+ir 222 16
+rebeca
+ir 238 16       ; R14, el bajo
+ir 246 11       ; cosa 3: la botella
+ir 258 16
+ir 265 16       ; R15: el hojaldre
+ir 274 16       ; el rio de 7, con el donut
+josem
+cargar_ya d     ; el muro
+rebeca
+ir 283 16
+ir 297 17
+ir 300 16
+ir 319 16       ; Brote

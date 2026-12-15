@@ -644,6 +644,11 @@ func _mover_hojaldres(pisa: bool) -> void:
 			eventos.append(&"hojaldre_cae")
 
 
+## Para el dibujo: ¿ya la han pisado y va a caer?
+func hojaldre_tiembla(h: Vector2i) -> bool:
+	return _h_cuenta.has(h)
+
+
 # --- Donuts ---
 
 ## Una columna de n sube desde el suelo del de abajo hasta `alto_columna_donut`, repartida por igual.

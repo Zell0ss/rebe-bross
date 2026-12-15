@@ -6,17 +6,20 @@ extends SceneTree
 ##   ir <columna> <fila>    de pie ahi, sin perder corazones; busca el camino
 ##   rebeca | josem         cambia de heroe si hace falta
 ##   cargar i|d             mira a ese lado, carga y espera a que acabe
+##   cargar_ya i|d          lo mismo sin las esperas: para embestir apenas se llega (R13 sobre el hojaldre)
+##   centrar <columna>      a pasitos hasta quedar en el centro de esa columna (para caer por un hueco de un tile)
 ##   esperar <pasos>
 ##   pelear                 la pelea con la cebolla, de la puerta cerrada a que se rinde (ver _decidir)
 ##
 ## Letras de la grabacion: i d s c r son los botones; k es «se acabaron las frases» (Partida.callar()).
 
 const PASOS_POR_ACCION := 4
-const MAXIMO := 40000                      # estados por orden
+const MAXIMO := 60000                      # estados por orden
 const X_BASE := 300.0                      # donde espera la pelea: lejos de la cebolla y de la pared
 const DISTANCIA_ONDA := 40.0               # px que le faltan a la onda para que salte
 const DISTANCIA_RAMA := 74.0               # lo mismo para el primer salto de la rama; el segundo, SEGUNDO_SALTO pasos despues
 const SEGUNDO_SALTO := 20
+const DISTANCIA_DONUT := 120.0             # px: los donuts de mas lejos no cuentan para repetir un estado
 const MAXIMO_PELEA := 40000                # pasos
 
 var _partida: Partida
@@ -66,6 +69,16 @@ func _cumplir(o: PackedStringArray) -> bool:
 			for i in 30:
 				_dar("")
 			return true
+		"cargar_ya":
+			_dar(o[1])
+			_dar(o[1] + "c")
+			if not _partida.cargando and not &"empuje" in _partida.eventos:
+				return false
+			for i in 30:
+				_dar("")
+			return true
+		"centrar":
+			return _centrar(int(o[1]))
 		"esperar":
 			for i in int(o[1]):
 				_dar("")
@@ -84,6 +97,19 @@ func _dar(letras: String) -> void:
 
 static func _entrada(l: String) -> Entrada:
 	return Entrada.de(int("d" in l) - int("i" in l), "s" in l, "c" in l, "r" in l)
+
+
+## Un paso a la vez hasta quedar a menos de 1 px del centro de la columna, y casi parado.
+func _centrar(columna: int) -> bool:
+	var meta := (columna - 0.5) * 16
+	for i in 400:
+		var falta := meta - _partida.pos.x
+		if absf(falta) < 1.0 and absf(_partida.vel.x) < 5.0:
+			return true
+		_dar("d" if falta > 1.0 else ("i" if falta < -1.0 else ""))
+		if _partida.corazones < 3 or _partida.quemandose > 0:
+			return false
+	return false
 
 
 ## La pelea con la cebolla, sin perder un corazon ni gastar el paraguas. Sigue una regla por estado, no una busqueda:
@@ -195,6 +221,7 @@ func _ir(columna: int, fila: int) -> bool:
 	var cubos := {0: [0]}                   # distancia en medios tiles -> indices por mirar
 	var vistos := {}
 	var corazones := _partida.corazones
+	var paraguas := _partida.paraguas
 	while not cubos.is_empty() and nodos.size() < MAXIMO:
 		var d: int = cubos.keys().min()
 		var i: int = cubos[d].pop_back()
@@ -204,16 +231,16 @@ func _ir(columna: int, fila: int) -> bool:
 			var s: Partida = nodos[i][0].copia()
 			for k in PASOS_POR_ACCION:
 				s.paso(_entrada(letras))
-				if s.quemandose > 0 or s.corazones < corazones or s.fin:
+				if s.quemandose > 0 or s.corazones < corazones or (paraguas and not s.paraguas) or s.fin:
 					break
 			if s.fin or (s.en_suelo and s.pos.y == meta.y and absf(s.pos.x - meta.x) < 10):
 				nodos.append([s, i, letras])
 				_aplicar(nodos)
 				return true
-			if s.quemandose > 0 or s.corazones < corazones:
+			if s.quemandose > 0 or s.corazones < corazones or (paraguas and not s.paraguas):
 				continue
 			var clave := [roundi(s.pos.x / 4), roundi(s.pos.y / 4), roundi(s.vel.x / 40), roundi(s.vel.y / 40),
-				s.en_suelo, s.segundo_gastado, s._saltar_antes, s._salto_cortable]
+				s.en_suelo, s.segundo_gastado, s._saltar_antes, s._salto_cortable, _del_nivel(s)]
 			if vistos.has(clave):
 				continue
 			vistos[clave] = true
@@ -223,6 +250,19 @@ func _ir(columna: int, fila: int) -> bool:
 				cubos[lejos] = []
 			cubos[lejos].append(nodos.size() - 1)
 	return false
+
+
+## Lo que se mueve solo y cuenta para repetir un estado: donuts y hojaldres, a grandes rasgos.
+static func _del_nivel(s: Partida) -> String:
+	var texto := ""
+	for d in s.donuts:
+		if d.destino != d.origen and absf(d.centro.x - s.pos.x) < DISTANCIA_DONUT and absf(d.centro.y - s.pos.y) < DISTANCIA_DONUT:
+			texto += "%d,%d,%s;" % [roundi(d.centro.x / 4), roundi(d.centro.y / 4), d.hacia_destino]
+	for h in s._h_cuenta:
+		texto += "c%d,%d,%d;" % [h.x, h.y, s._h_cuenta[h] / 6]
+	for h in s._h_ausente:
+		texto += "a%d,%d,%d;" % [h.x, h.y, s._h_ausente[h] / 12]
+	return texto
 
 
 func _aplicar(nodos: Array) -> void:

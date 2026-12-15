@@ -64,7 +64,7 @@ Del 4 al 5 de enero, solo arreglos. **Lo que pida la consola pasa delante de tod
 | `S` | Los sobrinos | Como `F`: acaban el nivel. Un mapa tiene `F` o `S`, no las dos |
 | `H` | Hojaldre (H2) | Terreno sólido con reloj |
 | `D` | Donut (H2) | La celda de su centro |
-| `*` | Fin de la ruta de un donut (H2), a velocidad normal | En la misma fila o columna que su `D`, la más cercana |
+| `*` | Fin de la ruta de un donut (H2), a velocidad normal | Es del `D` más cercano a su izquierda en su fila; si no hay, del más cercano debajo en su columna (revisión de H2) |
 | `!` | Fin de la ruta, a velocidad rápida (H2) | La de la columna de R14 |
 
 Errores, con línea y columna: `K` sin `|` o sin `X`; entre `|` y `X` no hay 18 columnas; `F` y `S` en el mismo mapa; un `*` o `!` sin donut en su fila o columna.

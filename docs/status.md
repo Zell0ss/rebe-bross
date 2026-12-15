@@ -52,7 +52,8 @@ Los retos del nivel 2 (R9 a R15) también, y su viabilidad está contestada: `do
 Mapa del nivel 2 dibujado: `niveles/N2.txt` y `docs/diseno/niveles/N2.md`. Mapa, nombre («La puerta de la cebolla») y textos de Brote, aprobados por Josem.
 Plan aprobado por Josem (D25): `docs/fase4/PLAN.md`. Cuatro hitos: la cebolla con cajas (18 dic), el nivel 2 (23), el nivel 3 con el final y el guardado (30) y el arte y la música (3 ene).
 H1 (la sala de la cebolla con cajas) está hecho y revisado, con 231 pruebas: el bot gana la pelea.
-Siguiente: **Josem** juega la sala (`jugar.bat cebolla`); **claudcoder** empieza el nivel 2 con cajas.
+H2 (el nivel 2 con cajas) está hecho y revisado, con 277 pruebas: el bot lo acaba con las tres cosas (`docs/fase4/H2-revision.md`).
+Siguiente: **Josem** juega la sala (`jugar.bat cebolla`) y el nivel 2 (`jugar.bat 2`); **claudesigner** y Josem deciden el texto del final del nivel 2 y cómo se empieza de cero en la portada; **claudesigner** dibuja el mapa del nivel 3. El claudcoder espera al encargo de H3.
 El código de Reyes va en la rama `fase4-reyes`. El nivel del 25 se queda en `fase3-graficos`.
 
 Lo que queda de la fase 1: H3 es la consola: su prueba técnica pasa delante en cuanto llegue.

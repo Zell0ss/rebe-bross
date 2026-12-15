@@ -1,9 +1,9 @@
 ---
 sprite: hojaldre
-estado: lista
+estado: revision
 tecnica: codigo
 tamano: 16x16 (cae, 16x32)
-intentos: 0             # tope: 3
+intentos: 1             # tope: 3
 ---
 Lote 4 de Reyes (fase 4). Terreno, como el suelo, el bizcocho y el caramelo.
 

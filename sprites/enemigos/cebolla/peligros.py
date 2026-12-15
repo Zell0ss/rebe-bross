@@ -10,7 +10,7 @@ def borde(im):return perfilar(__import__('numpy').asarray(im).copy(),'dentro')
 
 def onda(f):
     """32x16: una ola de polvo crema que corre hacia la izquierda; cresta alta a la izquierda, cola baja a la derecha."""
-    im=lienzo(32,16);p=im.load();clar,som,luz=H('F3DDB3'),H('DDB98A'),H('FFF4DC')
+    im=lienzo(32,16);p=im.load();clar,som,luz=H('94684A'),H('6E4630'),H('FFF4DC')
     for x in range(32):
         t=x/31;alto=(14*math.sin(math.pi*min(1,(t*1.15)))**.7)*(1-.25*t)+(1 if (x+f*2)%4<2 and 3<x<26 else 0)
         alto=int(round(max(2,alto)))
@@ -49,22 +49,24 @@ def aro(f):
                 im.putpixel((x,y),d1 if (x+y)%3==0 and y<8 else (s if y>10 or (f==2 and x%2) else o))
     return borde(im)
 
-def capa(f=0):
-    """48x24: una piel de cebolla arrancada, una tira ondulada de punta a punta, con vetas a lo largo y las puntas rotas."""
-    im=lienzo(48,24);p=im.load();o,d1,s,v=H('E8A33D'),H('FFD27A'),H('C97A28'),H('8A4513')
+def capa(n=1):
+    """48x24: una piel de cebolla arrancada: media luna fina y curva, sin bultos; por dentro (arriba, cóncavo) más clara que por fuera."""
+    fuera,dentro,som={1:('E8A33D','FFD27A','C97A28'),2:('DDB98A','F3DDB3','B98A5E'),3:('FFF4DC','FFF4DC','B893A4')}[n]
+    im=lienzo(48,24);p=im.load()
     for x in range(1,47):
-        t=(x-1)/45;c=12+6*math.sin(t*math.pi*2.2+.6);g=4.5+2.5*math.sin(math.pi*t)
-        if x<5 or x>42:g-=(1 if x%2 else 3)                                 # las puntas, a dientes
-        y0=int(round(c-g));y1=int(round(c+g))
-        for y in range(max(y0,0),min(y1,24)):
-            r=(y-y0)/max(y1-y0,1);p[x,y]=d1 if r<.18 else (s if r>.78 else (v if abs(r-.5)<.09 and 4<x<43 and x%4!=1 else o))
+        t=(x-1)/45;sag=12*(1-(2*t-1)**2)**.9                                 # el arco: la media luna
+        g=6.5*math.sin(math.pi*t)**.7+1                                    # gruesa en medio, en punta en los extremos
+        yc=19-sag;y0=int(round(yc-g/2));y1=int(round(yc+g/2))
+        for y in range(max(y0,0),min(y1+1,24)):
+            r=(y-y0)/max(y1-y0,1)
+            p[x,y]=H(dentro) if (r<.45 and n!=3) else (H(som) if r>.8 or (n==3 and r>.5) else H(fuera))
     return borde(im)
 
 def todos():
-    return {'onda':[onda(i) for i in range(2)],'rama':[rama(i) for i in range(2)],'aro':[aro(i) for i in range(4)],'capa':[capa()]}
+    return {'onda':[onda(i) for i in range(2)],'rama':[rama(i) for i in range(2)],'aro':[aro(i) for i in range(4)],'capa':[capa(1)],'capa2':[capa(2)],'capa3':[capa(3)]}
 def hacer():
     from reducir import control
-    mal=[];med=dict(onda=(32,16),rama=(16,56),aro=(16,16),capa=(48,24))
+    mal=[];med=dict(onda=(32,16),rama=(16,56),aro=(16,16),capa=(48,24),capa2=(48,24),capa3=(48,24))
     for n,fr in todos().items():
         for i,im in enumerate(fr,1):
             f=AQUI/(f'{n}_{i}.png' if len(fr)>1 else f'{n}.png');im.save(f);mal+=control(f,med[n],None)

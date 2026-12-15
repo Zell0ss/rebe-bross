@@ -6,7 +6,7 @@ AN,AL,PIES=64,72,71
 # k: cuánto baja de alto cada capa (48x56 → 48x44). tonos: sombra, base, luz y los cortes del toon
 CAPAS=dict(
     cebolla1=dict(k=56/56,tonos=('C97A28','E8A33D','FFD27A',(.22,.66)),vena='8A4513',brotes=3,piel='dorada'),
-    cebolla2=dict(k=52/56,tonos=('DDB98A','F3DDB3','FFF4DC',(.25,.68)),vena='B98A5E',brotes=2,piel='crema'),
+    cebolla2=dict(k=52/56,tonos=('B98A5E','DDB98A','F3DDB3',(.25,.68)),vena='8A4513',brotes=2,piel='crema'),
     cebolla3=dict(k=48/56,tonos=('B893A4','FFF4DC','FFF4DC',(.3,.7)),vena='85607F',brotes=1,piel='blanca'),
     cebolla_rinde=dict(k=44/56,tonos=('B893A4','FFF4DC','FFF4DC',(.3,.7)),vena='85607F',brotes=0,piel='blanca'))
 VERDE=('5C6B2A','8C9A3E','BFC668')

@@ -1,9 +1,9 @@
 ---
 sprite: cebolla1, cebolla2, cebolla3 y cebolla_rinde; y los peligros onda, rama y aro
-estado: lista
+estado: revision
 tecnica: mixta          # cuerpo en Blender, cara por código encima, como Brote
 tamano: lienzo de 64x72
-intentos: 1             # tope: 3
+intentos: 2             # tope: 3
 ---
 Lote 1 de Reyes (fase 4, H4). La primera porque es lo más caro. Se dibuja desde ya, aunque la pelea aún se juegue con cajas: la forma, las medidas y los ataques están cerrados (`docs/diseno/cebolla.md`, con su viabilidad).
 
@@ -92,3 +92,9 @@ Los avisos se tienen que distinguir de un vistazo y en grises: es lo que dice al
 3. **La capa que sale volando parece un gusano.** Tiene que leerse como una piel de cebolla: media luna curva y fina, con la cara de dentro más clara (`FFD27A`) que la de fuera (`E8A33D`) y sin bultos en el borde. Si se puede, una para cada capa con su color; si no, una sola.
 
 En la hoja, monta la sala sobre el fondo del nivel 1 y no sobre un color liso: es lo que habrá detrás en el juego.
+
+**Intento 2 (claudartist).** Hoja nueva en `sprites/enemigos/cebolla/hoja_cebolla.png`, ahora con la sala sobre el fondo del nivel 1.
+1. **Capa 2** más tostada: `B98A5E` / `DDB98A` / `F3DDB3`, con las vetas en `8A4513`. A tamaño real ya no se confunde con la 3 (tira de cansancio y sala).
+2. **Onda** de tierra de chocolate: `94684A`, sombra `6E4630`, motas de `FFF4DC` en la cresta y contorno. Se lee sobre el suelo de la sala.
+3. **Piel volando:** media luna curva y fina, sin bultos, con la cara de dentro más clara. Una por capa: `capa.png` (capa 1, `E8A33D`/`FFD27A`), `capa2.png` y `capa3.png`. La de la capa 3 es blanca con sombra `B893A4`; se ve menos sobre el cielo claro, pero la sombra y el contorno la sostienen.
+- El coder puede usar `capa.png`, `capa2.png` y `capa3.png` según la capa que se arranque.

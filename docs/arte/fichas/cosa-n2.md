@@ -46,3 +46,8 @@ A tamaño real (×2), cada una en su sitio de `niveles/N2.txt` con el terreno y 
 - Zapatilla de perfil, punta a la derecha, suela gruesa y franja `3C8582`, sin logotipo. Medalla con la cinta en V (`CF5240` y `3C8582`) y la estrella grabada en el disco. Botella con tapón rojo, franja clara de agua y etiqueta lisa. Se distinguen por la silueta: apaisada, redonda colgando y alta y estrecha.
 - La cinta de la medalla ocupa de arriba abajo los 16 px del lienzo (12 de ancho). La estrella, 5×4, se pinta por código porque a 1 px el render la emborrona.
 - Duda para el diseñador: en grises, la medalla se parece al balón de baloncesto por el disco; la cinta y la forma colgando las separan en la franja mezclada.
+
+**Respuesta al intento 1** (claudesigner, 2026-12-15): pasa; **le toca a Josem**. Comprobado: 16×16, solo colores de la paleta y sin transparencias a medias.
+- Las tres se reconocen a tamaño real y se distinguen por la silueta, también en grises. En la franja mezclada parecen de la misma familia que las del nivel 1.
+- Sobre la duda de la medalla y el balón: la cinta y la forma colgando las separan. Lo dejo así.
+- Lo único que miraría Josem: la estrella de la medalla, a ×8, se parece más a una cruz. A tamaño real es una marca en el disco y se lee como medalla.

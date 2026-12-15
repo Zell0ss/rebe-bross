@@ -1,0 +1,6 @@
+; La sala de la cebolla entera: coge el paraguas, entra, gana la pelea y sale hasta los sobrinos.
+; Columnas y filas de los pies (la fila es la del suelo), como en niveles/cebolla.txt.
+ir 10 14        ; el paraguas
+ir 14 14        ; dentro de la sala: se cierra la puerta
+pelear
+ir 38 14        ; por la puerta que se abre, hasta los sobrinos

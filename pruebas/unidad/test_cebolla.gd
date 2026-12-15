@@ -681,3 +681,36 @@ func test_la_copia_de_la_cebolla_lleva_todo_el_estado() -> void:
 		assert_eq(copia.get(campo), c.get(campo), campo)
 	copia.peligros.append(Rect2())
 	assert_eq(c.peligros.size(), 1, "las listas no se comparten")
+
+
+## La grabación de herramientas/recorrer.gd (pruebas/recorridos/cebolla.guion): la pelea se gana entera, sin un golpe.
+## Hay que repetirla si cambian el mapa, las reglas o los números de la cebolla.
+func test_el_bot_gana_la_pelea_y_llega_a_los_sobrinos() -> void:
+	var s := _partida()
+	var golpes := 0
+	var estados := {}
+	var eventos := {}
+	for linea in FileAccess.get_file_as_string("res://pruebas/recorridos/cebolla.txt").split("\n", false):
+		var l := linea.get_slice(" ", 1) if " " in linea else ""
+		for i in int(linea.get_slice(" ", 0)):
+			if "k" in l:
+				s.callar()
+			s.paso(Entrada.de(int("d" in l) - int("i" in l), "s" in l, "c" in l, "r" in l))
+			golpes += s.eventos.count(&"golpe") + s.eventos.count(&"reinicio") + s.eventos.count(&"paraguas_roto")
+			for e in s.eventos:
+				eventos[e] = eventos.get(e, 0) + 1
+			if s.cebolla:
+				estados[s.cebolla.estado] = true
+	assert_true(s.fin, "llega a los sobrinos")
+	assert_eq(golpes, 0, "sin un solo golpe")
+	assert_eq(s.corazones, 3)
+	assert_true(s.paraguas, "con el paraguas, que no hizo falta")
+	assert_eq(s.cebolla.estado, Cebolla.Estado.RENDIDA)
+	assert_eq(s.cebolla.capa, 3)
+	assert_eq(s.veces_en_sala, 1)
+	assert_eq(eventos.get(&"capa", 0), 3, "tres capas, tres embestidas")
+	assert_true(s.salida_abierta)
+	assert_eq(eventos.get(&"ataque", 0), 9, "se esquivan los nueve ataques: 2 + 3 + 4")
+	for e in [Cebolla.Estado.AVISO, Cebolla.Estado.ATAQUE, Cebolla.Estado.BOSTEZO, Cebolla.Estado.HERIDA, Cebolla.Estado.RINDE]:
+		assert_true(estados.has(e), "pasa por %s" % e)
+	gut.p("pelea: %s" % str(eventos))

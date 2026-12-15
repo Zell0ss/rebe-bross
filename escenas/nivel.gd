@@ -12,6 +12,7 @@ const NOMBRES := {Partida.Heroe.REBECA: "rebe", Partida.Heroe.JOSEM: "josem"}
 const SONIDOS: Array[StringName] = [
 	&"salto", &"salto_doble", &"carga", &"bizcocho", &"cambio_rebeca", &"cambio_josem", &"golpe", &"croissant",
 	&"caramelo", &"banco", &"cosa", &"brote", &"tarta_cae", &"empuje",
+	&"aviso", &"ataque", &"capa", &"paraguas", &"paraguas_roto",
 ]
 const PANTALLA := Vector2(320, 240)
 const TILE := Mapa.TILE
@@ -20,6 +21,7 @@ const FIN_SIN_TEXTOS := "FIN"
 const TAMANO_LETRA := 10
 const COSAS: Array[String] = ["futbol", "baloncesto", "consola"]   # de izquierda a derecha en el mapa
 const CARTELES: Array[String] = ["salto", "cambio", "doble", "carga"]   # por el número del mapa
+const CAPAS: Array[Tono] = [Tono.CEBOLLA_1, Tono.CEBOLLA_2, Tono.CEBOLLA_3]   # el color de la cebolla según las capas que le quedan
 const PIEZA_GRANDE := {Pieza.Tipo.TARTA: 64.0, Pieza.Tipo.GALLETA: 48.0}   # ancho desde el que es la grande
 
 enum Cierre { NO, FRASES, PANTALLA }        # qué se ve al llegar a Brote
@@ -29,6 +31,7 @@ enum Tono {
 	CONTORNO = 0, TINTA = 2, SUELO_OSCURO = 4, SUELO = 5, CROISSANT = 6, GALLETA = 7, GRIETA = 8,
 	BIZCOCHO = 10, BORDE = 11, CIELO = 14, MARCA = 15, HOJA = 17, BROTE = 18, CARAMELO = 21, CORAZON = 22,
 	TARTA = 23, JOSEM = 25, COSA = 27, FRANJA = 28, REBECA = 29,
+	CEBOLLA_1 = 31, CEBOLLA_2 = 30, CEBOLLA_3 = 3,          # una por capa, de lila a piel seca
 	TOTAL = 32,
 }
 
@@ -44,6 +47,8 @@ enum Tono {
 @export var temblor_s := 0.1
 @export var migas := 4
 @export var migas_lado := 3.0                # px
+@export_group("Cámara")
+@export var pan_px := 6.0                    # lo que se mueve por paso al cambiar de sitio, p. ej. al cerrarse la puerta
 @export_group("Parpadeo")
 @export var parpadeo_pasos := 4              # pasos visible y pasos invisible
 @export_group("Consola")
@@ -55,6 +60,7 @@ enum Tono {
 @export var letras_por_s := 30.0
 @export var letras_por_silaba := 2
 @export var voz_hz := Vector2(230, 380)      # entre qué tonos sale cada sílaba
+@export var voz_cebolla_hz := Vector2(120, 210)   # la de Brote, más grave
 @export var voz_base_hz := 300.0             # el de brote.wav (herramientas/sonidos.py)
 @export var semilla_voz := 20261214
 @export_group("Música")
@@ -82,6 +88,8 @@ var _previo_us: int
 var _paleta: PackedColorArray
 var _pausado: bool
 var _cierre := Cierre.NO
+var _charla: bool                           # la cebolla está hablando, con el nivel en marcha
+var _vista: Vector2                         # esquina de lo que se ve, que persigue a camara()
 var _frases: PackedStringArray
 var _frase: int
 var _pasos_frase: int                       # los que lleva escribiéndose
@@ -226,6 +234,8 @@ func sonar(eventos: Array[StringName]) -> void:
 ## Esquina de arriba a la izquierda de lo que se ve, en píxeles del mapa.
 func camara() -> Vector2:
 	var tope := Vector2(partida.mapa.ancho, partida.mapa.alto) * TILE - PANTALLA
+	if partida.sala_cerrada:                # la pelea se ve entera, quieta
+		return partida.mapa.sala().position.clamp(Vector2.ZERO, tope)
 	var centro := partida.caja().get_center() - Vector2(0, mirar_arriba_tiles * TILE)
 	return (centro - PANTALLA / 2).round().clamp(Vector2.ZERO, tope)
 
@@ -281,6 +291,12 @@ func _physics_process(_delta: float) -> void:
 		_lanzar_efectos()
 		if partida.fin:
 			_empezar_cierre()
+		elif _charla:
+			_seguir_charla()
+		else:
+			_mirar_si_habla_la_cebolla()
+	if partida:
+		_vista = _vista.move_toward(camara(), pan_px)
 	_escribir()
 	queue_redraw()
 	if _hay_que_avisar:                     # al final del paso: quien escuche puede parar el nivel
@@ -333,7 +349,7 @@ func _empezar_frase() -> void:
 
 
 func _escribiendo() -> bool:
-	return _cierre == Cierre.FRASES and _a_la_vista < _frases[_frase].length()
+	return (_cierre == Cierre.FRASES or _charla) and _a_la_vista < _frases[_frase].length()
 
 
 ## Las letras que toquen en este paso y, cada pocas, una sílaba.
@@ -355,34 +371,76 @@ func _escribir_frase() -> void:
 func _decir_silaba() -> void:
 	silabas += 1
 	if voces.has(&"brote"):
-		voces[&"brote"].pitch_scale = _voz_rng.randf_range(voz_hz.x, voz_hz.y) / voz_base_hz
+		var hz := voz_cebolla_hz if _charla else voz_hz
+		voces[&"brote"].pitch_scale = _voz_rng.randf_range(hz.x, hz.y) / voz_base_hz
 		voces[&"brote"].play()
 
 
 ## B completa la frase a medias o pasa a la siguiente. En la pantalla final, cuando ya salen las dos líneas, empieza el nivel otra vez.
 func _seguir_cierre() -> void:
+	if _cierre == Cierre.FRASES:
+		if _seguir_frases():
+			_cierre = Cierre.PANTALLA
+		return
 	var b := Input.is_action_pressed("saltar")
 	var pulsa := b and not _b_antes
 	_b_antes = b
-	if _cierre == Cierre.FRASES:
-		if pulsa and _escribiendo():
-			_a_la_vista = _frases[_frase].length()
-			if voces.has(&"brote"):
-				voces[&"brote"].stop()
-		elif pulsa:
-			_frase += 1
-			_empezar_frase()
-			if _frase >= _frases.size():
-				_cierre = Cierre.PANTALLA
-		elif _escribiendo():
-			_escribir_frase()
-		return
 	_pasos_final += 1
 	if pulsa and _final_completo():
 		partida.reiniciar()
 		_empezar_de_nuevo()
 		_soltar_b = true
 		_hay_que_avisar = true
+
+
+## Un paso de frases: B completa la que se escribe o pasa a la siguiente. Verdadero al acabar la última.
+func _seguir_frases() -> bool:
+	var b := Input.is_action_pressed("saltar")
+	var pulsa := b and not _b_antes
+	_b_antes = b
+	if pulsa and _escribiendo():
+		_a_la_vista = _frases[_frase].length()
+		if voces.has(&"brote"):
+			voces[&"brote"].stop()
+	elif pulsa:
+		_frase += 1
+		_empezar_frase()
+		return _frase >= _frases.size()
+	elif _escribiendo():
+		_escribir_frase()
+	return false
+
+
+# --- La cebolla habla ---
+
+## Al cerrarse la puerta y al rendirse. Mientras habla el nivel sigue: Partida no deja moverse al héroe.
+func _mirar_si_habla_la_cebolla() -> void:
+	var c := partida.cebolla
+	if c == null or not (c.estado == Cebolla.Estado.PRESENTA or c.estado == Cebolla.Estado.RINDE):
+		return
+	var clave := "cebolla_rinde"
+	if c.estado == Cebolla.Estado.PRESENTA:
+		clave = "cebolla_entra" if partida.veces_en_sala <= 1 else "cebolla_vuelve"
+	_frases = textos.de_la_cebolla(clave) if textos else PackedStringArray()
+	_frase = 0
+	silabas = 0
+	_voz_rng.seed = semilla_voz
+	_empezar_frase()
+	_b_antes = Input.is_action_pressed("saltar")     # si ya venía pulsado, hay que soltarlo
+	_charla = not _frases.is_empty()
+	if not _charla:
+		_callar_a_la_cebolla()
+
+
+func _seguir_charla() -> void:
+	if _seguir_frases():
+		_charla = false
+		_callar_a_la_cebolla()
+
+
+func _callar_a_la_cebolla() -> void:
+	partida.callar()
+	sonar(partida.eventos)
 
 
 func _final_completo() -> bool:
@@ -396,6 +454,9 @@ func _lineas_finales() -> PackedStringArray:
 
 func _empezar_de_nuevo() -> void:
 	_cierre = Cierre.NO
+	_charla = false
+	if partida:
+		_vista = camara()
 	_soltar_b = false
 	_reloj = 0
 	_saltando = false
@@ -479,7 +540,8 @@ func _duracion(e: Dictionary) -> int:
 func _escribir() -> void:
 	_sonar_musica()
 	_marcador.visible = partida != null and _cierre != Cierre.PANTALLA
-	_frase_label.visible = partida != null and _cierre == Cierre.FRASES and not _pausado
+	var hablan := _cierre == Cierre.FRASES or _charla
+	_frase_label.visible = partida != null and hablan and not _pausado
 	_aviso.visible = partida == null or _pausado or _cierre == Cierre.PANTALLA
 	if partida == null:
 		_aviso.text = "\n".join(errores.slice(0, ERRORES_A_LA_VISTA))
@@ -487,7 +549,7 @@ func _escribir() -> void:
 			_aviso.text += "\ny %d mas" % (errores.size() - ERRORES_A_LA_VISTA)
 		return
 	_aviso.text = "PAUSA" if _pausado else "\n".join(_lineas_finales())
-	if _cierre == Cierre.FRASES:
+	if hablan:
 		_frase_label.text = _frases[_frase]
 		_frase_label.visible_characters = _a_la_vista
 	_marcador.text = "Josem" if partida.heroe == Partida.Heroe.JOSEM else "Rebeca"
@@ -502,8 +564,8 @@ func _draw() -> void:
 		draw_rect(Rect2(Vector2.ZERO, PANTALLA), _color(Tono.FRANJA))
 		return
 	draw_rect(Rect2(Vector2.ZERO, PANTALLA), _color(Tono.CIELO))
-	Fondo.pintar(self, sprites, camara(), PANTALLA)
-	var origen := camara()
+	var origen := _vista
+	Fondo.pintar(self, sprites, origen, PANTALLA)
 	if _temblor > 0:
 		origen.x += temblor_px if _temblor % 2 == 0 else -temblor_px
 	draw_set_transform(-origen)
@@ -513,9 +575,12 @@ func _draw() -> void:
 	if hundiendose:
 		_dibujar_heroe()                    # detrás de todo lo que hay abajo, para que se hunda
 	_dibujar_terreno(origen)
+	_dibujar_puertas()
 	_dibujar_piezas()
+	_dibujar_cebolla()
 	if not hundiendose:
 		_dibujar_heroe()                    # por delante: el dibujo es más ancho que la caja
+	_dibujar_peligros()
 	_dibujar_caramelo(origen)
 	for c in partida.croissants:
 		if c.vivo:
@@ -531,7 +596,7 @@ func _draw() -> void:
 			draw_texture(textura, e.pos)
 	draw_set_transform(Vector2.ZERO)
 	_dibujar_franja()
-	if _cierre == Cierre.FRASES:
+	if _cierre == Cierre.FRASES or _charla:
 		_caja(_frase_label.get_rect(), Tono.FRANJA)
 
 
@@ -645,6 +710,8 @@ func piezas_del_marcador() -> Array:
 	var lista := []
 	for i in _corazones_enteros:
 		lista.append(["marcador", "corazon" if i < partida.corazones else "corazon_vacio", Vector2(4 + i * 14, 2)])
+	if partida.paraguas:
+		lista.append(["marcador", "paraguas", Vector2(4 + _corazones_enteros * 14 + 2, 2)])
 	var total := partida.cogidas.size()
 	for i in total:
 		var x := PANTALLA.x - total * 18 - 2 + i * 18
@@ -663,6 +730,9 @@ func _dibujar_franja() -> void:
 		match pieza[1]:
 			"corazon": draw_rect(Rect2(pieza[2] + Vector2(2, 2), Vector2(8, 8)), _color(Tono.CORAZON))
 			"cosa_vacia": draw_circle(pieza[2] + Vector2(6, 6), 4, _color(Tono.BORDE))
+			"paraguas":
+				draw_rect(Rect2(pieza[2] + Vector2(1, 2), Vector2(10, 4)), _color(Tono.CORAZON))
+				draw_rect(Rect2(pieza[2] + Vector2(5, 6), Vector2(2, 6)), _color(Tono.BORDE))
 
 
 # --- Cajas del nivel ---
@@ -684,6 +754,15 @@ func _dibujar_objetos() -> void:
 			draw_circle(centro, 4, _color(Tono.COSA))
 	if m.brote != Mapa.NINGUNA:
 		_dibujar_brote(m.brote)
+	if m.paraguas != Mapa.NINGUNA and partida.paraguas_suelo:
+		_dibujar_paraguas(m.paraguas)
+
+
+## Sin dibujo: un sombrero rojo sobre un palo.
+func _dibujar_paraguas(celda: Vector2i) -> void:
+	var p := _pies(celda)
+	draw_rect(Rect2(p + Vector2(-1, -12), Vector2(2, 12)), _color(Tono.CONTORNO))
+	_caja(Rect2(p + Vector2(-8, -17), Vector2(16, 7)), Tono.CORAZON)
 
 
 func _dibujar_piezas() -> void:
@@ -837,3 +916,59 @@ func color(tono: Tono) -> Color:
 ## Sin paleta, blanco: al menos el error se puede leer.
 func _color(tono: Tono) -> Color:
 	return _paleta[tono] if tono < _paleta.size() else Color.WHITE
+
+
+# --- La sala de la cebolla, con cajas ---
+
+## Las puertas son pared mientras estén cerradas; se marcan para distinguirlas del resto.
+func _dibujar_puertas() -> void:
+	var m := partida.mapa
+	if partida.sala_cerrada:
+		for c in m.puerta_sala:
+			_caja(Rect2(c * TILE, Vector2.ONE * TILE), Tono.BIZCOCHO)
+	if not partida.salida_abierta:
+		for c in m.puerta_salida:
+			_caja(Rect2(c * TILE, Vector2.ONE * TILE), Tono.CARAMELO)
+
+
+## La postura de cada aviso se lee sin dibujos: onda, con el cuerpo en el aire; rama, con la rama atrás;
+## aros, con los mofletes hinchados. El bostezo es una boca abierta que se cierra al final.
+func _dibujar_cebolla() -> void:
+	var c := partida.cebolla
+	if c == null:
+		return
+	var r := c.caja()
+	var tono: Tono = CAPAS[mini(c.capa, CAPAS.size() - 1)]
+	var dormida := c.estado == Cebolla.Estado.RINDE or c.estado == Cebolla.Estado.RENDIDA
+	if dormida:                              # sentada
+		r = Rect2(r.position.x, r.position.y + r.size.y * 0.3, r.size.x, r.size.y * 0.7)
+	elif c.estado == Cebolla.Estado.HERIDA and (_reloj / parpadeo_pasos) % 2 == 0:
+		tono = Tono.BORDE
+	if c.estado == Cebolla.Estado.AVISO:
+		match c.ataque:
+			&"onda":
+				r.position.y -= 6
+				for x in [8.0, r.size.x - 16.0]:
+					_caja(Rect2(r.position.x + x, r.end.y, 8, 5), Tono.CONTORNO)
+			&"rama":
+				_caja(Rect2(r.end.x - 10, r.position.y - 14, 6, 26), Tono.HOJA)
+			&"aros":
+				r = r.grow(4)
+	_caja(r, tono)
+	var ojos_y := r.position.y + 10
+	for x in [8.0, 22.0]:
+		if dormida:
+			draw_rect(Rect2(Vector2(r.position.x + x, ojos_y + 2).round(), Vector2(6, 1)), _color(Tono.CONTORNO))
+		else:
+			draw_rect(Rect2(Vector2(r.position.x + x, ojos_y).round(), Vector2(5, 5)), _color(Tono.BORDE))
+			draw_rect(Rect2(Vector2(r.position.x + x, ojos_y + 1).round(), Vector2(2, 3)), _color(Tono.CONTORNO))
+	if c.estado == Cebolla.Estado.BOSTEZO:
+		var boca := 4.0 if c.cierra_la_boca() else 12.0
+		draw_rect(Rect2(Vector2(r.position.x + 12, r.position.y + 22).round(), Vector2(14, boca)), _color(Tono.CONTORNO))
+
+
+func _dibujar_peligros() -> void:
+	if partida.cebolla == null:
+		return
+	for peligro in partida.cebolla.peligros:
+		_caja(peligro, Tono.CORAZON)

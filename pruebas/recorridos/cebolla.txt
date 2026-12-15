@@ -1,0 +1,170 @@
+96 d
+2
+1 k
+43 d
+32
+31 s
+125
+31 s
+49
+1 r
+1 d
+1 dc
+1 d
+1 dc
+1 d
+1 dc
+1 d
+1 dc
+1 d
+1 dc
+1 d
+1 dc
+1 d
+1 dc
+1 d
+1 dc
+1 d
+1 dc
+1 d
+1 dc
+1 d
+1 dc
+1 d
+1 dc
+1 d
+1 dc
+1 d
+1 dc
+1 d
+1 dc
+1 d
+1 dc
+1 d
+1 dc
+1 d
+1 dc
+1 d
+1 dc
+1 d
+1 dc
+1 d
+1 dc
+60
+49 i
+34
+31 s
+48
+1 r
+63
+19 s
+1
+40 s
+89
+19 s
+1
+40 s
+25
+1 r
+1 d
+1 dc
+1 d
+1 dc
+1 d
+1 dc
+1 d
+1 dc
+1 d
+1 dc
+1 d
+1 dc
+1 d
+1 dc
+1 d
+1 dc
+1 d
+1 dc
+1 d
+1 dc
+1 d
+1 dc
+1 d
+1 dc
+1 d
+1 dc
+1 d
+1 dc
+1 d
+1 dc
+1 d
+1 dc
+1 d
+1 dc
+1 d
+1 dc
+1 d
+1 dc
+1 d
+1 dc
+1 d
+1 dc
+328
+1 r
+49 i
+20
+19 s
+1
+40 s
+25
+49 d
+219
+49 i
+40
+31 s
+48
+1 r
+1 d
+1 dc
+1 d
+1 dc
+1 d
+1 dc
+1 d
+1 dc
+1 d
+1 dc
+1 d
+1 dc
+1 d
+1 dc
+1 d
+1 dc
+1 d
+1 dc
+1 d
+1 dc
+1 d
+1 dc
+1 d
+1 dc
+1 d
+1 dc
+1 d
+1 dc
+1 d
+1 dc
+1 d
+1 dc
+1 d
+1 dc
+1 d
+1 dc
+1 d
+1 dc
+1 d
+1 dc
+1 d
+1 dc
+60
+1 k
+94 d

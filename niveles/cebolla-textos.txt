@@ -1,0 +1,10 @@
+; La cebolla, de docs/diseno/cebolla.md (aprobado por Josem el 2026-12-15). Ninguna frase pasa de 30 letras.
+; cebolla_entra: la primera vez que se cierra la puerta. cebolla_vuelve: las demás. cebolla_rinde: al perder la última capa.
+cebolla_entra: ¡De aquí no pasa nadie!
+cebolla_entra: ¡Que luego no hay quien...!
+cebolla_entra: Digo... ¡fuera!
+cebolla_vuelve: Digo... ¡fuera!
+cebolla_rinde: Vale. Me rindo. Pasad.
+cebolla_rinde: Llevo tres días sin dormir.
+cebolla_rinde: Lleváoslos, por favor.
+final: FIN

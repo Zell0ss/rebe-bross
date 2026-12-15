@@ -7,9 +7,17 @@ extends SceneTree
 ##   rebeca | josem         cambia de heroe si hace falta
 ##   cargar i|d             mira a ese lado, carga y espera a que acabe
 ##   esperar <pasos>
+##   pelear                 la pelea con la cebolla, de la puerta cerrada a que se rinde (ver _decidir)
+##
+## Letras de la grabacion: i d s c r son los botones; k es «se acabaron las frases» (Partida.callar()).
 
 const PASOS_POR_ACCION := 4
 const MAXIMO := 40000                      # estados por orden
+const X_BASE := 300.0                      # donde espera la pelea: lejos de la cebolla y de la pared
+const DISTANCIA_ONDA := 40.0               # px que le faltan a la onda para que salte
+const DISTANCIA_RAMA := 74.0               # lo mismo para el primer salto de la rama; el segundo, SEGUNDO_SALTO pasos despues
+const SEGUNDO_SALTO := 20
+const MAXIMO_PELEA := 40000                # pasos
 
 var _partida: Partida
 var _botones: PackedStringArray = []        # una entrada por paso: letras de i d s c r
@@ -62,16 +70,122 @@ func _cumplir(o: PackedStringArray) -> bool:
 			for i in int(o[1]):
 				_dar("")
 			return true
+		"pelear":
+			return _pelear()
 	return false
 
 
 func _dar(letras: String) -> void:
+	if "k" in letras:
+		_partida.callar()
 	_partida.paso(_entrada(letras))
 	_botones.append(letras)
 
 
 static func _entrada(l: String) -> Entrada:
 	return Entrada.de(int("d" in l) - int("i" in l), "s" in l, "c" in l, "r" in l)
+
+
+## La pelea con la cebolla, sin perder un corazon ni gastar el paraguas. Sigue una regla por estado, no una busqueda:
+## la pelea es siempre igual, asi que lo que se grabe vale. Si deja de ganar, es que las reglas o los numeros han cambiado.
+func _pelear() -> bool:
+	var s := _partida
+	if s.cebolla == null:
+		return false
+	var jugada: Array[String] = []              # botones ya decididos para los proximos pasos
+	var x_aros := {}                            # capa -> donde esperar a los aros
+	var pasos := 0
+	while s.cebolla.estado != Cebolla.Estado.RENDIDA and pasos < MAXIMO_PELEA:
+		pasos += 1
+		_dar(_decidir(jugada, x_aros))
+		if &"golpe" in s.eventos or &"paraguas_roto" in s.eventos or &"reinicio" in s.eventos:
+			printerr("PELEA: toca a los %d pasos de la pelea, en %s, capa %d, %s" % [pasos, s.cebolla.ataque, s.cebolla.capa, s.pos / 16])
+			return false
+	return s.cebolla.estado == Cebolla.Estado.RENDIDA
+
+
+func _decidir(jugada: Array[String], x_aros: Dictionary) -> String:
+	var s := _partida
+	var c := s.cebolla
+	match c.estado:
+		Cebolla.Estado.PRESENTA, Cebolla.Estado.RINDE:
+			return "k"
+		Cebolla.Estado.BOSTEZO:
+			if s.heroe != Partida.Heroe.JOSEM:
+				return "r"
+			return "dc" if c.pasos % 2 == 0 else "d"       # la carga necesita soltar y volver a pulsar
+		Cebolla.Estado.AVISO, Cebolla.Estado.ATAQUE:
+			if c.ataque == &"rama" and s.heroe != Partida.Heroe.REBECA:
+				return "r"                                   # el doble salto es de Rebeca
+			if not jugada.is_empty():
+				return jugada.pop_front()
+			var disparo := _disparo(c)
+			if not disparo.is_empty():
+				jugada.append_array(disparo.slice(1))
+				return disparo[0]
+			if c.ataque == &"aros":
+				if not x_aros.has(c.capa):
+					x_aros[c.capa] = _sitio_seguro_de_los_aros()
+				return _hacia(x_aros[c.capa])
+			return _hacia(X_BASE)
+	return ""
+
+
+## Los botones con que se salta lo que viene, o nada si aun no toca.
+func _disparo(c: Cebolla) -> Array[String]:
+	var vacio: Array[String] = []
+	if c.estado != Cebolla.Estado.ATAQUE or c.peligros.is_empty() or not _partida.en_suelo:
+		return vacio
+	var delante := c.peligros[0].position.x - _partida.caja().end.x
+	var salto: Array[String] = []
+	if c.ataque == &"onda" and delante > 0 and delante <= DISTANCIA_ONDA:
+		for i in 31:
+			salto.append("s")
+	elif c.ataque == &"rama" and delante > 0 and delante <= DISTANCIA_RAMA:
+		for i in SEGUNDO_SALTO - 1:
+			salto.append("s")
+		salto.append("")
+		for i in 40:
+			salto.append("s")
+	return salto
+
+
+func _hacia(x: float) -> String:
+	var falta := x - _partida.pos.x
+	if absf(falta) <= 3.0:
+		return ""
+	return "d" if falta > 0 else "i"
+
+
+## Donde se puede esperar quieto a que pasen los dos aros: de los sitios seguros, el mas cercano a donde se esta.
+func _sitio_seguro_de_los_aros() -> float:
+	var seguros: Array[float] = []
+	var x := 216.0
+	while x < 440.0:
+		var t := _partida.copia()
+		t.pos = Vector2(x, _partida.pos.y)
+		t.vel = Vector2.ZERO
+		t.en_suelo = true
+		t.cebolla.lanzar(&"aros")
+		var toca := false
+		while t.cebolla.estado == Cebolla.Estado.ATAQUE and not toca:
+			t.paso(Entrada.new())
+			t.corazones = 3
+			for peligro in t.cebolla.peligros:
+				toca = toca or peligro.grow(-Partida.ROCE).intersects(t.caja())
+		if not toca:
+			seguros.append(x)
+		x += 2.0
+	var mejor := X_BASE
+	var cerca := INF
+	for sitio in seguros:
+		# solo vale si tiene margen a los dos lados
+		if not ((sitio - 8.0) in seguros and (sitio + 8.0) in seguros):
+			continue
+		if absf(sitio - _partida.pos.x) < cerca:
+			cerca = absf(sitio - _partida.pos.x)
+			mejor = sitio
+	return mejor
 
 
 ## Busqueda que prueba antes lo que deja mas cerca.

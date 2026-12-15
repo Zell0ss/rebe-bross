@@ -113,6 +113,31 @@ def empuje():
     return mezcla((0, 1.0, ruido(0.3, 0.88, azar, 0.6)), (0, 0.4, tono(90, 80, 0.3, (1.0, 0.7))))
 
 
+def aviso():
+    """Dos notas bajas que suben: algo se prepara."""
+    return mezcla((0, 0.8, tono(220, 220, 0.09, (1.0, 0.3))), (0.1, 1.0, tono(330, 330, 0.14, (1.0, 0.3))))
+
+
+def ataque():
+    azar = random.Random(8)
+    return mezcla((0, 1.0, tono(200, 70, 0.3, (1.0, 0.5, 0.3), ataque=0.02)), (0, 0.5, ruido(0.28, 0.8, azar, 1.0)))
+
+
+def capa():
+    azar = random.Random(9)
+    return mezcla((0, 1.0, ruido(0.1, 0.4, azar, 3.0)), (0.04, 0.9, tono(520, 260, 0.2, (1.0, 0.2))))
+
+
+def paraguas():
+    notas = (392, 587)
+    return mezcla(*[(0.06 * i, 0.8 + 0.2 * i, tono(f, f, 0.12, (1.0, 0.25))) for i, f in enumerate(notas)])
+
+
+def paraguas_roto():
+    azar = random.Random(10)
+    return mezcla((0, 1.0, tono(700, 250, 0.16, (1.0, 0.0, 0.3))), (0, 0.4, ruido(0.12, 0.6, azar, 2.0)))
+
+
 SONIDOS = {
     "salto": salto,
     "salto_doble": lambda: salto(1.5),
@@ -128,6 +153,11 @@ SONIDOS = {
     "brote": brote,
     "tarta_cae": tarta_cae,
     "empuje": empuje,
+    "aviso": aviso,
+    "ataque": ataque,
+    "capa": capa,
+    "paraguas": paraguas,
+    "paraguas_roto": paraguas_roto,
 }
 
 

@@ -73,7 +73,7 @@ Van en el orden en que se aprenden: primero cada cosa sola y al final todo junto
 
 ## Para el nivel 2 (Reyes)
 
-Estado: **propuesta del claudesigner, 2026-12-15.** Falta el «sí» de Josem y la viabilidad.
+Estado: **R9 a R15 aprobados por Josem el 2026-12-15.** Falta la viabilidad.
 
 Estrena el hojaldre, el paraguas y el donut (D24), y prepara la pelea de `cebolla.md`. Sube un punto la dificultad: aquí ya se sabe cambiar de héroe, y ahora hay que hacerlo deprisa.
 
@@ -135,7 +135,7 @@ El banco va después de R12.
 
 **Si falta tiempo,** se cae primero R11, porque R12 ya enseña el donut con fondo firme. R13 y R14 no se quitan: son el ensayo de la pelea.
 
-**Cosas perdidas del nivel 2:** tres, las elige Josem. Propuesta: una zapatilla de deporte, una medalla y una botella de agua.
+**Cosas perdidas del nivel 2:** una zapatilla de deporte, una medalla y una botella de agua. Las eligió Josem el 2026-12-15.
 
 ## Guardado para más adelante
 
@@ -179,7 +179,7 @@ Preguntas para el claudquitecto:
 
 ### Del nivel 2
 
-Preguntas para el claudquitecto, cuando Josem apruebe los retos:
+Preguntas para el claudquitecto:
 1. El hojaldre, ¿aprovecha la pieza de la tarta o es terreno con un reloj?
 2. ¿Bastan 0,6 segundos para cambiar, frenar y embestir en R13, con margen para quien no es rápido?
 3. La columna de tres donuts de R14, ¿deja fuera a Josem siempre? ¿Y rebotando encima?

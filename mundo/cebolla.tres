@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="ParametrosCebolla" format=3]
+
+[ext_resource type="Script" path="res://nucleo/parametros_cebolla.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+ancho = 3.0
+alto = 3.5
+encoge = 0.25
+fases = [["onda", "onda"], ["onda", "rama", "rama"], ["aros", "rama", "aros", "onda"]]
+avisos = Array[float]([0.6, 0.7, 0.8])
+bostezo = 3.0
+aviso_fin_bostezo = 0.5
+pausa_capa = 1.0
+rebote_capa = 3.0
+rebote_duracion = 0.3
+onda_velocidad = 8.0
+onda_alto = 1.0
+rama_velocidad = 9.0
+rama_alto = 3.5
+rama_ancho = 1.0
+aros_bote = 3.5
+aros_periodo = 1.3
+aros_velocidad = 6.0
+aros_lado = 1.0
+aros_separacion = 1.0

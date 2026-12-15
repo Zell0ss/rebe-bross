@@ -8,6 +8,7 @@ const ALTO := 28.0
 const PASOS_POR_SEGUNDO := 60
 const DT := 1.0 / PASOS_POR_SEGUNDO
 const ROCE := 0.01                          # píxeles: solaparse menos es solo tocarse
+const RUTA_CEBOLLA := "res://mundo/cebolla.tres"
 const MARGEN_PISAR := 6.0                   # píxeles por debajo de lo alto del croissant que aún cuentan como pisar
 
 var mapa: Mapa
@@ -29,8 +30,17 @@ var llegando: bool                          # en la columna de Brote: ya no obed
 var fin: bool                               # ha llegado a Brote y pisa suelo
 var eventos: Array[StringName]              # lo ocurrido en el último paso
 var rotos_ahora: Array[Vector2i]            # bizcochos rotos en el último paso
+var paraguas: bool                          # lo lleva: el próximo golpe lo gasta a él
+var paraguas_suelo: bool                    # sigue en su celda
+var cebolla: Cebolla                        # null si el mapa no tiene K
+var sala_cerrada: bool
+var salida_abierta: bool
+var veces_en_sala: int                      # las que se ha cerrado la puerta desde que se empezó el nivel
 
 var _p: Parametros
+var _c: ParametrosCebolla                   # null si el mapa no tiene K
+var _rebote: int                            # pasos que le quedan retrocediendo tras arrancar una capa
+var _rebote_sentido: int
 var _rotos := {}                            # celdas de bizcocho ya rotas
 var _suelo_firme: Vector2
 var _salto_cortable: bool
@@ -44,9 +54,12 @@ var _carga_antes: bool
 var _cambiar_antes: bool
 
 
-func _init(m: Mapa, parametros: Parametros) -> void:
+func _init(m: Mapa, parametros: Parametros, cebolla_parametros: ParametrosCebolla = null) -> void:
 	mapa = m
 	_p = parametros
+	_c = cebolla_parametros
+	if _c == null and mapa.cebolla != Mapa.NINGUNA:
+		_c = load(RUTA_CEBOLLA) as ParametrosCebolla
 	reiniciar()
 
 
@@ -54,6 +67,7 @@ func _init(m: Mapa, parametros: Parametros) -> void:
 func reiniciar() -> void:
 	banco = Mapa.NINGUNA
 	fin = false
+	veces_en_sala = 0
 	cogidas.resize(mapa.cosas.size())
 	cogidas.fill(false)
 	_empezar_en(mapa.inicio)
@@ -68,6 +82,14 @@ func _empezar_en(c: Vector2i) -> void:
 	_rotos.clear()
 	_espera_carga = 0
 	_cambio_pendiente = false
+	_rebote = 0
+	paraguas = false
+	paraguas_suelo = true
+	sala_cerrada = false
+	salida_abierta = false
+	cebolla = null
+	if _c != null and mapa.cebolla != Mapa.NINGUNA:
+		cebolla = Cebolla.new(_c, _pies_en(mapa.cebolla), mapa.sala())
 	croissants.clear()
 	for celda_croissant in mapa.croissants:
 		var nuevo := Croissant.new()
@@ -84,7 +106,7 @@ func _empezar_en(c: Vector2i) -> void:
 
 ## Otra partida en el mismo punto. Solo comparten el mapa y los parámetros, que no cambian.
 func copia() -> Partida:
-	var s := Partida.new(mapa, _p)
+	var s := Partida.new(mapa, _p, _c)
 	s.heroe = heroe
 	s.pos = pos
 	s.vel = vel
@@ -107,6 +129,14 @@ func copia() -> Partida:
 	s.fin = fin
 	s.eventos = eventos.duplicate()
 	s.rotos_ahora = rotos_ahora.duplicate()
+	s.paraguas = paraguas
+	s.paraguas_suelo = paraguas_suelo
+	s.cebolla = cebolla.copia() if cebolla else null
+	s.sala_cerrada = sala_cerrada
+	s.salida_abierta = salida_abierta
+	s.veces_en_sala = veces_en_sala
+	s._rebote = _rebote
+	s._rebote_sentido = _rebote_sentido
 	s._rotos = _rotos.duplicate()
 	s._suelo_firme = _suelo_firme
 	s._salto_cortable = _salto_cortable
@@ -123,7 +153,14 @@ func copia() -> Partida:
 
 ## Como Mapa.celda, pero "." donde el bizcocho ya se rompió.
 func celda(x: int, y: int) -> String:
-	return Mapa.AIRE if _rotos.has(Vector2i(x, y)) else mapa.celda(x, y)
+	var c := Vector2i(x, y)
+	if _rotos.has(c):
+		return Mapa.AIRE
+	if sala_cerrada and c in mapa.puerta_sala:
+		return Mapa.SUELO
+	if not salida_abierta and c in mapa.puerta_salida:
+		return Mapa.SUELO
+	return mapa.celda(x, y)
 
 
 func caja() -> Rect2:
@@ -141,6 +178,11 @@ func paso(e: Entrada) -> void:              # 1/60 s
 	_saltar_antes = e.saltar
 	_carga_antes = e.carga
 	_cambiar_antes = e.cambiar
+	if _habla_la_cebolla() or _rebote > 0:      # los botones siguen contando: pulsar para callarla no salta
+		e = Entrada.new()
+		pulsa_saltar = false
+		pulsa_carga = false
+		pulsa_cambiar = false
 	if fin:
 		return
 	if quemandose > 0:
@@ -164,6 +206,7 @@ func paso(e: Entrada) -> void:              # 1/60 s
 	_mover_croissants()
 	_tocar_croissants(embiste, pies_antes)
 	_tocar_celdas()
+	_mover_cebolla(embiste)
 	if _en_caramelo():
 		_quemarse()
 	elif en_suelo and _pisa_solo_suelo():
@@ -224,7 +267,11 @@ func _despegar(altura: float, cortable: bool) -> void:
 
 func _mover_x(direccion: int) -> void:
 	var avance: float
-	if cargando:
+	if _rebote > 0:
+		_rebote -= 1
+		vel.x = 0
+		avance = _rebote_sentido * _c.rebote_capa * Mapa.TILE / _pasos(_c.rebote_duracion)
+	elif cargando:
 		vel.x = mirando * _p.recorrido_carga * Mapa.TILE / _p.duracion_carga
 		avance = mirando * minf(absf(vel.x) * DT, _carga_restante)
 		_carga_restante -= absf(avance)
@@ -469,10 +516,18 @@ func _tocar_celdas() -> void:
 		if b != banco and c.intersects(_rect_celda(b)):
 			banco = b
 			eventos.append(&"banco")
+	if paraguas_suelo and mapa.paraguas != Mapa.NINGUNA and c.intersects(_rect_celda(mapa.paraguas)):
+		paraguas_suelo = false
+		paraguas = true
+		eventos.append(&"paraguas")
+	_cerrar_la_puerta(c)
 	# Brote vale a cualquier altura, para que nadie se lo salte por encima
 	if not llegando and mapa.brote != Mapa.NINGUNA:
 		var columna := _rect_celda(mapa.brote)
 		if _comparten_columna(c, columna.grow_individual(_p.distancia_brote * Mapa.TILE, 0, _p.distancia_brote * Mapa.TILE, 0)):
+			_perder_el_control()
+	if not llegando and mapa.sobrinos != Mapa.NINGUNA:
+		if _comparten_columna(c, _rect_celda(mapa.sobrinos).grow_individual(_p.distancia_brote * Mapa.TILE, 0, _p.distancia_brote * Mapa.TILE, 0)):
 			_perder_el_control()
 	if llegando and en_suelo:
 		fin = true
@@ -491,6 +546,62 @@ func _perder_el_control() -> void:
 
 func _rect_celda(c: Vector2i) -> Rect2:
 	return Rect2(c * Mapa.TILE, Vector2.ONE * Mapa.TILE)
+
+
+# --- La sala de la cebolla ---
+
+## Se cierra con el héroe entero dentro, a la derecha de la puerta.
+func _cerrar_la_puerta(c: Rect2) -> void:
+	if cebolla == null or sala_cerrada or mapa.puerta_sala.is_empty():
+		return
+	if c.position.x >= (mapa.puerta_sala[0].x + 1) * Mapa.TILE:
+		sala_cerrada = true
+		veces_en_sala += 1
+		cebolla.presentar()
+		eventos.append(&"sala")
+
+
+## Las frases ya han salido en pantalla: la escena avisa de que han acabado.
+func callar() -> void:
+	if cebolla == null:
+		return
+	cebolla.eventos.clear()
+	var rendida := cebolla.callar()
+	eventos.append_array(cebolla.eventos)       # el primer aviso: la escena los suena tras llamar
+	if rendida:
+		salida_abierta = true
+		eventos.append(&"rendida")
+
+
+func _habla_la_cebolla() -> bool:
+	return cebolla != null and (cebolla.estado == Cebolla.Estado.PRESENTA or cebolla.estado == Cebolla.Estado.RINDE)
+
+
+func _mover_cebolla(embiste: bool) -> void:
+	if cebolla == null:
+		return
+	if cebolla.estado == Cebolla.Estado.BOSTEZO and embiste and heroe == Heroe.JOSEM and _toca_a_la_cebolla():
+		cebolla.arrancar_capa()
+		_acabar_carga()
+		_rebote = _pasos(_c.rebote_duracion)
+		_rebote_sentido = -1 if pos.x <= cebolla.pies.x else 1
+	else:
+		var bostezaba := cebolla.estado == Cebolla.Estado.BOSTEZO
+		cebolla.paso()
+		if bostezaba and cebolla.estado != Cebolla.Estado.BOSTEZO and _toca_a_la_cebolla():
+			pos.x = cebolla.caja().position.x - ANCHO / 2      # lo aparta, sin daño
+	eventos.append_array(cebolla.eventos)
+	if cebolla.pica() and _toca_a_la_cebolla():
+		_perder_corazon()
+	for peligro in cebolla.peligros:
+		if peligro.grow(-ROCE).intersects(caja()):
+			_perder_corazon()
+	if corazones <= 0:
+		_volver_a_empezar()
+
+
+func _toca_a_la_cebolla() -> bool:
+	return cebolla.caja().grow(-ROCE).intersects(caja())
 
 
 # --- Croissants y daño ---
@@ -573,6 +684,11 @@ func _volver_a_empezar() -> void:
 ## Nada si está parpadeando.
 func _perder_corazon() -> void:
 	if invulnerable > 0:
+		return
+	if paraguas:
+		paraguas = false
+		invulnerable = _pasos(_p.invulnerable)
+		eventos.append(&"paraguas_roto")
 		return
 	corazones -= 1
 	invulnerable = _pasos(_p.invulnerable)

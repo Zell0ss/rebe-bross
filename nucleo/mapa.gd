@@ -16,8 +16,15 @@ const BANCO := "B"
 const BROTE := "F"
 const TARTA := "T"
 const GALLETA := "G"
+const PARAGUAS := "P"
+const PUERTA_SALA := "|"
+const CEBOLLA := "K"
+const PUERTA_SALIDA := "X"
+const SOBRINOS := "S"
+const COLUMNAS_SALA := 20                   # de la columna de | a la de X, ambas incluidas
 const CARTELES := "0123"
-const OBJETOS := INICIO + CROISSANT + COSA + BANCO + BROTE + TARTA + GALLETA + CARTELES
+const OBJETOS := INICIO + CROISSANT + COSA + BANCO + BROTE + TARTA + GALLETA + CARTELES \
+		+ PARAGUAS + PUERTA_SALA + CEBOLLA + PUERTA_SALIDA + SOBRINOS
 const VECINAS: Array[Vector2i] = [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]
 const NINGUNA := Vector2i(-1, -1)
 const TERRENO := AIRE + SUELO + CARAMELO + BIZCOCHO
@@ -33,6 +40,11 @@ var bancos: Array[Vector2i]
 var tartas: Array[Rect2i]           # un rectángulo de celdas por pieza
 var galletas: Array[Rect2i]
 var brote := NINGUNA
+var sobrinos := NINGUNA             # S: acaban el nivel como Brote
+var paraguas := NINGUNA             # P
+var cebolla := NINGUNA              # K: la celda de sus pies
+var puerta_sala: Array[Vector2i]    # |: aire hasta que se cierra
+var puerta_salida: Array[Vector2i]  # X: sólida hasta que la cebolla se rinde
 var filas: PackedStringArray        # solo terreno: donde había otra letra queda "."
 var errores: PackedStringArray      # vacío = mapa válido
 
@@ -117,13 +129,21 @@ func _colocar_objetos(objetos: Dictionary) -> void:
 		errores.append("falta la R de inicio")
 	inicio = _unica(objetos[INICIO], INICIO, Vector2i.ZERO)
 	brote = _unica(objetos[BROTE], BROTE, NINGUNA)
+	sobrinos = _unica(objetos[SOBRINOS], SOBRINOS, NINGUNA)
+	paraguas = _unica(objetos[PARAGUAS], PARAGUAS, NINGUNA)
+	cebolla = _unica(objetos[CEBOLLA], CEBOLLA, NINGUNA)
+	puerta_sala = objetos[PUERTA_SALA]
+	puerta_salida = objetos[PUERTA_SALIDA]
+	_comprobar_sala()
+	if brote != NINGUNA and sobrinos != NINGUNA:
+		_error(sobrinos, "un mapa acaba en Brote (F) o en los sobrinos (S), no en los dos")
 	croissants = objetos[CROISSANT]
 	bancos = objetos[BANCO]
 	cosas = objetos[COSA]
 	cosas.sort()                            # Vector2i se ordena por x y luego por y
 	tartas = _rectangulos(objetos[TARTA])
 	galletas = _rectangulos(objetos[GALLETA])
-	var apoyados: Array[Vector2i] = objetos[INICIO] + objetos[BROTE] + croissants + bancos
+	var apoyados: Array[Vector2i] = objetos[INICIO] + objetos[BROTE] + objetos[SOBRINOS] + objetos[PARAGUAS] + objetos[CEBOLLA] + croissants + bancos
 	for numero in CARTELES:
 		for c in objetos[numero]:
 			carteles[c] = int(numero)
@@ -134,6 +154,37 @@ func _colocar_objetos(objetos: Dictionary) -> void:
 	for c in apoyados:
 		if celda(c.x, c.y + 1) != SUELO:
 			_error(c, "debajo tiene que haber suelo (#)")
+
+
+## La K va con sus dos puertas, cada una en una columna, y entre ellas cabe una pantalla.
+func _comprobar_sala() -> void:
+	if cebolla == NINGUNA:
+		for c in puerta_sala + puerta_salida:
+			_error(c, "una puerta de la sala (| o X) necesita la cebolla (K)")
+		return
+	if puerta_sala.is_empty():
+		_error(cebolla, "la cebolla necesita la puerta de entrada (|)")
+	if puerta_salida.is_empty():
+		_error(cebolla, "la cebolla necesita la puerta de salida (X)")
+	for puerta in [puerta_sala, puerta_salida]:
+		var primera: Vector2i = puerta[0] if not puerta.is_empty() else NINGUNA
+		for i in puerta.size():
+			if puerta[i] != primera + Vector2i(0, i):
+				_error(puerta[i], "las celdas de una puerta tienen que ir seguidas en una columna")
+				break
+	if puerta_sala.is_empty() or puerta_salida.is_empty():
+		return
+	var entre := puerta_salida[0].x - puerta_sala[0].x - 1
+	if entre != COLUMNAS_SALA - 2:
+		_error(puerta_salida[0], "entre | y X tiene que haber %d columnas y hay %d" % [COLUMNAS_SALA - 2, entre])
+
+
+## Lo que ocupa la pelea, en píxeles: de la columna de | a la de X, de arriba abajo.
+func sala() -> Rect2:
+	if puerta_sala.is_empty() or puerta_salida.is_empty():
+		return Rect2()
+	var izquierda: int = puerta_sala[0].x
+	return Rect2(izquierda * TILE, 0, (puerta_salida[0].x - izquierda + 1) * TILE, alto * TILE)
 
 
 ## La primera celda, o `si_no_hay`. Las que sobran son errores.

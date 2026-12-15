@@ -1,0 +1,48 @@
+---
+sprite: hojaldre
+estado: lista
+tecnica: codigo
+tamano: 16x16 (cae, 16x32)
+intentos: 0             # tope: 3
+---
+Lote 4 de Reyes (fase 4). Terreno, como el suelo, el bizcocho y el caramelo.
+
+## Para qué sirve
+El suelo que cruje (`H` en el mapa): R9, R13, R15 y la cosa 2 del nivel 2. Se pisa con cualquiera; a los 0,6 s cae y a los 2 s vuelve. Cada celda va por su cuenta, así que el jugador tiene que ver que es un trozo suelto que no aguanta, y nunca confundirlo con el bizcocho (que solo rompe la carga de Josem) ni con el suelo de chocolate.
+
+## Rasgos
+1. Una milhoja: capas finas horizontales, bien marcadas. Es lo que lo separa del bizcocho, que tiene poros y grietas.
+2. Una costra tostada y brillante arriba, con azúcar.
+3. Cada celda es un trozo suelto, con las esquinas redondeadas. Una fila de hojaldres se lee como piezas puestas una al lado de otra, no como un suelo seguido.
+
+## Animaciones
+| Nombre | Fotogramas | Velocidad | Qué se ve |
+|---|---|---|---|
+| `quieto` | 1 | | El trozo entero |
+| `cruje` | 3 | 5 por segundo | Dura los 0,6 s del aviso: se abren grietas entre las capas y tiembla 1 px. Que se vea aunque los pies lo tapen |
+| `cae` | 4 | 12 por segundo | Lienzo de 16×32, con el trozo arriba: se rompe en láminas que caen. Al acabar no queda nada. Es solo dibujo |
+| `vuelve` | 2 | 10 por segundo | Reaparece de golpe, como si se hinchara: más pequeño y luego entero |
+
+- Sin nata encima: la nata es del suelo que aguanta.
+- Encima del caramelo va igual: el caramelo se ve por los huecos entre trozos.
+
+## Colores
+| Parte | Colores |
+|---|---|
+| Capas | `E8A33D` y `FFD27A`, alternas |
+| Líneas entre capas | `C97A28` |
+| Costra de arriba | `C97A28`, brillo `FFD27A`, azúcar `FFF4DC` |
+| Grietas al crujir | `8A4513` |
+| Contorno | `2B1408` |
+
+Comparte rampa con el bizcocho (`FFD27A`, `E8A33D`). Los separa la forma, las capas finas frente a los poros, y la prueba en grises lo tiene que confirmar. Si no basta, se oscurece el hojaldre hacia `C97A28`, pero sin llegar al `8A4513` de la galleta.
+
+## Boceto
+No hace falta.
+
+## Prueba
+A tamaño real (×2):
+1. R9 (columnas 29 a 45 de `niveles/N2.txt`): una fila de hojaldre sobre caramelo, con uno crujiendo bajo Rebeca, uno caído y el siguiente volviendo.
+2. Un trozo de hojaldre junto al suelo, al bizcocho y a la galleta, en color y en grises: los cuatro se distinguen.
+3. La cosa 2 (columna 161): un hojaldre suelto en mitad del suelo de chocolate.
+4. `cruje`, `cae` y `vuelve` en movimiento, en un GIF.

@@ -116,7 +116,7 @@ Formato: **D<n> (fecha) — decisión.** Por qué. Quién.
 ## Pendientes
 
 - Objeto definitivo del escudo (provisional: un paraguas).
-- Rosa del donut y el cupcake: cambian ellos o cambia la paleta. Antes de sus fichas.
+- Rosa del cupcake: cambia él o cambia la paleta. Antes de su ficha. (El donut ya está resuelto: glaseado de fresa en la rampa roja, `docs/arte/fichas/donut.md`.)
 
 ## Rechazado
 

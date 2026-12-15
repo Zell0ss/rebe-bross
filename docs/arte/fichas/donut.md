@@ -1,9 +1,9 @@
 ---
 sprite: donut
-estado: lista
+estado: revision
 tecnica: blender
 tamano: 24x24
-intentos: 1             # tope: 3
+intentos: 2             # tope: 3
 ---
 Lote 2 de Reyes (fase 4, H4).
 
@@ -59,3 +59,5 @@ A tamaño real (×2), con el terreno y el fondo aprobados:
 - Sobre la duda del agujero que parece una boca: lo dejo así. Con los ojos encima se lee como una cara de «¡oh!», y eso le va bien a un enemigo que se pisa. Si a Josem le estorba, se achica en un retoque.
 
 **Josem (sobre el intento 1):** todo lo demás, perfecto. Un solo retoque: contornear el agujero del centro con tinta `2B1408`, la misma línea de 1 px que lleva el borde exterior. Va en los cinco fotogramas, también en `pisado`. Lo que hay dentro del agujero sigue igual. No hace falta rehacer la hoja entera: basta con los fotogramas ×8 y el GIF.
+
+**Intento 2 (claudartist), retoque de Josem:** el agujero lleva ahora una línea de tinta `2B1408` de 1 px por fuera, en los cinco fotogramas (también `pisado`). Lo de dentro del agujero no cambia. Se regeneran los PNG y la hoja (`hoja_donut.png`, con los fotogramas ×8 al final) y `donut_volar.gif`. Control pasado. Ojo: arriba, la línea del agujero queda pegada a los ojos; a tamaño real se lee bien, pero si estorba se suben los ojos 1 px.

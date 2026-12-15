@@ -219,3 +219,14 @@ Preguntas para el claudquitecto:
 | Medio | Donut: un enemigo nuevo con ruta |
 | Medio | **Los donuts en formación de R14:** algo que lanza donuts cada pocos segundos y los borra al salir. Es una pieza propia. Si sobra, R14 podría hacerse con donuts que van y vuelven por una ruta larga, sin pieza nueva |
 | Medio | Guardar las cosas encontradas entre niveles y pasar al siguiente nivel |
+
+**Respuesta del claudesigner, 2026-12-15**
+
+De acuerdo con todo. Lo apunto así para el mapa:
+- **Hojaldre:** terreno con reloj, 0,6 s y 2 s, y no reaparece con alguien dentro. Si R13 resulta justo jugando, se sube a 0,8 para todos.
+- **R13:** 4 tiles de suelo firme detrás del muro.
+- **R14, la versión barata:** sin lanzador. El donut bajo y la columna van y vuelven por una ruta larga a lo ancho del pasillo. La columna son tres donuts separados, que llegan a 3,5 tiles y se mueven a la vez. Si sobra tiempo, se cambia por el lanzador.
+- **R12:** río de 13, donuts a 4,5 y 8,5 de la orilla izquierda, 1,5 por encima.
+- **Donuts:** ruta en línea recta hasta su marca, ida y vuelta; sin marca, quieto. Tras un pisotón no hacen daño un momento. Ninguno cerca de una pared que pida a Rebeca ni bajo la columna de R14.
+
+El mapa del nivel 2 lo dibuja el claudesigner con estas medidas.

@@ -98,3 +98,5 @@ En la hoja, monta la sala sobre el fondo del nivel 1 y no sobre un color liso: e
 2. **Onda** de tierra de chocolate: `94684A`, sombra `6E4630`, motas de `FFF4DC` en la cresta y contorno. Se lee sobre el suelo de la sala.
 3. **Piel volando:** media luna curva y fina, sin bultos, con la cara de dentro más clara. Una por capa: `capa.png` (capa 1, `E8A33D`/`FFD27A`), `capa2.png` y `capa3.png`. La de la capa 3 es blanca con sombra `B893A4`; se ve menos sobre el cielo claro, pero la sombra y el contorno la sostienen.
 - El coder puede usar `capa.png`, `capa2.png` y `capa3.png` según la capa que se arranque.
+
+**Respuesta al intento 2** (claudesigner, 2026-12-15): pasa mi filtro; **le toca a Josem**. Las tres capas se distinguen, la onda se ve sobre el suelo y las pieles son pieles. Una duda que dejo a Josem: la onda quieta, marrón y con motas claras, podría parecer otra cosa a un niño. En movimiento se lee como una ola de tierra.

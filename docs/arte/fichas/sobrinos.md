@@ -1,0 +1,54 @@
+---
+sprite: sobrinoa y sobrinob
+estado: lista
+tecnica: fabrica        # P4: muñeco KayKit (CC0) llevado a pixel art; entra en el juego solo con el «sí» de Josem
+tamano: lienzo de 38x36, como Rebeca y Josem
+intentos: 0             # tope: 5 (personas)
+---
+Lote 6 de Reyes (fase 4), en «Fichas que faltan» de `docs/fase4/PLAN.md`. Los hace la fábrica de personajes (P4) a partir de la prueba que Josem vio en la sesión de la fábrica: cabeza Knight, pelo corto con flequillo, giro de 30°, sin retoque. Esa prueba está fuera del repo (`D:\data\character-factory\spike\cf\output\sobrinos_x2.png`) y aquí no cuenta como aprobada hasta que Josem lo diga en esta ventana.
+
+## Para qué sirve
+El final del juego (`docs/diseno/cebolla.md`, «El final»): detrás de la puerta de la cebolla, los dos sobrinos están sentados en el suelo de la mazmorra, de espaldas, jugando a la Penny Arcade. Al llegar Rebeca y Josem, giran la cabeza y hablan sin soltar la consola. Tienen que leerse como dos niños deportistas, distintos entre sí y de los héroes.
+
+## Rasgos
+1. Niños, más bajos que Rebeca y Josem, con la cabeza grande de la prueba.
+2. Pelo negro corto con flequillo. **A** (11 años), más levantado por arriba; **B** (9 años), más aplastado.
+3. Ropa de deporte: camiseta de color liso, pantalón corto y zapatillas blancas. Sin dorsales, ni letras ni escudos.
+4. La consola en las manos: un rectángulo pequeño con la pantalla encendida, que se ve por encima del hombro.
+
+## Animaciones
+Solo las que pide la escena. Las de `quieto` y `correr` de la prueba no se usan.
+
+| Nombre | Fotogramas | Velocidad | Qué se ve |
+|---|---|---|---|
+| `jugar` | 2 | 3 por segundo | Sentado en el suelo con las piernas cruzadas, de espaldas, con la consola delante. Entre fotogramas se mueven los codos y la pantalla cambia de brillo |
+| `hablar` | 2 | 4 por segundo | Igual, pero con la cabeza girada a la izquierda, hacia donde llegan los héroes, y la boca abierta y cerrada. La consola sigue en las manos |
+
+- Miran a la izquierda en `hablar` y no se voltean nunca, como la cebolla: son la excepción a «todo mira a la derecha».
+- Sentados, la fila de abajo del cuerpo va 1 px por debajo del suelo, como los pies de los héroes. Centrados en el lienzo, a lo ancho.
+- Si alguna postura no cabe en 38×36, la fábrica avisa y se decide aquí.
+
+## Colores
+Piel de las personas (D21): `FBD9A8`, sombra `F6B680`, luz `FFF4DC`. Pelo `4A2A1A`, sombra `2B1408`. Contorno `2B1408`. Zapatillas `FFF4DC`, sombra `DDB98A`.
+
+| Parte | Sobrino A | Sobrino B |
+|---|---|---|
+| Camiseta | rampa roja: `CF5240`, sombra `9C2F2A`, luz `EE8A6A`, pliegue `5E1B1B` | rampa de la masa: `E8A33D`, sombra `C97A28`, luz `FFD27A`, pliegue `8A4513` |
+| Pantalón corto | rampa teal: `23585C`, sombra `16343A`, luz `3C8582` | rampa uva: `553A5C`, sombra `2E2038`, luz `85607F` |
+| Consola | cuerpo `85607F`, pantalla `FBD9A8` y `E88A5A` (el cielo del juego) | igual |
+
+Son los colores de la prueba. Se ven de espaldas, así que la camiseta es lo que más pesa: roja y naranja, nada parecidas al morado del abrigo de Rebeca ni al teal de Josem.
+
+## Boceto
+La prueba de la fábrica. Para sentarlos de espaldas, no hay boceto: la postura sale del muñeco.
+
+## Prueba
+A tamaño real (×2):
+1. La mazmorra provisional (fondo liso `2E2038` y una franja de suelo): los dos sentados en `jugar`, uno al lado del otro, con Rebeca y Josem llegando por la izquierda.
+2. Los dos en `hablar`.
+3. Los cuatro de pie, juntos, con los sobrinos en `quieto` de la prueba, para comparar las alturas.
+4. En grises: A y B se distinguen.
+
+**Para la fábrica:** entrega en `sprites/personajes/sobrinos/sobrinoa_<anim>_<n>.png` y `sobrinob_<anim>_<n>.png` (D22), con el bloque de `mundo/animaciones.cfg` para pegar. No sobrescribe nada.
+
+**Pendiente:** Rebeca y Josem se sientan con ellos al final. Hace falta una postura sentada para los dos héroes; va en otra ficha, con la mazmorra.

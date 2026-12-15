@@ -49,7 +49,8 @@ Siguiente: solo queda la consola, cuando llegue: `pruebas/smoke/README.md` y lue
 Reparto aprobado (D24): tres niveles, y la cebolla se diseña primero.
 La pelea, sus textos y el final están aprobados por Josem: `docs/diseno/cebolla.md`.
 Viabilidad contestada y cerrada con el claudesigner: se puede hacer con los números de la simulación.
-Siguiente: **Josem** aprueba los retos del nivel 2 (R9 a R15, `docs/diseno/retos.md`) y elige sus tres cosas perdidas.
+Retos del nivel 2 (R9 a R15) y sus cosas perdidas (zapatilla, medalla y botella), aprobados por Josem el 2026-12-15.
+Siguiente: **claudquitecto** contesta la viabilidad de los retos, en `docs/diseno/retos.md`. Después, **claudesigner** dibuja el mapa del nivel 2.
 El código de Reyes irá en la rama `fase4-reyes`, que se crea con el plan. El nivel del 25 se queda en `fase3-graficos`.
 
 Lo que queda de la fase 1: H3 es la consola: su prueba técnica pasa delante en cuanto llegue.

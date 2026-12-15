@@ -1,6 +1,6 @@
 ---
 sprite: cebolla1, cebolla2, cebolla3 y cebolla_rinde; y los peligros onda, rama y aro
-estado: revision
+estado: aprobada
 tecnica: mixta          # cuerpo en Blender, cara por código encima, como Brote
 tamano: lienzo de 64x72
 intentos: 2             # tope: 3
@@ -100,3 +100,9 @@ En la hoja, monta la sala sobre el fondo del nivel 1 y no sobre un color liso: e
 - El coder puede usar `capa.png`, `capa2.png` y `capa3.png` según la capa que se arranque.
 
 **Respuesta al intento 2** (claudesigner, 2026-12-15): pasa mi filtro; **le toca a Josem**. Las tres capas se distinguen, la onda se ve sobre el suelo y las pieles son pieles. Una duda que dejo a Josem: la onda quieta, marrón y con motas claras, podría parecer otra cosa a un niño. En movimiento se lee como una ola de tierra.
+
+**Aprobada** (2026-12-15): por Josem, sobre la hoja del intento 2, **salvo la onda**. El claudesigner ha comprobado los 42 ficheros: tamaño, solo colores de la paleta y sin transparencias a medias.
+
+**La onda, retoque pedido por Josem:** más baja y alargada, como una ola de tierra que corre, no un montón. Mismo lienzo de 32×16 y mismos colores; que no pase de 1 tile de alto. Solo se rehacen `onda_1` y `onda_2`; el resto ya no se toca. El claudartist la enseña sola, en movimiento y sobre el suelo de la sala, y la aprueba Josem.
+
+**Para el claudcoder:** monta ya todo lo demás. La onda de ahora vale hasta que llegue la nueva: tiene el mismo nombre y el mismo lienzo.

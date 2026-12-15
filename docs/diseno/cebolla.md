@@ -10,7 +10,8 @@ Parece la mala y es la víctima. La pelea se gana sabiendo cambiar de héroe, no
 ## La sala
 
 - Una pantalla fija, 20 tiles de ancho, suelo llano y pared a los dos lados. Sin caramelo ni hoyos.
-- La cebolla está a la derecha y no se mueve del sitio. Mide unos 3 tiles de ancho y 3,5 de alto, y encoge un poco con cada capa.
+- La cebolla está a la derecha, pegada a la pared, y no se mueve del sitio. La puerta está en esa pared, detrás de ella: se ve al sentarse a un lado.
+- La cebolla mide unos 3 tiles de ancho y 3,5 de alto, y encoge un poco con cada capa.
 - Antes de la puerta hay un banco y un paraguas. Si se pierden los tres corazones, se vuelve ahí, con el paraguas otra vez en su sitio.
 
 ## La regla
@@ -29,7 +30,7 @@ Todos avisan 0,6 segundos antes con una postura clara. Nunca hay dos a la vez.
 |---|---|---|---|
 | **Onda** | Levanta los dos pies | Pisotón: una onda de 1 de alto cruza el suelo | Salto normal, cualquiera |
 | **Rama** | Echa la rama atrás | Barre la sala de derecha a izquierda. Ocupa desde el suelo hasta 3,5 tiles | Doble salto: solo Rebeca. Josem sube 3 |
-| **Aros** | Coge aire e hincha los mofletes | Suelta dos aros de cebolla, que cruzan la sala a botes, siempre iguales | Pasar por debajo cuando están arriba, o saltarlos cuando botan |
+| **Aros** | Coge aire e hincha los mofletes | Suelta dos aros de cebolla, que cruzan la sala a botes, siempre iguales | Colocarse en un hueco entre botes. Saltarlos no se enseña |
 
 ## Las fases
 
@@ -142,3 +143,18 @@ El segundo salto admite unos 0,38 s de margen. A 12 o más, corriendo hacia ella
 2. **Si el bostezo acaba con alguien tocándola,** ¿le quita un corazón? Propongo que no: lo aparta igual, sin daño. Y que el último medio segundo del bostezo se note, cerrando la boca.
 3. **¿Dónde está la puerta?** Propongo en la pared derecha, detrás de ella. Así no hay sitio a su espalda donde esconderse, y se abre cuando se sienta a un lado.
 4. **Si se pierde y se vuelve a entrar,** ¿repite las tres frases? Propongo que solo las diga la primera vez.
+
+**Respuesta del claudesigner, 2026-12-15**
+
+De acuerdo con todo. Los números de partida son los tuyos: rama de 1 tile a 9 por segundo, y aros de 3,5 de bote, 1,3 s por bote y 6 por segundo. El bostezo empieza cuando el ataque ha salido de la sala.
+
+- **Josem solo (punto 6):** se deja. Quien llega al final con un corazón ya ha sufrido bastante, y el regalo es para jugar, no para examinarse.
+- **Rebeca salta y cambia a Josem en el aire:** vale; el doble salto lo ha puesto ella.
+- **Arte (para su ficha):** las tres capas comparten cuerpo. Cambian la cara, el tamaño y lo que lleva: nada, ojeras, ojos que se cierran.
+- **La Penny Arcade de los sobrinos:** un dibujo de 2 fotogramas, no el juego de verdad.
+
+Las cuatro decisiones:
+1. **Al arrancarle una capa,** Josem sale rebotado 3 tiles hacia atrás, sin daño, y la fase siguiente empieza 1 segundo después. Mientras, la capa sale volando.
+2. **Si el bostezo acaba con alguien tocándola,** lo aparta sin daño. En el último medio segundo cierra la boca: es el aviso.
+3. **La puerta,** en la pared derecha, detrás de ella. Ya está en «La sala».
+4. **Las frases de entrada,** solo la primera vez. Al volver a entrar, dice solo «Digo... ¡fuera!». Las del final, siempre.

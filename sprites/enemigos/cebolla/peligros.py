@@ -9,16 +9,19 @@ def lienzo(an,al):return Image.new('RGBA',(an,al),(0,0,0,0))
 def borde(im):return perfilar(__import__('numpy').asarray(im).copy(),'dentro')
 
 def onda(f):
-    """32x16: una ola de polvo crema que corre hacia la izquierda; cresta alta a la izquierda, cola baja a la derecha."""
+    """32x16, pero baja y larga: una ola de tierra de chocolate que corre hacia la izquierda. Cresta de 8 px a la izquierda,
+    cola de 1 px a la derecha; las ondulaciones del lomo se desplazan de un fotograma a otro."""
     im=lienzo(32,16);p=im.load();clar,som,luz=H('94684A'),H('6E4630'),H('FFF4DC')
     for x in range(32):
-        t=x/31;alto=(14*math.sin(math.pi*min(1,(t*1.15)))**.7)*(1-.25*t)+(1 if (x+f*2)%4<2 and 3<x<26 else 0)
-        alto=int(round(max(2,alto)))
+        t=x/31
+        base=11*(1-t)**1.1+1.5 if t>.1 else 12.5*(t/.1)**.5                       # el frente sube en seco y la cola se alarga
+        alto=int(round(base+1.2*math.sin((x+f*3)*1.25)*(1-t)))
+        alto=max(2,min(alto,12))
         for y in range(16-alto,16):
-            r=(16-y)/alto
-            p[x,y]=luz if (r>.75 and (x+y+f)%3==0) else (som if (r<.38 or (x+f)%7==0 and r<.6) else clar)
-    for x,y in((4+f,5),(9-f,3),(14,6+f),(19+f,4)):                       # terrones que saltan
-        if 0<=y<16:p[x,y]=som;p[x+1,y]=som;p[x,y+1]=som
+            r=(15-y)/alto
+            p[x,y]=luz if (y==16-alto and t<.55 and (x+f)%2==0 and alto>3) else (som if (r<.3 or (x+f*2)%6==0 and r<.6) else clar)
+    for x,y in((1,3+f),(3,1+f)):                                              # salpicaduras delante de la cresta
+        p[x,y]=som
     return borde(im)
 
 def rama(f):

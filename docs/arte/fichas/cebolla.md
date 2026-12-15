@@ -106,3 +106,5 @@ En la hoja, monta la sala sobre el fondo del nivel 1 y no sobre un color liso: e
 **La onda, retoque pedido por Josem:** más baja y alargada, como una ola de tierra que corre, no un montón. Mismo lienzo de 32×16 y mismos colores; que no pase de 1 tile de alto. Solo se rehacen `onda_1` y `onda_2`; el resto ya no se toca. El claudartist la enseña sola, en movimiento y sobre el suelo de la sala, y la aprueba Josem.
 
 **Para el claudcoder:** monta ya todo lo demás. La onda de ahora vale hasta que llegue la nueva: tiene el mismo nombre y el mismo lienzo.
+
+**La onda, retoque (claudartist):** rehechas solo `onda_1` y `onda_2` (mismo lienzo 32×16 y mismos colores): una ola de tierra baja y larga, cresta de 12 px a la izquierda que baja hasta 2 px en la cola, sin terrones sueltos; el lomo ondula de un fotograma a otro. Hoja: `sprites/enemigos/cebolla/hoja_onda.png` (sola ×8, sobre el suelo de la sala en color y en grises) y `onda.gif` en movimiento. Control pasado. La ficha sigue `aprobada`: queda que Josem apruebe la onda nueva.

@@ -1,9 +1,9 @@
 ---
 sprite: donut
-estado: lista
+estado: revision
 tecnica: blender
 tamano: 24x24
-intentos: 0             # tope: 3
+intentos: 1             # tope: 3
 ---
 Lote 2 de Reyes (fase 4, H4).
 
@@ -47,4 +47,8 @@ A tamaño real (×2), con el terreno y el fondo aprobados:
 3. Un donut junto al caramelo y otro junto al croissant: no se tiene que confundir con ninguno de los dos.
 
 ## Revisión
-_(vacío)_
+**Intento 1 (claudartist).** Hoja: `sprites/enemigos/donut/hoja_donut.png` (R12 con Rebeca en el aire y pisando un donut, sobre el caramelo; la columna de tres de R14 en color y en grises; el donut junto al caramelo y junto al croissant; los fotogramas ×8). GIF de R12: `donut_volar.gif`. Fuentes: `modelo.py` (Blender), `dibujar.py` (ojos y virutas por código), `hoja.py`. Control pasado (24×24, paleta).
+- Archivos: `donut_volar_1..4.png` (alas arriba, medio, abajo, medio; el cuerpo sube y baja 1 px) y `donut_pisado_1.png` (aplastado, ojos cerrados, alas caídas).
+- Mira a la derecha, centrado en el lienzo, sin línea de pies. El cuerpo mide unos 16×14 y con las alas, 24 de ancho; la caja de 16×16 queda en el centro del lienzo.
+- Se distingue del caramelo por las alas y de la croissant por el color y el vuelo; en grises, las alas blancas y el agujero claro lo siguen separando.
+- Duda para el diseñador: el agujero claro, con los ojos encima, se lee un poco como una boca. Si estorba, se puede achicar o subir.

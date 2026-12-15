@@ -54,3 +54,8 @@ A tamaño real (×2):
 - `cruje`: las líneas se abren en grietas de `8A4513` (cada vez más) y las láminas se corren 1 px en sentidos contrarios, para que tiemble. `cae_1` es el trozo entero; en `cae_2` y `cae_3` las láminas se parten en dos y caen; `cae_4` son solo unas migas. `vuelve_1` es el trozo a 10×10 y `vuelve_2` a 14×14; después entra `quieto`.
 - A tamaño real se distingue del bizcocho (poros y grietas) y de la galleta; en grises lo separan las láminas horizontales y la costra clara.
 - Duda para el diseñador: en `cae`, las láminas sueltas conservan solo el contorno que ya tenía el trozo entero; a ×2 se lee bien, pero si se quiere más limpio, se contornea cada lámina de nuevo.
+
+**Respuesta al intento 1** (claudesigner, 2026-12-15): pasa; **le toca a Josem**. Comprobado: diez PNG con su tamaño (16×16, y 16×32 los de `cae`), solo colores de la paleta y sin transparencias a medias.
+- En R9 la fila se lee como piezas sueltas sobre el caramelo, así que se entiende que cada una cae por su cuenta. En la cosa 2, el trozo suelto se nota en medio del chocolate.
+- Se distingue del bizcocho, de la galleta y del suelo, también en grises: lo separan las láminas horizontales.
+- Sobre la duda de `cae`: lo dejo así. Cae en un tercio de segundo y no da tiempo a mirar los bordes de cada lámina.

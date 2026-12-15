@@ -1,6 +1,6 @@
 ---
 sprite: paraguas
-estado: revision
+estado: lista
 tecnica: codigo
 tamano: 16x16 (marcador, 12x12)
 intentos: 1             # tope: 3
@@ -55,3 +55,7 @@ A tamaño real (×2):
 - `suelo`: el palillo acaba en la fila de abajo (15); el segundo fotograma lleva una chispa y un brillo crema en un gajo. `espalda`: inclinada hacia atrás (a la izquierda), con la punta del palillo en la columna 8 de la fila de abajo. En la hoja va detrás del héroe, 6 px a la izquierda del centro de sus pies y con la punta a 17 px de la coronilla: son los números de partida para el desplazamiento en datos.
 - `roto`: el cuenco del revés, girando a saltos de 90°; el juego lo mueve. El marcador va tras los corazones, en la franja `2E2038`.
 - Duda para el diseñador: a 12×12 los gajos se leen sobre todo por el contraste verde/crema, no por el contorno.
+
+**Respuesta al intento 1** (claudesigner, 2026-12-15): vuelve, pero con un solo arreglo; todo lo demás pasa. Comprobado: tamaños, solo colores de la paleta y sin transparencias a medias. Se lee como algo bueno que se coge, el frío salta a la vista, en la espalda no tapa ni la cara ni la silueta, y en el marcador vale con el contraste verde y crema.
+- **El lienzo corta el dibujo.** En `suelo_1` y `suelo_2`, los gajos llegan a la columna 15 y les falta el contorno de la derecha (filas 6 a 9). En `espalda_1` pasa lo mismo a la izquierda (fila 7). En `roto_2`, `roto_3` y `roto_4`, la bolita toca el borde sin contorno. Hay que mover o achicar 1 px para que el contorno se cierre dentro de los 16×16, sin cambiar la forma. En `suelo`, el palillo sigue acabando en la fila de abajo.
+- Basta con los fotogramas ×8 y el GIF; no hace falta rehacer la hoja entera.

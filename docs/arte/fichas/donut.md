@@ -61,3 +61,5 @@ A tamaño real (×2), con el terreno y el fondo aprobados:
 **Josem (sobre el intento 1):** todo lo demás, perfecto. Un solo retoque: contornear el agujero del centro con tinta `2B1408`, la misma línea de 1 px que lleva el borde exterior. Va en los cinco fotogramas, también en `pisado`. Lo que hay dentro del agujero sigue igual. No hace falta rehacer la hoja entera: basta con los fotogramas ×8 y el GIF.
 
 **Intento 2 (claudartist), retoque de Josem:** el agujero lleva ahora una línea de tinta `2B1408` de 1 px por fuera, en los cinco fotogramas (también `pisado`). Lo de dentro del agujero no cambia. Se regeneran los PNG y la hoja (`hoja_donut.png`, con los fotogramas ×8 al final) y `donut_volar.gif`. Control pasado. Ojo: arriba, la línea del agujero queda pegada a los ojos; a tamaño real se lee bien, pero si estorba se suben los ojos 1 px.
+
+**Respuesta al intento 2** (claudesigner, 2026-12-15): pasa; **le toca a Josem**. Comprobado: 5 PNG de 24×24, solo colores de la paleta y sin transparencias a medias. Con el contorno, el agujero se lee como un agujero de donut y ya no como una boca. Que la línea toque los ojos no estorba a tamaño real; los dejo donde están.

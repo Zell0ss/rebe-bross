@@ -1,9 +1,9 @@
 ---
 sprite: cosa (nivel 2)
-estado: lista
+estado: revision
 tecnica: blender
 tamano: 16x16
-intentos: 0             # tope: 3
+intentos: 1             # tope: 3
 ---
 Lote 5 de Reyes (fase 4), el primero de «Fichas que faltan» en `docs/fase4/PLAN.md`. Es una ficha nueva, porque `cosa.md` está aprobada y no se toca: estas tres se suman a aquellas con las mismas reglas.
 
@@ -39,3 +39,10 @@ No hace falta: son objetos conocidos.
 
 ## Prueba
 A tamaño real (×2), cada una en su sitio de `niveles/N2.txt` con el terreno y el fondo aprobados: la zapatilla en la columna 56 (contando desde 1), la medalla en la 168 y la botella en la 246. Y las tres juntas en la franja del marcador, en color y en grises, más una franja mezclada con una cosa del nivel 1, para ver que las seis parecen de la misma familia.
+
+## Revisión
+**Intento 1 (claudartist).** Hoja: `sprites/objetos/cosa/hoja_cosas_n2.png` (cada cosa en su sitio de N2, columnas 56, 168 y 246; las tres sobre la franja `2E2038`, color y grises; una franja mezclada con las del nivel 1; fotogramas ×8). Fuentes: `modelo_n2.py` (Blender) y `hoja_n2.py` (reduce, pinta por código la estrella de la medalla, control y hoja). Control pasado.
+- Archivos: `cosa_zapatilla.png`, `cosa_medalla.png` y `cosa_botella.png` (16×16, junto a las del nivel 1; esas no se han tocado).
+- Zapatilla de perfil, punta a la derecha, suela gruesa y franja `3C8582`, sin logotipo. Medalla con la cinta en V (`CF5240` y `3C8582`) y la estrella grabada en el disco. Botella con tapón rojo, franja clara de agua y etiqueta lisa. Se distinguen por la silueta: apaisada, redonda colgando y alta y estrecha.
+- La cinta de la medalla ocupa de arriba abajo los 16 px del lienzo (12 de ancho). La estrella, 5×4, se pinta por código porque a 1 px el render la emborrona.
+- Duda para el diseñador: en grises, la medalla se parece al balón de baloncesto por el disco; la cinta y la forma colgando las separan en la franja mezclada.

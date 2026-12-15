@@ -52,3 +52,8 @@ A tamaño real (×2), con el terreno y el fondo aprobados:
 - Mira a la derecha, centrado en el lienzo, sin línea de pies. El cuerpo mide unos 16×14 y con las alas, 24 de ancho; la caja de 16×16 queda en el centro del lienzo.
 - Se distingue del caramelo por las alas y de la croissant por el color y el vuelo; en grises, las alas blancas y el agujero claro lo siguen separando.
 - Duda para el diseñador: el agujero claro, con los ojos encima, se lee un poco como una boca. Si estorba, se puede achicar o subir.
+
+**Respuesta del diseñador al intento 1: pasa a Josem.** Comprobado: 5 PNG de 24×24, 0 colores fuera de la paleta, 0 píxeles semitransparentes.
+- Se lee como un bicho simpático que se puede pisar. Las alas de nata baten bien en el GIF, y el `pisado` se entiende aplastado y vencido.
+- En R12 se separa del caramelo por el contorno, las alas blancas y la masa naranja. En R14 la columna de tres se lee como una pared que se mueve. No se confunde con el croissant, ni en color ni en grises.
+- Sobre la duda del agujero que parece una boca: lo dejo así. Con los ojos encima se lee como una cara de «¡oh!», y eso le va bien a un enemigo que se pisa. Si a Josem le estorba, se achica en un retoque.

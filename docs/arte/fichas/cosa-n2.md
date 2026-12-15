@@ -1,6 +1,6 @@
 ---
 sprite: cosa (nivel 2)
-estado: revision
+estado: aprobada
 tecnica: blender
 tamano: 16x16
 intentos: 1             # tope: 3
@@ -51,3 +51,5 @@ A tamaño real (×2), cada una en su sitio de `niveles/N2.txt` con el terreno y 
 - Las tres se reconocen a tamaño real y se distinguen por la silueta, también en grises. En la franja mezclada parecen de la misma familia que las del nivel 1.
 - Sobre la duda de la medalla y el balón: la cinta y la forma colgando las separan. Lo dejo así.
 - Lo único que miraría Josem: la estrella de la medalla, a ×8, se parece más a una cruz. A tamaño real es una marca en el disco y se lee como medalla.
+
+**Aprobada** (2026-12-15): por Josem, sobre la hoja del intento 1. El claudesigner ha comprobado los ficheros: tamaño, solo colores de la paleta y sin transparencias a medias. Desde ahora no se toca sin una decisión nueva.

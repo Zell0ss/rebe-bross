@@ -28,17 +28,25 @@ class_name Parametros extends Resource
 @export var recorrido_empuje := 4.0         # tiles que se desliza la galleta con cada carga
 @export var duracion_empuje := 0.3          # s
 @export var distancia_brote := 0.5          # tiles antes de su columna a los que se llega
+@export var hojaldre_aviso := 0.6           # s que aguanta el hojaldre desde que se pisa
+@export var hojaldre_vuelve := 2.0          # s que tarda en volver, contados desde que cae
+@export var velocidad_donut := 3.0          # tiles/s, ruta marcada con *
+@export var velocidad_donut_rapida := 9.0   # tiles/s, ruta marcada con !
+@export var hundimiento_donut := 0.25       # tiles que baja al pisarlo
+@export var inofensivo_donut := 0.3         # s sin hacer daño ni rebotar tras un pisotón
+@export var alto_columna_donut := 3.5       # tiles que sube una columna de donuts desde el suelo del de abajo
 
 const MAS_QUE_CERO: Array[StringName] = [
 	&"velocidad", &"tiempo_arranque", &"tiempo_frenada", &"altura_salto", &"tiempo_subida",
 	&"multiplicador_caida", &"caida_maxima", &"recorrido_carga", &"duracion_carga", &"corazones",
 	&"velocidad_tarta", &"recorrido_empuje", &"duracion_empuje",
+	&"hojaldre_aviso", &"hojaldre_vuelve", &"velocidad_donut", &"velocidad_donut_rapida", &"alto_columna_donut",
 ]
 ## Aquí el cero vale: apaga esa regla.
 const CERO_O_MAS: Array[StringName] = [
 	&"altura_segundo_salto", &"corte_salto", &"coyote", &"buffer_salto", &"espera_carga",
 	&"hundimiento_caramelo", &"pausa_caramelo", &"invulnerable", &"altura_rebote", &"velocidad_croissant",
-	&"temblor_tarta", &"distancia_brote",
+	&"temblor_tarta", &"distancia_brote", &"hundimiento_donut", &"inofensivo_donut",
 ]
 ## Tiles por segundo. A partir de aquí algo avanzaría un tile por paso y atravesaría paredes.
 const VELOCIDAD_LIMITE := 60.0
@@ -61,6 +69,8 @@ func errores() -> PackedStringArray:
 		"velocidad_croissant": velocidad_croissant,
 		"recorrido_carga / duracion_carga": recorrido_carga / duracion_carga,
 		"velocidad_tarta": velocidad_tarta,
+		"velocidad_donut": velocidad_donut,
+		"velocidad_donut_rapida": velocidad_donut_rapida,
 		"recorrido_empuje / duracion_empuje": recorrido_empuje / duracion_empuje,
 		"altura_salto / tiempo_subida": 2 * altura_salto / tiempo_subida,
 	}

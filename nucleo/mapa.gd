@@ -21,13 +21,17 @@ const PUERTA_SALA := "|"
 const CEBOLLA := "K"
 const PUERTA_SALIDA := "X"
 const SOBRINOS := "S"
+const HOJALDRE := "H"                       # terreno: aguanta 0,6 s y cae
+const DONUT := "D"
+const MARCA := "*"                          # fin de la ruta lenta del donut a su izquierda
+const MARCA_RAPIDA := "!"                   # fin de la ruta rápida
 const COLUMNAS_SALA := 20                   # de la columna de | a la de X, ambas incluidas
 const CARTELES := "0123"
 const OBJETOS := INICIO + CROISSANT + COSA + BANCO + BROTE + TARTA + GALLETA + CARTELES \
-		+ PARAGUAS + PUERTA_SALA + CEBOLLA + PUERTA_SALIDA + SOBRINOS
+		+ PARAGUAS + PUERTA_SALA + CEBOLLA + PUERTA_SALIDA + SOBRINOS + DONUT + MARCA + MARCA_RAPIDA
 const VECINAS: Array[Vector2i] = [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]
 const NINGUNA := Vector2i(-1, -1)
-const TERRENO := AIRE + SUELO + CARAMELO + BIZCOCHO
+const TERRENO := AIRE + SUELO + CARAMELO + BIZCOCHO + HOJALDRE
 
 var nombre: String
 var ancho: int
@@ -45,9 +49,14 @@ var paraguas := NINGUNA             # P
 var cebolla := NINGUNA              # K: la celda de sus pies
 var puerta_sala: Array[Vector2i]    # |: aire hasta que se cierra
 var puerta_salida: Array[Vector2i]  # X: sólida hasta que la cebolla se rinde
+var hojaldres: Array[Vector2i]      # H, por filas
+var donuts: Array[Vector2i]         # D, por filas
+var columnas: Array                 # de Array[Vector2i]: D apiladas, de abajo arriba (las sueltas, de una)
 var filas: PackedStringArray        # solo terreno: donde había otra letra queda "."
 var errores: PackedStringArray      # vacío = mapa válido
 
+var _destinos := {}                 # celda del donut -> celda de su marca
+var _rapidos := {}                  # celda del donut -> true si su marca es !
 var _primera_linea: int             # línea del archivo donde está la fila 0
 
 
@@ -115,6 +124,8 @@ func _leer_filas(lineas: PackedStringArray, primera: int) -> void:
 		var fila := ""
 		for x in ancho:
 			var letra := linea[x] if x < linea.length() else AIRE
+			if letra == HOJALDRE:
+				hojaldres.append(Vector2i(x, y))
 			if letra in OBJETOS:
 				objetos[letra].append(Vector2i(x, y))
 			elif not letra in TERRENO:
@@ -135,6 +146,9 @@ func _colocar_objetos(objetos: Dictionary) -> void:
 	puerta_sala = objetos[PUERTA_SALA]
 	puerta_salida = objetos[PUERTA_SALIDA]
 	_comprobar_sala()
+	donuts = objetos[DONUT]
+	_colocar_rutas(objetos[MARCA], objetos[MARCA_RAPIDA])
+	_apilar_donuts()
 	if brote != NINGUNA and sobrinos != NINGUNA:
 		_error(sobrinos, "un mapa acaba en Brote (F) o en los sobrinos (S), no en los dos")
 	croissants = objetos[CROISSANT]
@@ -177,6 +191,68 @@ func _comprobar_sala() -> void:
 	var entre := puerta_salida[0].x - puerta_sala[0].x - 1
 	if entre != COLUMNAS_SALA - 2:
 		_error(puerta_salida[0], "entre | y X tiene que haber %d columnas y hay %d" % [COLUMNAS_SALA - 2, entre])
+
+
+## Cada * o ! es del donut más cercano a su izquierda en su fila; si no hay, del de más cerca debajo en su columna.
+## Las de la izquierda se reparten primero, para que una marca de arriba no le quite el donut a la de su fila.
+func _colocar_rutas(lentas: Array[Vector2i], rapidas: Array[Vector2i]) -> void:
+	var marcas: Array[Vector2i] = lentas + rapidas
+	marcas.sort_custom(func(a: Vector2i, b: Vector2i) -> bool: return a.y < b.y or (a.y == b.y and a.x < b.x))
+	var por_debajo: Array[Vector2i] = []
+	for m in marcas:
+		var dueno := NINGUNA
+		for d in donuts:
+			if d.y == m.y and d.x < m.x and (dueno == NINGUNA or d.x > dueno.x):
+				dueno = d
+		if dueno == NINGUNA:
+			por_debajo.append(m)
+		else:
+			_dar_marca(dueno, m, m in rapidas)
+	for m in por_debajo:
+		var dueno := NINGUNA
+		for d in donuts:
+			if d.x == m.x and d.y > m.y and (dueno == NINGUNA or d.y < dueno.y):
+				dueno = d
+		if dueno == NINGUNA:
+			_error(m, "un * o ! sin donut a su izquierda ni debajo")
+		else:
+			_dar_marca(dueno, m, m in rapidas)
+
+
+func _dar_marca(donut: Vector2i, marca: Vector2i, rapida: bool) -> void:
+	if _destinos.has(donut):
+		_error(marca, "dos marcas para el mismo donut")
+		return
+	_destinos[donut] = marca
+	_rapidos[donut] = rapida
+
+
+func _apilar_donuts() -> void:
+	for d in donuts:
+		if d + Vector2i.DOWN in donuts:
+			continue                        # no es el de abajo
+		var columna: Array[Vector2i] = []
+		var c := d
+		while c in donuts:
+			columna.append(c)
+			c += Vector2i.UP
+		columnas.append(columna)
+
+
+## Adónde va y vuelve el donut de esa celda, o NINGUNA si está quieto.
+func destino_de(donut: Vector2i) -> Vector2i:
+	return _destinos.get(donut, NINGUNA)
+
+
+func es_rapido(donut: Vector2i) -> bool:
+	return _rapidos.get(donut, false)
+
+
+func columna_de(donut: Vector2i) -> Array[Vector2i]:
+	for columna in columnas:
+		if donut in columna:
+			return columna
+	return [] as Array[Vector2i]
 
 
 ## Lo que ocupa la pelea, en píxeles: de la columna de | a la de X, de arriba abajo.

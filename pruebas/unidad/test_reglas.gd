@@ -157,9 +157,9 @@ func test_el_caramelo_no_devuelve_dentro_de_una_pieza() -> void:
 ## Pone cada campo en un valor distinto del de partida: así, si a Partida le sale uno y copia() lo olvida, falla.
 func test_la_copia_lleva_todo_el_estado() -> void:
 	var s := _partida(Partida.Heroe.JOSEM, {11: "..........TTT.GG", 12: "..R...C...TTT.GG.O.B....F"})
-	var campos: Array[String] = []     # la cebolla se prueba en test_cebolla.gd
+	var campos: Array[String] = []     # la cebolla y los donuts se prueban en test_cebolla.gd y test_donut.gd
 	for propiedad in s.get_property_list():
-		if propiedad.usage & PROPERTY_USAGE_SCRIPT_VARIABLE and not propiedad.name in ["mapa", "_p", "_c", "cebolla"]:
+		if propiedad.usage & PROPERTY_USAGE_SCRIPT_VARIABLE and not propiedad.name in ["mapa", "_p", "_c", "cebolla", "donuts"]:
 			campos.append(propiedad.name)
 	for campo in campos:
 		var valor: Variant = s.get(campo)

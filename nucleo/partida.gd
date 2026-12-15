@@ -9,6 +9,7 @@ const PASOS_POR_SEGUNDO := 60
 const DT := 1.0 / PASOS_POR_SEGUNDO
 const ROCE := 0.01                          # píxeles: solaparse menos es solo tocarse
 const RUTA_CEBOLLA := "res://mundo/cebolla.tres"
+const MARGEN_PISAR_DONUT := 2.0             # menos que el del croissant: con 3,3 tiles de salto, Josem no pisa la columna de 3,5
 const MARGEN_PISAR := 6.0                   # píxeles por debajo de lo alto del croissant que aún cuentan como pisar
 
 var mapa: Mapa
@@ -35,12 +36,15 @@ var paraguas_suelo: bool                    # sigue en su celda
 var cebolla: Cebolla                        # null si el mapa no tiene K
 var sala_cerrada: bool
 var salida_abierta: bool
+var donuts: Array[Donut]
 var veces_en_sala: int                      # las que se ha cerrado la puerta desde que se empezó el nivel
 
 var _p: Parametros
 var _c: ParametrosCebolla                   # null si el mapa no tiene K
 var _rebote: int                            # pasos que le quedan retrocediendo tras arrancar una capa
 var _rebote_sentido: int
+var _h_cuenta := {}                         # celda de hojaldre pisada -> pasos que le quedan
+var _h_ausente := {}                        # celda de hojaldre caída -> pasos hasta que pueda volver
 var _rotos := {}                            # celdas de bizcocho ya rotas
 var _suelo_firme: Vector2
 var _salto_cortable: bool
@@ -80,6 +84,8 @@ func _empezar_en(c: Vector2i) -> void:
 	invulnerable = 0
 	mirando = 1
 	_rotos.clear()
+	_h_cuenta.clear()
+	_h_ausente.clear()
 	_espera_carga = 0
 	_cambio_pendiente = false
 	_rebote = 0
@@ -95,6 +101,7 @@ func _empezar_en(c: Vector2i) -> void:
 		var nuevo := Croissant.new()
 		nuevo.pos = _pies_en(celda_croissant)
 		croissants.append(nuevo)
+	_poner_donuts()
 	piezas.clear()
 	for r in mapa.tartas:
 		piezas.append(Pieza.nueva(Pieza.Tipo.TARTA, r))
@@ -138,6 +145,11 @@ func copia() -> Partida:
 	s._rebote = _rebote
 	s._rebote_sentido = _rebote_sentido
 	s._rotos = _rotos.duplicate()
+	s._h_cuenta = _h_cuenta.duplicate()
+	s._h_ausente = _h_ausente.duplicate()
+	s.donuts.clear()
+	for d in donuts:
+		s.donuts.append(d.copia())
 	s._suelo_firme = _suelo_firme
 	s._salto_cortable = _salto_cortable
 	s._cambio_pendiente = _cambio_pendiente
@@ -154,7 +166,7 @@ func copia() -> Partida:
 ## Como Mapa.celda, pero "." donde el bizcocho ya se rompió.
 func celda(x: int, y: int) -> String:
 	var c := Vector2i(x, y)
-	if _rotos.has(c):
+	if _rotos.has(c) or _h_ausente.has(c):
 		return Mapa.AIRE
 	if sala_cerrada and c in mapa.puerta_sala:
 		return Mapa.SUELO
@@ -190,6 +202,7 @@ func paso(e: Entrada) -> void:              # 1/60 s
 		return
 	invulnerable = maxi(invulnerable - 1, 0)
 	_espera_carga = maxi(_espera_carga - 1, 0)
+	_mover_hojaldres(true)
 
 	_cambiar_heroe(pulsa_cambiar)
 	if e.direccion != 0 and not cargando:
@@ -205,6 +218,8 @@ func paso(e: Entrada) -> void:              # 1/60 s
 	_mover_piezas()
 	_mover_croissants()
 	_tocar_croissants(embiste, pies_antes)
+	_mover_donuts()
+	_tocar_donuts(embiste, pies_antes)
 	_tocar_celdas()
 	_mover_cebolla(embiste)
 	if _en_caramelo():
@@ -604,6 +619,80 @@ func _toca_a_la_cebolla() -> bool:
 	return cebolla.caja().grow(-ROCE).intersects(caja())
 
 
+# --- Hojaldres ---
+
+## Pisado, aguanta `hojaldre_aviso` y cae; `hojaldre_vuelve` después de caer vuelve, si no hay nadie dentro.
+func _mover_hojaldres(pisa: bool) -> void:
+	if pisa and en_suelo:
+		var fila := _primera(pos.y)
+		var c := caja()
+		for x in range(_primera(c.position.x), _ultima(c.end.x) + 1):
+			var h := Vector2i(x, fila)
+			if celda(x, fila) == Mapa.HOJALDRE and not _h_cuenta.has(h):
+				_h_cuenta[h] = _pasos(_p.hojaldre_aviso)
+				eventos.append(&"hojaldre_tiembla")
+	for h in _h_ausente.keys():
+		_h_ausente[h] = maxi(_h_ausente[h] - 1, 0)
+		if _h_ausente[h] == 0 and not _rect_celda(h).intersects(caja()):
+			_h_ausente.erase(h)
+			eventos.append(&"hojaldre_vuelve")
+	for h in _h_cuenta.keys():
+		_h_cuenta[h] -= 1
+		if _h_cuenta[h] <= 0:
+			_h_cuenta.erase(h)
+			_h_ausente[h] = _pasos(_p.hojaldre_vuelve)
+			eventos.append(&"hojaldre_cae")
+
+
+# --- Donuts ---
+
+## Una columna de n sube desde el suelo del de abajo hasta `alto_columna_donut`, repartida por igual.
+func _poner_donuts() -> void:
+	donuts.clear()
+	for columna in mapa.columnas:
+		var n: int = columna.size()
+		var abajo: Vector2i = columna[0]
+		var paso_y := (_p.alto_columna_donut - 1.0) * Mapa.TILE / (n - 1) if n > 1 else 0.0
+		for i in n:
+			var c: Vector2i = columna[i]
+			var d := Donut.new()
+			d.origen = Vector2((c.x + 0.5) * Mapa.TILE, (abajo.y + 0.5) * Mapa.TILE - i * paso_y)
+			d.centro = d.origen
+			d.destino = d.origen
+			var meta := mapa.destino_de(c)
+			if meta != Mapa.NINGUNA:
+				d.destino = d.origen + Vector2(meta - c) * Mapa.TILE
+				var tiles := _p.velocidad_donut_rapida if mapa.es_rapido(c) else _p.velocidad_donut
+				d.velocidad = tiles * Mapa.TILE * DT
+			d.duracion_inofensivo = _pasos(_p.inofensivo_donut)
+			d.hundimiento = _p.hundimiento_donut * Mapa.TILE
+			donuts.append(d)
+
+
+func _mover_donuts() -> void:
+	for d in donuts:
+		d.mover()
+
+
+## Se pisa como un croissant y no desaparece: rebota. De lado o desde abajo hace daño.
+func _tocar_donuts(embiste: bool, pies_antes: float) -> void:
+	var cae := not en_suelo and vel.y > 0
+	for d in donuts:
+		if d.inofensivo > 0 or not d.caja().intersects(caja()):
+			continue
+		if cae and not embiste and pies_antes <= d.caja().position.y + MARGEN_PISAR_DONUT:
+			d.pisar()
+			eventos.append(&"donut")
+			_despegar(_p.altura_rebote, false)
+			if _p.rebote_devuelve_segundo_salto:
+				segundo_gastado = false
+		else:
+			_perder_corazon()
+			if corazones <= 0:
+				_volver_a_empezar()
+				return
+
+
 # --- Croissants y daño ---
 
 func _mover_croissants() -> void:
@@ -664,6 +753,8 @@ func _quemarse() -> void:
 func _seguir_hundido() -> void:
 	_mover_piezas()
 	_mover_croissants()
+	_mover_donuts()
+	_mover_hojaldres(false)
 	quemandose -= 1
 	if quemandose == 0:
 		_salir_del_caramelo()
@@ -707,6 +798,8 @@ func _colocar_en_suelo_firme() -> void:
 	_salto_cortable = false
 	_buffer = 0
 	_coyote = _pasos(_p.coyote)
+	_h_cuenta.clear()
+	_h_ausente.clear()
 
 
 func _pisa_solo_suelo() -> bool:
@@ -740,7 +833,7 @@ func _ultima(borde: float) -> int:
 
 
 func _solida(x: int, y: int) -> bool:
-	return celda(x, y) in [Mapa.SUELO, Mapa.BIZCOCHO]
+	return celda(x, y) in [Mapa.SUELO, Mapa.BIZCOCHO, Mapa.HOJALDRE]
 
 
 func _solida_en_fila(y: int) -> bool:

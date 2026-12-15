@@ -240,6 +240,18 @@ Necesita `niveles/N3.txt` del claudesigner: el camino hasta la sala, la sala con
 
 El claudesigner escribe las fichas y el claudartist dibuja desde ya, sin esperar a H1. **Primero la cebolla**, que es lo más caro: sus tres capas comparten cuerpo.
 
+**Fichas que faltan** (2026-12-15). La cebolla está aprobada entera; donut, hojaldre y paraguas, en revisión. Faltan, por este orden:
+
+| Ficha | Qué | Para |
+|---|---|---|
+| `cosa` (ampliar) | Zapatilla, medalla y botella de agua, como las del nivel 1 | N2 |
+| `puerta` | La de la sala, abierta y cerrada, y la de salida en la pared, cerrada y abierta | N3 |
+| `mazmorra` | El fondo de la mazmorra: cojines, restos de merienda y luz cálida | N3 |
+| `sobrinos` | Lo que dibuje Josem, normalizado: sentados jugando (2 fotogramas) y girando la cabeza | N3 |
+| `consola` | La Penny Arcade de los sobrinos, con este juego en su pantalla, 2 fotogramas | N3 |
+| `mantel` | La cebolla dormida, tapada con el mantel del banco | N3 |
+| `fondo` (ampliar o nuevo) | Si el nivel 2 o el 3 llevan otro fondo, lo decide el claudesigner | N2, N3 |
+
 ### Tarea 12: montar el arte
 
 - [ ] Como la tarea 5 de la fase 3: cada lote, cuando su ficha esté `aprobada`, con un commit por lote.

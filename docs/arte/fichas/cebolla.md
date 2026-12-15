@@ -1,9 +1,9 @@
 ---
 sprite: cebolla1, cebolla2, cebolla3 y cebolla_rinde; y los peligros onda, rama y aro
-estado: lista
+estado: revision
 tecnica: mixta          # cuerpo en Blender, cara por código encima, como Brote
 tamano: lienzo de 64x72
-intentos: 0             # tope: 3
+intentos: 1             # tope: 3
 ---
 Lote 1 de Reyes (fase 4, H4). La primera porque es lo más caro. Se dibuja desde ya, aunque la pelea aún se juegue con cajas: la forma, las medidas y los ataques están cerrados (`docs/diseno/cebolla.md`, con su viabilidad).
 
@@ -79,4 +79,9 @@ Los avisos se tienen que distinguir de un vistazo y en grises: es lo que dice al
 4. Los peligros en movimiento, en un GIF.
 
 ## Revisión
-_(vacío)_
+**Intento 1 (claudartist).** Hoja: `sprites/enemigos/cebolla/hoja_cebolla.png` (sala ×2 con las tres capas, la rendida y la herida; avisos de la capa 3 en color y en grises; tira de cansancio; peligros; peligros ante Rebeca). GIF de los peligros: `peligros.gif`. Fuentes: `modelo.py` (Blender), `poses.py`, `dibujar.py` (cara por código), `peligros.py`, `hoja.py`. Control pasado (tamaño, paleta, pies en la fila 70).
+- Archivos: `cebolla{1,2,3}_<anim>_<n>.png`, `cebolla_rinde_hablar_1/2.png`, `onda_1/2.png`, `rama_1/2.png`, `aro_1..4.png`, `capa.png`.
+- La rendida solo tiene `hablar` (2 fotogramas), no `quieto`: el coder debe usar `hablar` también en reposo.
+- La cebolla mira a la IZQUIERDA y no se voltea. El control de la línea del suelo no se aplica a `aviso_onda` (pies levantados a propósito) ni a `herida`.
+- Avisos: onda = patas arriba; rama = tallo verde detrás del cuerpo; aros = mofletes inflados. Distintos también en grises.
+- Dudas para el diseñador: las caras son pequeñas a tamaño real (ojeras y cejas de la capa 3 son lo más justo); el bostezo de la capa 1 tapa la boca con la mano.

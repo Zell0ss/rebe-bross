@@ -90,6 +90,10 @@ Formato: **D<n> (fecha) — decisión.** Por qué. Quién.
   el 2 estrena el paraguas, el hojaldre que se rompe y el donut; el 3 es la cebolla con el final. Con tres semanas y fiestas en medio,
   un nivel menos da tiempo a que la pelea y el final salgan bien. Si sobra tiempo, el del cupcake entra en medio.
   - Los sobrinos son dos, de 9 y 11 años, muy deportistas. Su dibujo lo hace Josem (D13).
+- **D25 (2026-12-15) — Reyes en su propia rama, y letras nuevas en el mapa** (`docs/fase4/PLAN.md`). Josem, a propuesta del claudquitecto.
+  El código de Reyes va en `fase4-reyes`, y el nivel del 25 se queda en `fase3-graficos`, donde van los arreglos de la consola. Letras nuevas:
+  `P` paraguas, `|` puerta de la sala, `K` cebolla, `X` puerta de salida, `S` sobrinos, `H` hojaldre, `D` donut, `*` y `!` fin de su ruta.
+  La cebolla es parte de `Partida`, como los croissants: así el bot puede demostrar que se le gana.
 
 ## Propuestas (sin aprobar)
 

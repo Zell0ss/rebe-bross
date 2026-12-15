@@ -3,7 +3,7 @@ fase: 4
 titulo: Reyes
 plan: arquitecto        # crea contratos: letras nuevas del mapa, la cebolla en nucleo/, el guardado
 fecha: 2026-12-15
-aprobado: pendiente
+aprobado: Josem, 2026-12-15
 ---
 
 # Fase 4: Reyes — plan
@@ -259,7 +259,7 @@ El claudesigner escribe las fichas y el claudartist dibuja desde ya, sin esperar
 
 Responde a: f1e5a07
 
-1. Pendiente del «sí» de Josem. Cuando lo tenga, rama `fase4-reyes`, tarea 1, y **para en H1**.
+1. Josem lo ha aprobado. Rama `fase4-reyes`: empieza por la tarea 1 y **para en H1**.
 2. No hay pruebas normativas copiadas esta vez: escribe tú las «Pruebas pedidas» de cada tarea, con estos números, y las reviso contra el plan. Que fallen antes de escribir el código.
 3. Las cifras de la rama, los aros y el bostezo salen de simular ataques de prueba con las reglas de verdad (`cebolla.md`, viabilidad). Si tus pruebas dicen otra cosa, para y lo dices.
 4. Si llega la consola, su prueba pasa delante, en la rama `fase3-graficos`.

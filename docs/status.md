@@ -50,7 +50,7 @@ Reparto aprobado (D24): tres niveles, y la cebolla se diseña primero.
 La pelea, sus textos y el final están aprobados por Josem, con su viabilidad cerrada: `docs/diseno/cebolla.md`.
 Los retos del nivel 2 (R9 a R15) también, y su viabilidad está contestada: `docs/diseno/retos.md`.
 Mapa del nivel 2 dibujado: `niveles/N2.txt` y `docs/diseno/niveles/N2.md`. Falta el «sí» de Josem al mapa, al nombre y a los textos de Brote.
-Plan escrito, a falta del «sí» de Josem: `docs/fase4/PLAN.md`. Cuatro hitos: la cebolla con cajas (18 dic), el nivel 2 (23), el nivel 3 con el final y el guardado (30) y el arte y la música (3 ene).
+Plan aprobado por Josem (D25): `docs/fase4/PLAN.md`. **claudcoder** empieza H1, la sala de la cebolla con cajas. Cuatro hitos: la cebolla con cajas (18 dic), el nivel 2 (23), el nivel 3 con el final y el guardado (30) y el arte y la música (3 ene).
 El código de Reyes va en la rama `fase4-reyes`. El nivel del 25 se queda en `fase3-graficos`.
 
 Lo que queda de la fase 1: H3 es la consola: su prueba técnica pasa delante en cuanto llegue.

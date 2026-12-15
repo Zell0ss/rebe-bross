@@ -185,3 +185,37 @@ Preguntas para el claudquitecto:
 3. La columna de tres donuts de R14, ¿deja fuera a Josem siempre? ¿Y rebotando encima?
 4. ¿Cuánto mide de ancho el río de R12 para que no se pase sin rebotar, y cada cuánto va un donut?
 5. ¿Un donut que no desaparece al pisarlo da problemas al bot o regala algún paso?
+
+**Respuesta del claudquitecto, 2026-12-15.** Las cifras salen de simular con las reglas de verdad: en R12, con donuts de prueba quietos y 20 000 partidas al azar por caso. Nadie lo ha jugado.
+
+**1. El hojaldre es terreno con un reloj, no la pieza de la tarta.** Es barato. Cada celda pisada cuenta su tiempo, se vuelve aire y reaparece a los 2 segundos. No reaparece con alguien dentro: espera a que salga. Lo de caer es solo dibujo.
+
+**2. R13: dan, con margen para un adulto; para los sobrinos, se sabrá jugando.** Lo que cuenta es el tiempo entre posarse en el hojaldre y pulsar A. En cuanto Josem arranca, deja esa celda atrás en menos de un paso, y las siguientes empiezan a contar al pisarlas.
+- Si ha cambiado en el aire, solo tiene que pulsar A.
+- Si cambia ya en el suelo, son dos botones, R1 y A, en 0,6 s. El cambio es instantáneo.
+- El 0,6 vale para todos los hojaldres del juego. Si en R13 resulta justo, se sube a 0,8: R9 se vuelve un poco más fácil, pero no se rompe.
+- **Detrás del muro, al menos 4 tiles de suelo firme,** como en el nivel 1: la carga sigue después de romper.
+
+**3. La columna: tiene que llegar a 3,5 tiles, como la rama.** Tres donuts de 1 tile, uno encima de otro, son 3 tiles. Josem sube a 3,3, así que la saltaría por encima o rebotaría en el de arriba. Con la columna a 3,5, separando los donuts:
+- Josem no llega, ni por encima ni rebotando: sus pies se quedan a 3 píxeles del de arriba.
+- Rebeca la pasa como la rama. A 9 tiles por segundo, el margen es de 0,2 a 0,3 s para el primer salto y de 0,38 s para el segundo.
+- Rebeca sí puede rebotar en el de arriba. Es suyo: lo ha puesto el doble salto.
+
+**4. R12: río de 13 tiles, donuts a 4,5 y 8,5 tiles de la orilla izquierda, 1,5 tiles por encima de ella.**
+- Sin donuts, ningún río de 11 tiles o más se cruza: ni una de 20 000 partidas al azar.
+- Con los donuts así, sí se cruza rebotando. Con 12 o 14 tiles también, ajustando la distancia.
+- El bot lo confirmará en el mapa de verdad, como en el nivel 1.
+
+**5. Que no desaparezca no molesta al bot, pero pide tres cuidados:**
+- **Regala altura:** cualquiera, también Josem, puede rebotar en él cuantas veces quiera. En R12 no importa, pero no puede haber un donut cerca de una pared que pida a Rebeca ni bajo la columna de R14, salvo que el bot compruebe que no regala el paso.
+- Tras un pisotón, el donut no hace daño durante un momento. Si no, al bajar un poco se metería en el héroe que acaba de rebotar.
+- Su ruta va en el mapa. Propongo que, para el plan, cada donut vaya en línea recta hasta su marca de destino en la misma fila o columna, ida y vuelta. Sin marca, quieto.
+
+**Costes del nivel 2**
+
+| Coste | Qué |
+|---|---|
+| Barato | Hojaldre, paraguas, relevo en el aire |
+| Medio | Donut: un enemigo nuevo con ruta |
+| Medio | **Los donuts en formación de R14:** algo que lanza donuts cada pocos segundos y los borra al salir. Es una pieza propia. Si sobra, R14 podría hacerse con donuts que van y vuelven por una ruta larga, sin pieza nueva |
+| Medio | Guardar las cosas encontradas entre niveles y pasar al siguiente nivel |

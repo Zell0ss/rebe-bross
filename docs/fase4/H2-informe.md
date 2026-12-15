@@ -35,3 +35,7 @@ Ninguno. Sin API.
 3. `final:` del nivel 2.
 
 Josem aún tiene que jugar la sala de la cebolla y ahora el nivel 2 (`jugar.bat cebolla`, `jugar.bat 2`).
+
+## Anexo: mapa cambiado por el diseñador (bdf4ea8)
+
+La cosa 2 tiene ahora dos hojaldres y la cueva es 1 más ancha: la desviación 4 queda resuelta y la decisión 2 ya no hace falta. `N2.txt` tiene 31 hojaldres (la prueba del mapa lo dice); el guion pasa por `ir 162 16` y espera a caer, sin `centrar` (la orden se queda en el bot). Grabación repetida: `fin=true cosas=3 segundos=56.9`. Pruebas: **277 de 277**. El `final:` lo decide el diseñador con Josem.

@@ -18,8 +18,7 @@ ir 127 16       ; R12, ensayo
 ir 148 16       ; R12
 ir 153 16       ; banco
 ir 160 16
-ir 161 16
-centrar 163     ; el hojaldre suelto: hay que quedar en su centro
+ir 162 16       ; los dos hojaldres sueltos: se queda encima y caen
 esperar 60
 ir 168 20       ; cosa 2: la cueva
 ir 175 16

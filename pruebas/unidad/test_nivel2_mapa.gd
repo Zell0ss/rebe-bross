@@ -97,7 +97,7 @@ func test_el_nivel_2_se_lee_entero() -> void:
 	assert_eq(m.errores.size(), 0, str(m.errores))
 	assert_eq(m.nombre, "La puerta de la cebolla")
 	assert_eq(Vector2i(m.ancho, m.alto), Vector2i(330, 24))
-	assert_eq(m.hojaldres.size(), 30)
+	assert_eq(m.hojaldres.size(), 31)
 	assert_eq(m.donuts.size(), 12)
 	assert_eq(m.cosas.size(), 3)
 	assert_eq(m.croissants.size(), 2)

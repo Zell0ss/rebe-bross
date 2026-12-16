@@ -1,9 +1,9 @@
 ---
 sprite: mazmorra (fondo interior), cojines y merienda
-estado: lista
+estado: revision
 tecnica: codigo
 tamano: 320x240; piezas de hasta 32x16
-intentos: 0             # tope: 3
+intentos: 1             # tope: 3
 ---
 Lote 8 de Reyes (fase 4), del nivel 3. Es el fondo de interior que comparten la sala de la cebolla y la mazmorra (`docs/diseno/niveles/N3.md`, «Fondo»).
 
@@ -40,3 +40,9 @@ A tamaño real (×2):
 1. La sala con la cebolla y los dos héroes: el fondo no compite con los ataques (onda, rama y aros).
 2. La mazmorra con los sobrinos (las cajas, si aún no hay dibujo), los cojines, la merienda y las seis cosas perdidas alrededor.
 3. En grises: la onda y los aros se leen contra el fondo.
+
+## Revisión
+**Intento 1 (claudartist).** Hoja: `sprites/fondo/mazmorra/hoja_mazmorra.png` (la sala con onda, rama y aros; la mazmorra con cojines, merienda, sobrinos en cajas y las seis cosas; todo en color y en grises). Fuente: `dibujar.py`, todo por código. Control pasado (tamaños, paleta, sin `4A2A1A` en el fondo).
+- Archivos, en `sprites/fondo/mazmorra/`: `mazmorra_interior.png` (320×240, opaco), `mazmorra_cojin_1..3.png` (32×16: rojo, verde azulado, verde oliva) y `mazmorra_merienda_1..3.png` (16×16: plato con migas, vaso, envoltorio).
+- El fondo va fijo a la pantalla. La ventana y el farolillo están a la altura del hueco de la sala (filas 8 a 15 con la cámara en la fila 4), para que no los tape el techo: si la cámara del juego se pone a otra altura, decídmelo y los muevo.
+- Cojines y merienda, con la fila de abajo 1 px por debajo del suelo, como los pies. La onda, la rama y los aros se leen contra la pared también en grises.

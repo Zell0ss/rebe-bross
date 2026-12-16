@@ -104,6 +104,12 @@ Formato: **D<n> (fecha) — decisión.** Por qué. Quién.
   de 16 bits, de unos 4 MB. Ese sí va a git, y la versión original se queda fuera. En el juego se importa con compresión QOA y su bucle.
   Así cualquiera puede rehacerlo desde la original y el paquete crece menos de 1 MB.
 
+- **D28 (2026-12-16) — Una novena rampa en la paleta: azul.** Josem, a propuesta del claudesigner. Josem quiere a Héctor (sobrino B) de azul,
+  y la paleta no tenía ningún azul: el teal claro es el chaleco de Josem. `mundo/paleta.hex` pasa de 32 a 36 colores con la rampa
+  azul `1E2F55` `2F4F80` `4D7BB5` `8AB4E0`, al final del fichero, para que no se mueva ningún puesto de `Tono`. La monta el claudcoder,
+  porque `escenas/nivel.gd` exige `Tono.TOTAL` colores: el fichero y `TOTAL = 36` cambian en el mismo commit. Por ahora solo la usa
+  la camiseta de Héctor.
+
 ## Propuestas (sin aprobar)
 
 - **P3 (2026-12-14) — Editor web de sprites para el iPad, con el Apple Pencil.** Idea de Josem, para retocar él mismo. Se decide después del 25.

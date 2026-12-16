@@ -29,6 +29,7 @@ Ningún sprite usa un color de fuera.
 | rojo | `5E1B1B` `9C2F2A` `CF5240` `EE8A6A` | peligro, fruta, daño |
 | teal | `16343A` `23585C` `3C8582` `7DB8A8` | chaleco de Josem, agua |
 | uva | `2E2038` `553A5C` `85607F` `B893A4` | montañas, sombras, abrigo de Rebeca |
+| azul | `1E2F55` `2F4F80` `4D7BB5` `8AB4E0` | camiseta de Héctor (D28) |
 
 ## Reglas
 

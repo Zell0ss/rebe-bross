@@ -1,6 +1,6 @@
 ---
 sprite: sobrinoa y sobrinob
-estado: aprobada
+estado: lista          # aprobada con ropa provisional; ahora, los colores nuevos de las camisetas
 tecnica: fabrica        # P4: muñeco KayKit (CC0) llevado a pixel art; entra en el juego solo con el «sí» de Josem
 tamano: lienzo de 38x36, como Rebeca y Josem
 intentos: 0             # tope: 5 (personas)
@@ -36,7 +36,7 @@ Piel de las personas (D21): `FBD9A8`, sombra `F6B680`, luz `FFF4DC`. Pelo `4A2A1
 
 | Parte | Sobrino A | Sobrino B |
 |---|---|---|
-| Camiseta | rampa roja: `CF5240`, sombra `9C2F2A`, luz `EE8A6A`, pliegue `5E1B1B` | rampa de la masa: `E8A33D`, sombra `C97A28`, luz `FFD27A`, pliegue `8A4513` |
+| Camiseta | **amarilla**: `FFD27A`, sombra `E8A33D`, luz `FFF4DC`, pliegue `C97A28` | **azul** (D28): `4D7BB5`, sombra `2F4F80`, luz `8AB4E0`, pliegue `1E2F55` |
 | Pantalón corto | rampa teal: `23585C`, sombra `16343A`, luz `3C8582` | rampa uva: `553A5C`, sombra `2E2038`, luz `85607F` |
 | Consola | cuerpo `85607F`, pantalla `FBD9A8` y `E88A5A` (el cielo del juego) | igual |
 
@@ -65,3 +65,5 @@ A tamaño real (×2):
 - Que la ropa sea provisional no impide montarlos: el cambio será solo de PNG.
 
 **Aprobada** (2026-12-16): por Josem, en la ventana del claudesigner, tal como están: con la ropa provisional y el mayor, sentado, tan alto como los adultos. Cuando llegue la ropa de deporte, solo cambian los PNG y se enseñan otra vez a Josem.
+
+**Cambio de colores** (2026-12-16, Josem): el sobrino A es **Hugo**, de camiseta amarilla; el B es **Héctor**, de camiseta azul. La tabla de «Colores» ya los tiene. El azul es una rampa nueva (D28): hasta que el claudcoder la monte en `mundo/paleta.hex`, la prueba de la paleta rechaza esos PNG. **Para la fábrica:** repinta solo las camisetas de los 32 PNG, sin cambiar nombres, tamaños ni posturas; si a la vez llega la ropa de deporte, mejor en una sola entrega. Después pasa por el claudesigner y por Josem.

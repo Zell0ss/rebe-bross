@@ -5,6 +5,7 @@ extends RefCounted
 
 const CARPETA := "res://sprites/"
 const PASOS_POR_SEGUNDO := 60.0
+const SOLO := "solo"   # la animación de quien no tiene más que una: sus ficheros son <sprite>_<n>.png
 
 var errores: Array[String] = []
 
@@ -61,10 +62,11 @@ func _cargar(carpeta: String, sprite: String, animacion: String, valor: Variant)
 		return
 	var total := int(valor[0])
 	var lista: Array[Texture2D] = []
+	var base := sprite if animacion == SOLO else "%s_%s" % [sprite, animacion]
 	for n in total:
-		var ruta := carpeta.path_join("%s_%s_%d.png" % [sprite, animacion, n + 1])
+		var ruta := carpeta.path_join("%s_%d.png" % [base, n + 1])
 		if total == 1 and not ResourceLoader.exists(ruta):
-			ruta = carpeta.path_join("%s_%s.png" % [sprite, animacion])
+			ruta = carpeta.path_join(base + ".png")
 		if not ResourceLoader.exists(ruta):
 			errores.append("%s: falta %s" % [nombre, ruta])
 			return

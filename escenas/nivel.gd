@@ -25,6 +25,8 @@ const TAMANO_LETRA := 10
 const COSAS: Array[String] = ["futbol", "baloncesto", "consola"]   # de izquierda a derecha en el mapa
 const CARTELES: Array[String] = ["salto", "cambio", "doble", "carga"]   # por el número del mapa
 const CAPAS: Array[Tono] = [Tono.CEBOLLA_1, Tono.CEBOLLA_2, Tono.CEBOLLA_3]   # el color de la cebolla según las capas que le quedan
+const PIELES: Array[String] = ["capa", "capa2", "capa3"]   # la que sale volando con cada capa
+const PELIGROS := {&"onda": "onda", &"rama": "rama", &"aros": "aro"}   # el dibujo de lo que lanza cada ataque
 const PIEZA_GRANDE := {Pieza.Tipo.TARTA: 64.0, Pieza.Tipo.GALLETA: 48.0}   # ancho desde el que es la grande
 
 enum Cierre { NO, FRASES, PANTALLA }        # qué se ve al llegar a Brote
@@ -53,6 +55,9 @@ enum Tono {
 @export var migas_lado := 3.0                # px
 @export_group("Cámara")
 @export var pan_px := 6.0                    # lo que se mueve por paso al cambiar de sitio, p. ej. al cerrarse la puerta
+@export_group("Cebolla")
+@export var cebolla_ancla := Vector2(32, 70)  # sus pies dentro del lienzo de 64x72
+@export var piel_vuelo := Vector2(-1.2, -1.0) # px por paso de la piel arrancada
 @export_group("Mazmorra")
 @export var caja_sobrino := Vector2(12, 22)  # px, mientras no tengan dibujo
 @export var sobrinos_x: PackedFloat32Array = [-10, 10]   # px desde el centro de la S
@@ -527,11 +532,25 @@ func _lanzar_efectos() -> void:
 		_efecto("bizcocho", "romper", Vector2(celda * TILE) - Vector2(TILE, TILE) / 2)
 	if &"caramelo" in partida.eventos:
 		_salpicar()
+	if &"capa" in partida.eventos:
+		_soltar_piel()
 	for i in partida.croissants.size():
 		var c := partida.croissants[i]
 		if _vivos[i] and not c.vivo:
 			efectos.append({"sprite": "croissant", "animacion": "pisado", "pies": c.pos, "direccion": c.direccion, "edad": 0})
 		_vivos[i] = c.vivo
+
+
+## Sale volando la piel que se acaba de arrancar, cada una de su color.
+func _soltar_piel() -> void:
+	var c := partida.cebolla
+	var sprite: String = PIELES[clampi(c.capa - 1, 0, PIELES.size() - 1)]
+	var medida := Vector2.ZERO
+	var textura := sprites.textura(sprite, Sprites.SOLO)
+	if textura:
+		medida = textura.get_size()
+	efectos.append({"sprite": sprite, "animacion": Sprites.SOLO, "edad": 0, "vuelo": piel_vuelo,
+		"pos": c.caja().get_center() - medida / 2})
 
 
 ## La base del lienzo va sobre la superficie, a 3 px del borde del bloque.
@@ -620,7 +639,7 @@ func _draw() -> void:
 		if e.has("pies"):
 			_pintar_apoyado(textura, e.pies, e.direccion)
 		else:
-			draw_texture(textura, e.pos)
+			draw_texture(textura, (e.pos + e.get("vuelo", Vector2.ZERO) * e.edad).round())
 	draw_set_transform(Vector2.ZERO)
 	_dibujar_franja()
 	if _cierre == Cierre.FRASES or _charla:
@@ -1018,11 +1037,67 @@ func _dibujar_puertas() -> void:
 			_caja(Rect2(c * TILE, Vector2.ONE * TILE), Tono.CARAMELO)
 
 
+## Qué dibujo le toca ahora: [sprite, animación, fotograma].
+func dibujo_de_cebolla() -> Array:
+	var c := partida.cebolla
+	var sprite := "cebolla%d" % mini(c.capa + 1, c.capas_totales())
+	var animacion := "quieto"
+	match c.estado:
+		Cebolla.Estado.PRESENTA:
+			if _charla and _escribiendo():
+				animacion = "hablar"
+		Cebolla.Estado.AVISO:
+			animacion = "aviso_" + c.ataque
+		Cebolla.Estado.ATAQUE:
+			animacion = "ataque_" + c.ataque
+		Cebolla.Estado.BOSTEZO:
+			return [sprite, "bostezo", 1 if c.cierra_la_boca() else 0]
+		Cebolla.Estado.HERIDA:
+			animacion = "herida"
+		Cebolla.Estado.RINDE, Cebolla.Estado.RENDIDA:
+			if partida.salida_abierta and partida.pos.x > c.sala.end.x:   # se han ido: por fin duerme
+				return ["cebolla_dormida", "dormir", sprites.fotograma("cebolla_dormida", "dormir", _reloj)]
+			var habla := _charla and _escribiendo()
+			return ["cebolla_rinde", "hablar", sprites.fotograma("cebolla_rinde", "hablar", _reloj) if habla else 0]
+	return [sprite, animacion, sprites.fotograma(sprite, animacion, _reloj)]
+
+
+func esquina_de_cebolla() -> Vector2:
+	return partida.cebolla.pies.round() - cebolla_ancla
+
+
+## Sus dibujos miran a la izquierda, hacia la puerta, y no se voltean nunca.
+func cebolla_volteada() -> bool:
+	return false
+
+
+## Lo que lanza, con su dibujo centrado en su caja y apoyado en su borde de abajo.
+func dibujos_de_peligros() -> Array:
+	var lista := []
+	var c := partida.cebolla
+	if c == null or not PELIGROS.has(c.ataque):
+		return lista
+	var sprite: String = PELIGROS[c.ataque]
+	var textura := sprites.textura(sprite, Sprites.SOLO, sprites.fotograma(sprite, Sprites.SOLO, _reloj))
+	if textura == null:
+		return lista
+	var medida := textura.get_size()
+	for peligro in c.peligros:
+		var x := peligro.position.x if medida.x > peligro.size.x else peligro.get_center().x - medida.x / 2
+		lista.append({"sprite": sprite, "textura": textura, "esquina": Vector2(roundf(x), peligro.end.y - medida.y)})
+	return lista
+
+
 ## La postura de cada aviso se lee sin dibujos: onda, con el cuerpo en el aire; rama, con la rama atrás;
 ## aros, con los mofletes hinchados. El bostezo es una boca abierta que se cierra al final.
 func _dibujar_cebolla() -> void:
 	var c := partida.cebolla
 	if c == null:
+		return
+	var d := dibujo_de_cebolla()
+	var textura := sprites.textura(d[0], d[1], d[2])
+	if textura:
+		draw_texture(textura, esquina_de_cebolla())
 		return
 	var r := c.caja()
 	var tono: Tono = CAPAS[mini(c.capa, CAPAS.size() - 1)]
@@ -1057,5 +1132,9 @@ func _dibujar_cebolla() -> void:
 func _dibujar_peligros() -> void:
 	if partida.cebolla == null:
 		return
-	for peligro in partida.cebolla.peligros:
-		_caja(peligro, Tono.CORAZON)
+	var dibujos := dibujos_de_peligros()
+	for d in dibujos:
+		draw_texture(d.textura, d.esquina)
+	if dibujos.is_empty():
+		for peligro in partida.cebolla.peligros:
+			_caja(peligro, Tono.CORAZON)

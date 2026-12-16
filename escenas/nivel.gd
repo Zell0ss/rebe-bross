@@ -53,6 +53,11 @@ enum Tono {
 @export var migas_lado := 3.0                # px
 @export_group("Cámara")
 @export var pan_px := 6.0                    # lo que se mueve por paso al cambiar de sitio, p. ej. al cerrarse la puerta
+@export_group("Mazmorra")
+@export var caja_sobrino := Vector2(12, 22)  # px, mientras no tengan dibujo
+@export var sobrinos_x: PackedFloat32Array = [-10, 10]   # px desde el centro de la S
+@export var cosas_x_tiles: PackedFloat32Array = [-3, 3, -5, 5, -7, 7]   # dónde va cada cosa recogida, desde la S
+@export var caja_cosa := Vector2(12, 12)
 @export_group("Parpadeo")
 @export var parpadeo_pasos := 4              # pasos visible y pasos invisible
 @export_group("Consola")
@@ -83,6 +88,7 @@ var sprites: Sprites                        # los dibujos; lo que falte sale com
 var postura := Postura.new()
 var efectos: Array[Dictionary] = []         # se animan una vez: {sprite, animacion, edad} y pos, o pies y direccion
 
+var _cosas_guardadas := 0                   # las de los niveles anteriores, para la mazmorra
 var _salida: Vector2                        # dónde empezó el modo automático
 var _pasos_auto: int
 var _fotogramas: int                        # desde el último informe de fps
@@ -144,6 +150,7 @@ func cargar(mapa_ruta: String, parametros: Parametros, textos_ruta := "") -> voi
 		errores.append("no se puede leer " + RUTA_PARAMETROS)
 	else:
 		errores.append_array(parametros.errores())
+	errores.append_array(errores_de_la_cebolla(mapa, load(Partida.RUTA_CEBOLLA) as ParametrosCebolla))
 	if errores.is_empty():
 		partida = Partida.new(mapa, parametros)
 		_corazones_enteros = parametros.corazones
@@ -154,6 +161,15 @@ func cargar(mapa_ruta: String, parametros: Parametros, textos_ruta := "") -> voi
 		etiqueta.add_theme_color_override("font_color", _color(Tono.BORDE))
 	_escribir()
 	queue_redraw()
+
+
+## Los números de la cebolla solo importan si el mapa la tiene.
+func errores_de_la_cebolla(mapa: Mapa, numeros: ParametrosCebolla) -> PackedStringArray:
+	if mapa.cebolla == Mapa.NINGUNA:
+		return PackedStringArray()
+	if numeros == null:
+		return PackedStringArray(["no se puede leer " + Partida.RUTA_CEBOLLA])
+	return numeros.errores()
 
 
 ## Desde la portada: el nivel entero otra vez, con su música desde el principio.
@@ -241,7 +257,7 @@ func sonar(eventos: Array[StringName]) -> void:
 ## Esquina de arriba a la izquierda de lo que se ve, en píxeles del mapa.
 func camara() -> Vector2:
 	var tope := Vector2(partida.mapa.ancho, partida.mapa.alto) * TILE - PANTALLA
-	if partida.sala_cerrada:                # la pelea se ve entera, quieta
+	if partida.sala_cerrada and not partida.salida_abierta:   # la pelea se ve entera, quieta
 		return partida.mapa.sala().position.clamp(Vector2.ZERO, tope)
 	var centro := partida.caja().get_center() - Vector2(0, mirar_arriba_tiles * TILE)
 	return (centro - PANTALLA / 2).round().clamp(Vector2.ZERO, tope)
@@ -787,6 +803,46 @@ func _dibujar_objetos() -> void:
 		_dibujar_brote(m.brote)
 	if m.paraguas != Mapa.NINGUNA and partida.paraguas_suelo:
 		_dibujar_paraguas(m.paraguas)
+	_dibujar_mazmorra()
+
+
+## Lo recogido en los niveles 1 y 2 sale alrededor de los sobrinos.
+func ensenar_mazmorra(guardado: Guardado) -> void:
+	_cosas_guardadas = 0
+	for numero in [1, 2]:
+		_cosas_guardadas += (guardado.cogidas.get(numero, []) as Array).count(true)
+
+
+func cajas_de_sobrinos() -> Array[Rect2]:
+	var cajas: Array[Rect2] = []
+	if partida == null or partida.mapa.sobrinos == Mapa.NINGUNA:
+		return cajas
+	for x in sobrinos_x:
+		cajas.append(_apoyada_en(partida.mapa.sobrinos, x, caja_sobrino))
+	return cajas
+
+
+func cosas_de_la_mazmorra() -> Array[Rect2]:
+	var cajas: Array[Rect2] = []
+	if partida == null or partida.mapa.sobrinos == Mapa.NINGUNA:
+		return cajas
+	for i in mini(_cosas_guardadas, cosas_x_tiles.size()):
+		cajas.append(_apoyada_en(partida.mapa.sobrinos, cosas_x_tiles[i] * TILE, caja_cosa))
+	return cajas
+
+
+func _apoyada_en(celda: Vector2i, x: float, medida: Vector2) -> Rect2:
+	var pies := Vector2((celda.x + 0.5) * TILE + x, (celda.y + 1) * TILE)
+	return Rect2(pies - Vector2(medida.x / 2, medida.y), medida)
+
+
+## Sin dibujo: dos cajas con ojos, y lo recogido en cajitas.
+func _dibujar_mazmorra() -> void:
+	for r in cosas_de_la_mazmorra():
+		_caja(r, Tono.COSA)
+	for r in cajas_de_sobrinos():
+		_caja(r, Tono.JOSEM)
+		_ojo(r, -1)
 
 
 ## Sin dibujo: un sombrero rojo sobre un palo.

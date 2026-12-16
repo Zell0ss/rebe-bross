@@ -1,0 +1,12 @@
+; N3 entero. Columnas y filas de los pies, como en niveles/N3.txt. La pelea, con la orden `pelear`.
+ir 19 16        ; el croissant
+ir 34 16        ; el hojaldre
+ir 46 16        ; el donut
+ir 62 16        ; los dos croissants
+josem
+cargar d        ; el muro
+ir 72 16
+ir 78 16        ; el banco y el paraguas
+entrar          ; hasta que se cierra la puerta
+pelear
+ir 111 16       ; los sobrinos

@@ -48,6 +48,7 @@ func _contar_la_intro() -> void:
 
 func poner_nivel(cual: int) -> void:
 	if cual == numero:
+		nivel.ensenar_mazmorra(guardado)
 		return
 	numero = cual
 	var viejo := nivel
@@ -58,6 +59,7 @@ func poner_nivel(cual: int) -> void:
 	nivel.name = "Nivel"
 	add_child(nivel)
 	move_child(nivel, 0)
+	nivel.ensenar_mazmorra(guardado)
 	_escuchar()
 	portada.usar(nivel)
 

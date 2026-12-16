@@ -9,13 +9,15 @@ extends SceneTree
 ##   cargar_ya i|d          lo mismo sin las esperas: para embestir apenas se llega (R13 sobre el hojaldre)
 ##   centrar <columna>      a pasitos hasta quedar en el centro de esa columna (para caer por un hueco de un tile)
 ##   esperar <pasos>
+##   entrar                 anda hacia la derecha hasta que se cierre la puerta de la sala
 ##   pelear                 la pelea con la cebolla, de la puerta cerrada a que se rinde (ver _decidir)
 ##
 ## Letras de la grabacion: i d s c r son los botones; k es «se acabaron las frases» (Partida.callar()).
 
 const PASOS_POR_ACCION := 4
 const MAXIMO := 60000                      # estados por orden
-const X_BASE := 300.0                      # donde espera la pelea: lejos de la cebolla y de la pared
+const X_BASE := 108.0                      # donde espera la pelea, desde la puerta: lejos de la cebolla y de la pared
+const X_AROS := Vector2(24, 248)            # entre que puntos de la sala se busca donde esperar a los aros
 const DISTANCIA_ONDA := 40.0               # px que le faltan a la onda para que salte
 const DISTANCIA_RAMA := 74.0               # lo mismo para el primer salto de la rama; el segundo, SEGUNDO_SALTO pasos despues
 const SEGUNDO_SALTO := 20
@@ -83,6 +85,12 @@ func _cumplir(o: PackedStringArray) -> bool:
 			for i in int(o[1]):
 				_dar("")
 			return true
+		"entrar":
+			for i in 240:
+				if _partida.sala_cerrada:
+					return true
+				_dar("d")
+			return false
 		"pelear":
 			return _pelear()
 	return false
@@ -153,7 +161,7 @@ func _decidir(jugada: Array[String], x_aros: Dictionary) -> String:
 				if not x_aros.has(c.capa):
 					x_aros[c.capa] = _sitio_seguro_de_los_aros()
 				return _hacia(x_aros[c.capa])
-			return _hacia(X_BASE)
+			return _hacia(s.mapa.sala().position.x + X_BASE)
 	return ""
 
 
@@ -186,8 +194,9 @@ func _hacia(x: float) -> String:
 ## Donde se puede esperar quieto a que pasen los dos aros: de los sitios seguros, el mas cercano a donde se esta.
 func _sitio_seguro_de_los_aros() -> float:
 	var seguros: Array[float] = []
-	var x := 216.0
-	while x < 440.0:
+	var sala := _partida.mapa.sala().position.x
+	var x := sala + X_AROS.x
+	while x < sala + X_AROS.y:
 		var t := _partida.copia()
 		t.pos = Vector2(x, _partida.pos.y)
 		t.vel = Vector2.ZERO
@@ -202,7 +211,7 @@ func _sitio_seguro_de_los_aros() -> float:
 		if not toca:
 			seguros.append(x)
 		x += 2.0
-	var mejor := X_BASE
+	var mejor := sala + X_BASE
 	var cerca := INF
 	for sitio in seguros:
 		# solo vale si tiene margen a los dos lados

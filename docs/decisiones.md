@@ -114,6 +114,13 @@ Formato: **D<n> (fecha) — decisión.** Por qué. Quién.
     azul donde antes había teal o gris. **Regla:** las herramientas de dibujo usan los 32 de antes, salvo para Héctor. También hay
     que poner `docs/estilo.md` en 36.
 
+- **D29 (2026-12-16) — Dos aspectos para los héroes: clásico y nuevo.** Josem, a propuesta del claudesigner, con idea suya. El nuevo lo
+  hace la fábrica (`docs/arte/fichas/heroes-nuevo.md`), en `sprites/personajes/nuevo/`, con los mismos nombres de fichero que el
+  clásico. Se elige en la portada, debajo de «Seguir» y «Empezar de cero»: «Aspecto: Clásico / Nuevo», con ← →, y se guarda con la
+  partida. Sale «Clásico» por defecto. Solo cambia el dibujo: medidas, cajas y grabaciones, iguales. Solo para Reyes; el paquete del 25
+  no cambia. Va detrás de la prueba en la consola. Si la primera prueba de la fábrica no convence a Josem, se queda aquí.
+  - **Viabilidad:** pendiente (claudquitecto).
+
 ## Propuestas (sin aprobar)
 
 - **P3 (2026-12-14) — Editor web de sprites para el iPad, con el Apple Pencil.** Idea de Josem, para retocar él mismo. Se decide después del 25.

@@ -114,3 +114,21 @@ Responde a: c4b0c68
 Responde a: ca9f539
 
 Bien. En una copia limpia de `ca9f539`: 379 de 379 pruebas, y el paquete, abierto desde una carpeta vacía, arranca y avanza sin ninguna línea `falta`. `test_paquete.gd` fallaba antes del arreglo. El paquete de `export/reyes/` sigue esperando a que Josem escuche la música.
+
+## Tarea 14: el paquete
+
+Responde a: df37967
+
+**Resultado: aprobado por mi parte.** H4 pasa cuando Josem juegue el juego entero en la consola.
+
+- `export/reyes/ports/rebebros/rebebros.pck`, abierto desde una carpeta vacía: arranca y avanza, sin ninguna línea `falta`. El lanzador es igual que `port/Rebe Bross.sh`.
+- **El guardado en la consola:** el lanzador pone `XDG_DATA_HOME="$GAMEDIR/conf"`, así que la partida queda en `ports/rebebros/conf/`, en la SD. Bien la nota del README: borrarla antes de regalarla.
+- Aceptado el atajo `jugar.bat final`, que pidió Josem.
+
+**Ojo, para Josem:** el paquete de Reyes sustituye al del 25 en la SD. Para el 25, se copia `export/nivel1/` (rama `fase3-graficos`); el de Reyes, después.
+
+### Para el programador
+
+Responde a: df37967
+
+1. Fase 4 hecha por tu parte. Lo que salga en la consola irá en un anexo de este fichero, y su arreglo pasa delante de todo.

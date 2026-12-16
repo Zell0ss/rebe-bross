@@ -61,7 +61,8 @@ La cebolla de verdad (lote 1) está montada y revisada, con 338 pruebas. La mús
 Josem dio la cebolla por buena, con la frase ya arriba. El arte del nivel 2 (lote 2) está montado y revisado, con 353 pruebas.
 Josem dio el nivel 2 por bueno. Lote 3 (puertas, mazmorra, sobrinos, consola y final) montado y revisado, con 366 pruebas.
 Intro con los cuatro dibujados (lote 4) y música de Reyes (tarea 13), montadas y revisadas, con 377 pruebas. El paquete dejaba fuera el hojaldre (filtro `*hoja*`): arreglado y revisado, con 379 pruebas.
-Siguiente: **Josem** escucha la música y ve el final; cuando lo diga, **claudcoder** hace el paquete de Reyes (`export/reyes/`).
+Josem aprueba la música. Paquete de Reyes en `export/reyes/` (tarea 14), revisado: arranca desde una carpeta vacía sin que falte nada. La partida se guarda en `ports/rebebros/conf/` de la SD.
+Siguiente: **Josem** juega el juego entero en la consola (`pruebas/smoke/README.md`, «El juego entero»). Para el 25 se copia `export/nivel1/`; el de Reyes lo sustituye.
 El código de Reyes va en la rama `fase4-reyes`. El nivel del 25 se queda en `fase3-graficos`.
 
 Lo que queda de la fase 1: H3 es la consola: su prueba técnica pasa delante en cuanto llegue.

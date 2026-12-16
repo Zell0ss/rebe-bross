@@ -62,3 +62,16 @@ func test_en_el_cierre_de_brote_no_tapa_ni_al_heroe_ni_a_brote() -> void:
 	assert_false(_frase(n).intersects(brote), "Brote %s, frase %s" % [brote, _frase(n)])
 	var heroe := _apoyado(n, "rebe", n.partida.pos)
 	assert_false(_frase(n).intersects(heroe), "Rebeca %s, frase %s" % [heroe, _frase(n)])
+
+
+func test_con_el_paraguas_el_nombre_se_aparta_y_sin_el_vuelve() -> void:
+	var n := _escena("nivel1")
+	var marcador: Label = n.get_node("Marcador")
+	var sin := marcador.position.x
+	n.partida.paraguas = true
+	n._escribir()
+	var icono: Array = n.piezas_del_marcador().filter(func(p: Array) -> bool: return p[1] == "paraguas")[0]
+	assert_gt(marcador.position.x, icono[2].x + 12, "el icono mide 12")
+	n.partida.paraguas = false
+	n._escribir()
+	assert_eq(marcador.position.x, sin)

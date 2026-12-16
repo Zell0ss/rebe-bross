@@ -49,6 +49,8 @@ enum Tono {
 @export var final_espera_s := 1.0            # entre las dos líneas de la pantalla final
 @export var marcas_cielo_tiles := 4         # cada cuántos tiles hay una línea en el cielo
 @export var frase_en := Rect2(16, 18, 288, 32)   # dónde se habla: bajo el marcador, que abajo tapa a quien está de pie
+@export var nombre_x := 46.0                 # dónde empieza el nombre, tras los corazones
+@export var nombre_hueco_paraguas := 18.0    # lo que se aparta para dejar sitio a su icono
 @export_group("Bizcocho y tarta")
 @export var temblor_px := 2.0
 @export var temblor_s := 0.1
@@ -598,6 +600,7 @@ func _escribir() -> void:
 	if hablan:
 		_frase_label.text = _frases[_frase]
 		_frase_label.visible_characters = _a_la_vista
+	_marcador.position.x = nombre_x + (nombre_hueco_paraguas if partida.paraguas else 0.0)
 	_marcador.text = "Josem" if partida.heroe == Partida.Heroe.JOSEM else "Rebeca"
 	if mostrar_medidas:
 		_marcador.text += "   alto %.1f   largo %.1f" % [_alto_salto / TILE, _largo_salto / TILE]

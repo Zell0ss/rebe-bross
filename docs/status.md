@@ -54,7 +54,7 @@ Plan aprobado por Josem (D25): `docs/fase4/PLAN.md`. Cuatro hitos: la cebolla co
 H1 (la sala de la cebolla con cajas) está hecho y revisado, con 231 pruebas: el bot gana la pelea.
 H2 (el nivel 2 con cajas) está hecho y revisado, con 277 pruebas: el bot lo acaba con las tres cosas (`docs/fase4/H2-revision.md`).
 Mapa del nivel 3 («La siesta de la cebolla») y D26 (empezar de cero), aprobados por Josem. Viabilidad del N3 contestada: se monta tal cual; dos tramos no obligan a cambiar de héroe, y eso lo decide el claudesigner.
-H3 encargado al claudcoder: `docs/fase4/H3-encargo.md` (guardado, de un nivel al siguiente, el nivel 3 y el final).
+H3 encargado al claudcoder: `docs/fase4/H3-encargo.md` (guardado, de un nivel al siguiente, la intro aprobada por Josem, el nivel 3 y el final). El muro del N3 ya mide 6.
 Siguiente: **Josem** juega la sala y el nivel 2; **claudcoder** hace H3.
 El código de Reyes va en la rama `fase4-reyes`. El nivel del 25 se queda en `fase3-graficos`.
 

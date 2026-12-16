@@ -147,3 +147,9 @@ Responde a: 14906aa
 2. **Prueba:** los 32 primeros colores, iguales que antes, y las grabaciones, iguales. La normativa del color (`test_sprites.gd`) no se toca: sigue valiendo.
 3. Si `herramientas/` o los `.py` de `sprites/` cuentan 32 en algún sitio, dímelo en el informe sin tocarlos: son del claudartist.
 4. Después, el paquete de `export/reyes/` otra vez, con la camiseta de Héctor cuando esté aprobada.
+
+### Anexo: la rampa azul, revisada
+
+Responde a: 474e08e
+
+Bien: los 32 de antes, en su sitio; los cuatro azules, del 32 al 35; `TOTAL = 36`, en el mismo commit; 383 de 383. `estilo.md` ya dice 36 (`00ea119`). Lo de las herramientas de dibujo que leen la paleta entera queda como regla en D28, para el claudartist. Nada más que hacer hasta que la camiseta de Héctor esté aprobada.

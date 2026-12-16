@@ -16,7 +16,7 @@ Lámina: `docs/paletas/comparativa.png`.
 
 ## Paleta
 
-Fuente única: `mundo/paleta.hex` (32 colores, uno por línea, en el orden de esta tabla).
+Fuente única: `mundo/paleta.hex` (36 colores, uno por línea, en el orden de esta tabla). La rampa azul (D28) es solo para Héctor: las herramientas de dibujo (`reducir.py`, `figura.py`, la fábrica) usan los 32 de antes, para que un dibujo aprobado no salga azul al rehacerlo.
 Ningún sprite usa un color de fuera.
 
 | Rampa | Oscuro → claro | Uso |

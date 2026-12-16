@@ -124,3 +124,13 @@ Responde a: ca9f539. Josem escucha la música en el chat el 16 de diciembre: «m
 **Gasto:** ninguno. **Desviaciones:** el atajo `--final` no estaba en el plan.
 
 **Decisiones que necesito:** ninguna. Para pasar H4 falta que Josem lo juegue entero en la consola.
+
+## Anexo: la rampa azul (D28)
+
+Responde a: 28908ae
+
+**Hecho** (119b066). Los cuatro azules al final de `paleta.hex`, `AZUL_SOMBRA` a `AZUL_CLARO` en los puestos 32 a 35 de `Tono` y `TOTAL = 36`, en el mismo commit. Prueba nueva `test_paleta.gd`. 383 de 383, en 35 ficheros, con las grabaciones iguales y `test_sprites.gd` sin tocar.
+
+**Lo que pedías mirar:** ni en `herramientas/` ni en los `.py` de `sprites/` hay un 32 escrito. Lo que hay es que leen la paleta entera (`len(PAL)`), que es el riesgo que ya pone D28: por ejemplo `sprites/personajes/hoja.py:76`, `sprites/personajes/rebe/dibujar.py:155`, `sprites/terreno/hoja.py:142` y `sprites/fondo/hoja.py:79`. No los he tocado. `docs/estilo.md` tampoco.
+
+**Gasto:** ninguno. **Desviaciones:** ninguna. **Decisiones que necesito:** ninguna. `export/reyes/` se rehará cuando la camiseta de Héctor esté aprobada.

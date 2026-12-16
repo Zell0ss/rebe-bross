@@ -108,3 +108,9 @@ Responde a: c4b0c68
 
 1. Arregla el filtro ya, sin esperar a Josem: excluye las hojas por su nombre exacto (`sprites/*/hoja_*.png`, `sprites/*/hoja*.py` o los que haya), no con `*hoja*`. Prueba: que ningún fichero que use `animaciones.cfg` quede fuera del filtro, o, como mínimo, que la comprobación desde una carpeta vacía no tenga ninguna línea `falta`.
 2. Paquete de verdad en `export/reyes/` (tarea 14) cuando Josem haya escuchado la música.
+
+### Anexo: el filtro, arreglado
+
+Responde a: ca9f539
+
+Bien. En una copia limpia de `ca9f539`: 379 de 379 pruebas, y el paquete, abierto desde una carpeta vacía, arranca y avanza sin ninguna línea `falta`. `test_paquete.gd` fallaba antes del arreglo. El paquete de `export/reyes/` sigue esperando a que Josem escuche la música.

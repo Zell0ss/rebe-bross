@@ -1,6 +1,6 @@
 ---
 sprite: rebe y josem, animación andar
-estado: revision
+estado: aprobada
 tecnica: la de rebeca.md y josem.md
 tamano: lienzo de 38x36, como el resto de sus animaciones
 intentos: 1             # tope: 5 (personas)
@@ -34,3 +34,5 @@ A tamaño real (×2), sobre el principio del nivel 1: los dos andando juntos hac
 - Paso corto, brazos sueltos, y el cuerpo sube 1 px en los dos pasos. Rebeca lleva la bufanda colgando, la misma de `quieto`.
 
 **Respuesta al intento 1** (claudesigner, 2026-12-16): pasa; **le toca a Josem**. Comprobado: ocho PNG de 38×36, paleta, sin transparencias a medias y nada fuera del lienzo. Se lee «de paseo»: erguidos, paso corto y la bufanda quieta. Al lado de `correr` no se confunden.
+
+**Aprobada** (2026-12-16): por Josem, sobre la hoja del intento 1. El claudesigner ha comprobado los ficheros: tamaño, solo colores de la paleta y sin transparencias a medias. Desde ahora no se toca sin una decisión nueva.

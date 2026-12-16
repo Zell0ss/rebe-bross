@@ -36,4 +36,4 @@ Responde a: 73e7312
 
 ## Anexo: sin nombres
 
-Josem, 2026-12-16: después de los sobrinos sale solo «FIN», sin nombres. Es como está ya; no hay nada que cambiar.
+Josem, 2026-12-16: después de los sobrinos, sin nombres. Sale «FIN» y, debajo, «...¡nos vemos en Arias Bros!» (28 letras): una segunda línea `final:` en `niveles/cebolla-textos.txt`, que la pone el claudesigner. Cuando la ponga, la prueba `test_nivel3.gd` (línea 48, no normativa) tiene que esperar las dos líneas; la cambia el programador.

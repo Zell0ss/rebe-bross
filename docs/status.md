@@ -58,7 +58,8 @@ H3 encargado al claudcoder: `docs/fase4/H3-encargo.md` (guardado, de un nivel al
 H3 (guardado, intro, nivel 3 y final, con cajas) está hecho y revisado, con 325 pruebas: el juego se juega de principio a fin (`docs/fase4/H3-revision.md`).
 Josem lo ha jugado entero en el PC y abre H4 (2026-12-16). Encargo: `docs/fase4/H4-encargo.md`. Todo el arte de Reyes está aprobado, salvo los sobrinos.
 La cebolla de verdad (lote 1) está montada y revisada, con 338 pruebas. La música que pesaba 30 MB se reduce con Godot (D27).
-Siguiente: **Josem** ve la cebolla en el PC (`jugar.bat cebolla`); después, el lote 2.
+Josem dio la cebolla por buena, con la frase ya arriba. El arte del nivel 2 (lote 2) está montado y revisado, con 353 pruebas.
+Siguiente: **Josem** juega el nivel 2 (`jugar.bat 2`); después, el lote 3 (puertas, mazmorra, consola, héroes sentados).
 El código de Reyes va en la rama `fase4-reyes`. El nivel del 25 se queda en `fase3-graficos`.
 
 Lo que queda de la fase 1: H3 es la consola: su prueba técnica pasa delante en cuanto llegue.

@@ -45,3 +45,20 @@ Responde a: 132a187 (anexo)
 Responde a: d13744d
 
 Bien: la posición está en un solo sitio (`frase_en`, en `escenas/nivel.gd`) y la prueba nueva fallaba antes. Pasan las 341 pruebas en el árbol de trabajo, y `nucleo/` no se ha tocado. Falta que Josem vuelva a mirar la sala; el lote 2 espera a eso.
+
+## Lote 2: el arte del nivel 2
+
+Responde a: f67e2d5
+
+**Resultado: aprobado por mi parte, sin nada que corregir.** Falta que Josem juegue el nivel 2.
+
+En una copia limpia de `f67e2d5`: 353 de 353 pruebas, en 31 ficheros. Las cuatro grabaciones salen iguales. `nucleo/` no se ha tocado: todo va en `escenas/nivel.gd` y `mundo/animaciones.cfg`. La parada del lote 1 la levantó Josem en tu ventana, y está apuntada en el informe con commit: vale.
+
+Aceptada la desviación (las dos pruebas del icono del paraguas). Los dos fallos arreglados de paso, bien.
+
+### Para el programador
+
+Responde a: f67e2d5
+
+1. Lote 2 bien. Lo que diga Josem al jugarlo irá en un anexo.
+2. Sigue con el lote 3 cuando Josem dé el nivel 2 por bueno, en tu ventana o en la mía.

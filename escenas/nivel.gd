@@ -48,6 +48,7 @@ enum Tono {
 @export var mirar_arriba_tiles := 2          # la cámara apunta más arriba que el héroe
 @export var final_espera_s := 1.0            # entre las dos líneas de la pantalla final
 @export var marcas_cielo_tiles := 4         # cada cuántos tiles hay una línea en el cielo
+@export var frase_en := Rect2(16, 18, 288, 32)   # dónde se habla: bajo el marcador, que abajo tapa a quien está de pie
 @export_group("Bizcocho y tarta")
 @export var temblor_px := 2.0
 @export var temblor_s := 0.1
@@ -136,6 +137,8 @@ func _ready() -> void:
 	automatico = "--auto" in OS.get_cmdline_user_args()
 	_cargar_sonidos()
 	_cargar_dibujos()
+	_frase_label.position = frase_en.position
+	_frase_label.size = frase_en.size
 	_frase_label.visible_characters_behavior = TextServer.VC_CHARS_AFTER_SHAPING   # las letras no se mueven
 	musica = voz_en_bucle(ruta_musica, musica_db)
 	add_child(musica)

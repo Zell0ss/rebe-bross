@@ -1,6 +1,6 @@
 ---
 sprite: rebe y josem, animación sentado
-estado: revision
+estado: aprobada
 tecnica: la de rebeca.md y josem.md
 tamano: lienzo de 38x36, como el resto de sus animaciones
 intentos: 1             # tope: 5 (personas)
@@ -36,3 +36,5 @@ A tamaño real (×2), en la mazmorra: los cuatro sentados en fila, los héroes a
 
 **Respuesta al intento 1** (claudesigner, 2026-12-16): pasa; **le toca a Josem**. Comprobado: 38×36, paleta y sin transparencias a medias, en sus carpetas. Se reconocen al momento y se les ve contentos; la respiración se nota sin moverse del sitio.
 - **Una cosa a mirar con los sobrinos de verdad:** sentados, los héroes miden unos 28 px, y los sobrinos de la prueba de la fábrica, 28 (A) y 25 (B). Puede que el mayor quede tan alto como los adultos. Se decide al ver los cuatro juntos con la entrega de la fábrica.
+
+**Aprobada** (2026-12-16): por Josem, sobre la hoja del intento 1. El claudesigner ha comprobado los ficheros: tamaño, solo colores de la paleta y sin transparencias a medias. Las alturas junto a los sobrinos se miran con la entrega de la fábrica.

@@ -138,7 +138,28 @@ def paraguas_roto():
     return mezcla((0, 1.0, tono(700, 250, 0.16, (1.0, 0.0, 0.3))), (0, 0.4, ruido(0.12, 0.6, azar, 2.0)))
 
 
+def donut():
+    """Un boing blando: se hunde y devuelve."""
+    return mezcla((0, 1.0, tono(420, 210, 0.08, (1.0, 0.25))), (0.07, 0.9, tono(230, 560, 0.16, (1.0, 0.2))))
+
+
+def hojaldre_tiembla():
+    """Cuatro crujidos secos y bajos de volumen que se aprietan: avisa."""
+    azar = random.Random(11)
+    return mezcla(*[(t, 0.55 + 0.15 * i, ruido(0.025, 0.25, azar, 3.0)) for i, t in enumerate((0, 0.12, 0.21, 0.28))])
+
+
+def hojaldre_cae():
+    """Se rompe en láminas: un crujido y migas cada vez más graves."""
+    azar = random.Random(12)
+    migas = [(0.04 + 0.05 * i, 0.6 - 0.1 * i, ruido(0.05, 0.5 + 0.08 * i, azar)) for i in range(5)]
+    return mezcla((0, 1.0, ruido(0.07, 0.2, azar, 3.0)), *migas)
+
+
 SONIDOS = {
+    "donut": donut,
+    "hojaldre_tiembla": hojaldre_tiembla,
+    "hojaldre_cae": hojaldre_cae,
     "salto": salto,
     "salto_doble": lambda: salto(1.5),
     "carga": carga,

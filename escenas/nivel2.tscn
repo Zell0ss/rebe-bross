@@ -9,6 +9,7 @@ ruta_textos = "res://niveles/N2-textos.txt"
 mostrar_medidas = false
 permitir_reiniciar = false
 nombres_cosas = Array[String](["zapatilla", "medalla", "botella"])
+ruta_musica = "res://musica/childrens-march.ogg"
 marcas_cielo_tiles = 0
 
 [node name="Marcador" type="Label" parent="."]

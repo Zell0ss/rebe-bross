@@ -14,9 +14,8 @@ const SONIDOS: Array[StringName] = [
 	&"salto", &"salto_doble", &"carga", &"bizcocho", &"cambio_rebeca", &"cambio_josem", &"golpe", &"croissant",
 	&"caramelo", &"banco", &"cosa", &"brote", &"tarta_cae", &"empuje",
 	&"aviso", &"ataque", &"capa", &"paraguas", &"paraguas_roto",
+	&"donut", &"hojaldre_tiembla", &"hojaldre_cae",
 ]
-## Qué evento suena con qué sonido, para los que no tienen el suyo (el arte y el sonido del nivel 2 llegan en H4).
-const SUENA_COMO := {&"donut": &"croissant", &"hojaldre_cae": &"tarta_cae", &"hojaldre_tiembla": &"bizcocho"}
 const PANTALLA := Vector2(320, 240)
 const TILE := Mapa.TILE
 const ERRORES_A_LA_VISTA := 6
@@ -94,6 +93,8 @@ enum Tono {
 @export var semilla_voz := 20261214
 @export_group("Música")
 @export_file("*.ogg") var ruta_musica := ""   # vacío: sin música
+@export_file("*.ogg") var ruta_musica_pelea := ""   # con la sala cerrada; vacío: sigue la del nivel
+@export_file("*.ogg", "*.wav") var ruta_musica_final := ""   # con la salida abierta y hasta «FIN»; vacío: sigue la del nivel
 @export var musica_db := -10.0               # por debajo de los efectos
 @export var musica_pausa_db := -20.0
 
@@ -108,6 +109,7 @@ var sprites: Sprites                        # los dibujos; lo que falte sale com
 var postura := Postura.new()
 var efectos: Array[Dictionary] = []         # se animan una vez: {sprite, animacion, edad} y pos, o pies y direccion
 
+var _ruta_sonando: String                   # la canción que tiene puesta el reproductor
 var _cosas_guardadas: Array[String] = []    # las de los niveles anteriores, para la mazmorra
 var _pasos_escena: int                      # los que lleva SENTADOS o CONSOLA
 var _sala_cerrandose := -1                  # pasos desde que bajó la reja; -1, abierta
@@ -161,6 +163,7 @@ func _ready() -> void:
 	_frase_label.size = frase_en.size
 	_frase_label.visible_characters_behavior = TextServer.VC_CHARS_AFTER_SHAPING   # las letras no se mueven
 	musica = voz_en_bucle(ruta_musica, musica_db)
+	_ruta_sonando = ruta_musica
 	add_child(musica)
 	cargar(ruta_mapa, load(RUTA_PARAMETROS) as Parametros, ruta_textos)
 
@@ -227,16 +230,37 @@ static func voz_en_bucle(ruta: String, volumen_db: float) -> AudioStreamPlayer:
 	var voz := AudioStreamPlayer.new()
 	voz.volume_db = volumen_db
 	if not ruta.is_empty() and ResourceLoader.exists(ruta):
-		var cancion := load(ruta) as AudioStreamOggVorbis
-		cancion.loop = true
-		voz.stream = cancion
+		voz.stream = _cancion_en_bucle(ruta)
 	return voz
 
 
-## No se reinicia al perder los corazones; baja en pausa y se calla en el «Continuará...».
+## Un OGG se pone en bucle aquí; un WAV lo trae de su importación.
+static func _cancion_en_bucle(ruta: String) -> AudioStream:
+	var cancion := load(ruta) as AudioStream
+	if cancion is AudioStreamOggVorbis:
+		cancion.loop = true
+	return cancion
+
+
+## La de la pelea con la puerta cerrada, la del final desde que se abre la salida y, si no, la del nivel.
+func musica_que_toca() -> String:
+	if partida and partida.salida_abierta and not ruta_musica_final.is_empty():
+		return ruta_musica_final
+	if partida and partida.sala_cerrada and not partida.salida_abierta and not ruta_musica_pelea.is_empty():
+		return ruta_musica_pelea
+	return ruta_musica
+
+
+## No se reinicia al perder los corazones; baja en pausa y se calla en la pantalla final, salvo la del final del juego.
 func _sonar_musica() -> void:
 	musica.volume_db = musica_pausa_db if _pausado else musica_db
-	if partida == null or _cierre == Cierre.PANTALLA:
+	var toca := musica_que_toca()
+	if toca != _ruta_sonando and ResourceLoader.exists(toca):
+		musica.stop()
+		musica.stream = _cancion_en_bucle(toca)
+		_ruta_sonando = toca
+	var es_la_del_final := not ruta_musica_final.is_empty() and _ruta_sonando == ruta_musica_final
+	if partida == null or (_cierre == Cierre.PANTALLA and not es_la_del_final):
 		musica.stop()
 	elif not musica.playing and musica.stream and not automatico:   # sola, no la oye nadie
 		musica.play()
@@ -278,8 +302,6 @@ func sonar(eventos: Array[StringName]) -> void:
 			continue                        # su voz suena mientras escribe
 		if voces.has(evento):
 			voces[evento].play()
-		elif SUENA_COMO.has(evento) and voces.has(SUENA_COMO[evento]):
-			voces[SUENA_COMO[evento]].play()
 
 
 ## Esquina de arriba a la izquierda de lo que se ve, en píxeles del mapa.

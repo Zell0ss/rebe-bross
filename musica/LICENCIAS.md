@@ -24,4 +24,4 @@ Elegidas por Josem el 2026-12-16 (`docs/diseno/sonidos.md`). Las tres son **CC0*
 | `E-omg-the-big-bad.ogg` | OMG the big bad has awakened | Fupi | https://opengameart.org/content/omg-the-big-bad-has-awakened | La pelea de la cebolla |
 | `F-apple-cider-loop.wav` | Apple Cider Juiced!, la versión en bucle de «Apple Cider» | Zane Little Music | https://opengameart.org/content/apple-cider-juiced | La mazmorra y el final |
 
-`F-apple-cider-loop.wav` pesa 30 MB y su autor no lo da en OGG: está en el disco y **no en git**. Hay que comprimirlo antes de montarlo.
+`F-apple-cider-loop.wav` pesa 30 MB y su autor no lo da en OGG: la original está en el disco y **no en git**. La que usa el juego es `musica/apple-cider.wav` (mono, 22 050 Hz, 16 bits, 3,8 MB), hecha con `herramientas/reducir_musica.gd` (D27).

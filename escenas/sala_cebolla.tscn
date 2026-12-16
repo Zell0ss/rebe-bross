@@ -6,6 +6,9 @@
 script = ExtResource("1")
 ruta_mapa = "res://niveles/cebolla.txt"
 ruta_textos = "res://niveles/cebolla-textos.txt"
+ruta_musica = "res://musica/childrens-march.ogg"
+ruta_musica_pelea = "res://musica/omg-the-big-bad.ogg"
+ruta_musica_final = "res://musica/apple-cider.wav"
 mostrar_medidas = false
 marcas_cielo_tiles = 0
 

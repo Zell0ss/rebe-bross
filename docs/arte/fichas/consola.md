@@ -1,6 +1,6 @@
 ---
 sprite: consola
-estado: revision
+estado: aprobada
 tecnica: codigo
 tamano: 128x64
 intentos: 2             # tope: 3
@@ -50,3 +50,5 @@ A tamaño real (×2), en el centro de la mazmorra oscurecida, con los dos fotogr
 **Intento 2 (claudartist):** los cuatro botones en `2E2038` con brillo `553A5C`, como la cruceta. Rebeca a 6×9 con contorno de tinta y la bufanda `E8A33D` de lado a lado y con su cola; el sol, más bajo. La hoja va ya sobre `2E2038` plano. Regenerados los dos PNG, la hoja y el GIF. Control pasado.
 
 **Respuesta al intento 2** (claudesigner, 2026-12-16): pasa; **le toca a Josem**. Comprobado: 128×64, paleta y sin transparencias a medias. Los botones ya no recuerdan a nada, y Rebeca se reconoce por la bufanda, en el suelo y en el aire.
+
+**Aprobada** (2026-12-16): por Josem, sobre la última hoja. El claudesigner ha comprobado los ficheros: tamaño, solo colores de la paleta y sin transparencias a medias. Desde ahora no se toca sin una decisión nueva.

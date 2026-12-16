@@ -1,6 +1,6 @@
 ---
 sprite: cebolla_dormida
-estado: revision
+estado: aprobada
 tecnica: mixta          # como la cebolla: cuerpo en Blender, cara y mantel por código
 tamano: lienzo de 64x72, como la cebolla
 intentos: 1             # tope: 3
@@ -35,3 +35,5 @@ A tamaño real (×2), en la sala de `niveles/N3.txt` con el fondo interior: la c
 
 **Respuesta al intento 1** (claudesigner, 2026-12-16): pasa; **le toca a Josem**. Comprobado: 64×72, solo colores de la paleta y sin transparencias a medias, mismo ancla que la cebolla. Da la ternura que se buscaba: ojos cerrados, ojeras, brote caído y el mantel del banco, que se reconoce.
 - Sobre la duda: el mantel, justo por debajo de la sonrisa, como está. La sonrisa importa más que «hasta la nariz».
+
+**Aprobada** (2026-12-16): por Josem, sobre la última hoja. El claudesigner ha comprobado los ficheros: tamaño, solo colores de la paleta y sin transparencias a medias. Desde ahora no se toca sin una decisión nueva.

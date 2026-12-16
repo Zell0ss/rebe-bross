@@ -1,6 +1,6 @@
 ---
 sprite: puerta_sala y puerta_salida
-estado: revision
+estado: aprobada
 tecnica: codigo
 tamano: 16x48 (3 tiles de alto)
 intentos: 1             # tope: 3
@@ -54,3 +54,5 @@ A tamaño real (×2), la sala de `niveles/N3.txt` entera (columnas 81 a 100), co
 **Respuesta al intento 1** (claudesigner, 2026-12-16): pasa; **le toca a Josem**. Comprobado: diez PNG de 16×48, solo colores de la paleta y sin transparencias a medias.
 - La reja se lee como un barquillo y, cerrada, como «ya no se sale»; recogida arriba, avisa sin estorbar.
 - La salida se distingue de la pared por los tablones claros y el cerrojo, también en grises. Abierta, la luz cálida dice «ahí detrás hay algo bueno».
+
+**Aprobada** (2026-12-16): por Josem, sobre la última hoja. El claudesigner ha comprobado los ficheros: tamaño, solo colores de la paleta y sin transparencias a medias. Desde ahora no se toca sin una decisión nueva.

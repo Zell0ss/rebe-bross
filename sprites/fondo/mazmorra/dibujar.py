@@ -34,13 +34,17 @@ def interior():
     d.rectangle((fx-4,fy+13,fx+5,fy+15),fill=c('2E2038'))
     return im
 def cojin(base,sombra,inclina):
-    im=Image.new('RGBA',(32,16),(0,0,0,0));p=im.load()
+    """24x16, de sofá: lados metidos hacia dentro y las cuatro esquinas en pico, con el hundido y el botón en el centro."""
+    im=Image.new('RGBA',(24,16),(0,0,0,0));p=im.load()
     for y in range(16):
-        for x in range(32):
-            u=(x-15.5)/15;top=4+inclina*u;v=(y-(top+15)/2)/((15-top)/2+.2)
-            if abs(u)**3.2+abs(v)**2.4<=1:p[x,y]=c(sombra if v>.3 or u>.78 else base)
-    for i,j in((15,8),(16,8),(15,9),(16,9)):p[i,j+round(inclina*.3)]=c('FFF4DC')
-    for i,j in((12,7),(19,7),(12,11),(19,11)):p[i,j]=c(sombra)
+        for x in range(24):
+            u=(x-11.5)/11.6;v=(y-8-inclina*u*.5)/7.9
+            if abs(u)<=1-.16*(1-min(1,v*v)) and abs(v)<=1-.2*(1-min(1,u*u)):
+                p[x,y]=c(sombra if v>.42 or u>.72 else base)
+    cy=8
+    for i,j in((8,cy-3),(9,cy-2),(15,cy-3),(14,cy-2),(8,cy+3),(9,cy+2),(15,cy+3),(14,cy+2)):p[i,j]=c(sombra)   # los pliegues hacia el botón
+    for i,j in((10,cy-1),(13,cy-1),(10,cy+1),(13,cy+1),(11,cy+1),(12,cy+1)):p[i,j]=c(sombra)
+    for i,j in((11,cy-1),(12,cy-1),(11,cy),(12,cy)):p[i,j]=c('FFF4DC')
     return perfilar(np.asarray(im).copy(),'dentro')
 V=dict(K='2B1408',w='FFF4DC',b='DDB98A',m='C97A28',g='7DB8A8',e='EE8A6A')
 def mapa(filas):
@@ -79,7 +83,7 @@ ENVOLTORIO='''..K..........K..
 ..K..........K..'''
 def todos():
     d={'interior':interior()}
-    for i,(a,b,k) in enumerate((('CF5240','9C2F2A',0),('3C8582','23585C',1.6),('8C9A3E','5C6B2A',-1.6)),1):d[f'cojin_{i}']=cojin(a,b,k)
+    for i,(a,b,k) in enumerate((('CF5240','9C2F2A',0),('3C8582','23585C',.8),('8C9A3E','5C6B2A',-.8)),1):d[f'cojin_{i}']=cojin(a,b,k)
     for i,m in enumerate((PLATO,VASO,ENVOLTORIO),1):d[f'merienda_{i}']=mapa(m)
     return d
 def hacer():
@@ -102,7 +106,7 @@ def hoja():
     S=12*N;h=Image.new('RGB',(1320,2400),C('B893A4'));d=ImageDraw.Draw(h);f=ImageFont.truetype('arial.ttf',17)
     def pon(im,x,y,k=2):
         b=im.resize((im.width*k,im.height*k),0);h.paste(b,(x,y),b if b.mode=='RGBA' else None);return y+b.height
-    d.text((20,10),'Mazmorra, intento 1. A tamaño real (x2) salvo donde se dice. Color a la izquierda, grises a la derecha',font=f,fill=INK)
+    d.text((20,10),'Mazmorra, intento 2. A tamaño real (x2) salvo donde se dice. Color a la izquierda, grises a la derecha',font=f,fill=INK)
     y=40
     def par(t,im):
         nonlocal y

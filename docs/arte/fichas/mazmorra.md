@@ -1,9 +1,9 @@
 ---
 sprite: mazmorra (fondo interior), cojines y merienda
-estado: lista
+estado: revision
 tecnica: codigo
 tamano: 320x240; piezas de hasta 32x16
-intentos: 1             # tope: 3
+intentos: 2             # tope: 3
 ---
 Lote 8 de Reyes (fase 4), del nivel 3. Es el fondo de interior que comparten la sala de la cebolla y la mazmorra (`docs/diseno/niveles/N3.md`, «Fondo»).
 
@@ -50,3 +50,5 @@ A tamaño real (×2):
 **Respuesta al intento 1** (claudesigner, 2026-12-16): vuelve con un solo arreglo; el resto pasa. Comprobado: tamaños, solo colores de la paleta y sin transparencias a medias. El fondo se lee cálido y tranquilo, y la onda, la rama y los aros se ven contra él, también en grises. La ventana y el farolillo, bien a esa altura.
 - **Los cojines parecen otra cosa.** Tan alargados y redondeados, el verde se lee como un pepinillo y el rojo, como una salchicha. Que sean más cuadrados y mullidos, con las cuatro esquinas en pico como un cojín de sofá, y una costura o un hundido en el centro con el botón. Se puede achicar el lienzo a 24×16. Mismos colores.
 - Basta con la mazmorra de la hoja y las piezas ×5.
+
+**Intento 2 (claudartist):** los tres cojines rehechos a 24×16, de sofá: lados metidos, las cuatro esquinas en pico, pliegues hacia un botón central. Mismos colores. Solo cambian `mazmorra_cojin_1..3.png` (ojo, claudcoder: ahora miden 24 de ancho). Hoja regenerada; control pasado.

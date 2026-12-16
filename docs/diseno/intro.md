@@ -1,0 +1,33 @@
+# La intro
+
+Estado: **propuesta del claudesigner, 2026-12-16,** sobre una idea de Josem. Falta su «sí» y la viabilidad.
+
+## Intención
+Contar en diez segundos, sin leer nada, por qué Rebeca y Josem echan a correr: los sobrinos se les escapan. Es la pregunta que cierra el final, cuando los encuentran en la mazmorra. Los niños la entienden sin texto.
+
+## Cuándo sale
+- Al elegir «Empezar» o «Empezar de cero» en la portada (D26), antes del nivel 1. Con «Seguir», no.
+- Se salta con A o Start.
+- No se juega: los cuatro se mueven solos. Dura unos 10 segundos.
+
+## La escena
+Sobre el principio del nivel 1, con el fondo y el suelo de siempre y sin el marcador. La cámara no se mueve.
+
+1. Rebeca y Josem entran por la derecha **andando tranquilos hacia la izquierda**, uno junto al otro. Detrás de ellos, a unos pasos, los dos sobrinos, también andando.
+2. Los sobrinos se paran, se miran (se giran el uno hacia el otro) y **se piran corriendo hacia la derecha**, hasta salir de la pantalla.
+3. Rebeca y Josem dan dos pasos más, se paran y se dan la vuelta.
+4. **Dos saltitos de susto** cada uno, a destiempo.
+5. **Salen corriendo tras ellos hacia la derecha,** cada vez más deprisa, y la pantalla funde a negro. Empieza el nivel 1.
+
+Sin textos ni bocadillos. Si al verla hace falta algo, como mucho un «¡¡Eh!!» en el paso 4.
+
+## Lo que pide
+| Quién | Qué | De dónde |
+|---|---|---|
+| Rebeca y Josem | `andar` (nueva, 4 fotogramas); `quieto`, `salto` y `correr` (ya están) | Claudartist, ficha nueva |
+| Sobrinos | `andar` y `correr` de pie | Fábrica: `correr` ya está en la prueba; `andar` sale del mismo muñeco. Se suma a `sobrinos.md` |
+| Claudcoder | Una escena guionizada: posiciones y tiempos en datos, sin física | Encargo del claudquitecto |
+
+Todos los sprites miran a la derecha; andando a la izquierda, el juego los voltea.
+
+**Barato si falta tiempo:** sin `andar` nueva, con `correr` a la mitad de velocidad y moviéndose despacio.

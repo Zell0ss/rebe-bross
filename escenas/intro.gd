@@ -5,7 +5,7 @@ const Nivel := preload("res://escenas/nivel.gd")
 const TILE := Mapa.TILE
 const PANTALLA := Vector2(320, 240)
 const QUIENES: Array[String] = ["rebeca", "josem", "sobrino1", "sobrino2"]
-const SPRITES := {"rebeca": "rebe", "josem": "josem"}          # el resto, con cajas
+const SPRITES := {"rebeca": "rebe", "josem": "josem", "sobrino1": "sobrinoa", "sobrino2": "sobrinob"}
 const ACCIONES_QUE_SALTAN: Array[String] = ["carga", "pausa"]
 
 @export_file("*.cfg") var ruta_guion := "res://mundo/intro.cfg"
@@ -109,18 +109,24 @@ func _draw() -> void:
 		draw_rect(Rect2(Vector2.ZERO, PANTALLA), Color(0, 0, 0, clampf((segundo - fundido) / (duracion - fundido), 0, 1)))
 
 
+## Sprite, animación y fotograma con que sale alguien.
+func dibujo_de(quien: String, animacion: String) -> Array:
+	var sprites: Sprites = _nivel.sprites
+	var nombre: String = SPRITES[quien]
+	var pasos := _pasos
+	if not sprites.tiene(nombre, animacion):
+		if animacion == "andar":             # sin dibujo de andar, correr a la mitad
+			pasos /= 2
+		animacion = "correr" if animacion == "andar" else "quieto"
+	return [nombre, animacion, sprites.fotograma(nombre, animacion, pasos)]
+
+
 func _dibujar(quien: String, e: Dictionary) -> void:
 	var pies := Vector2(e.x, e.y).round()
 	var sprites: Sprites = _nivel.sprites
 	if SPRITES.has(quien):
-		var nombre: String = SPRITES[quien]
-		var animacion: String = e.animacion
-		var pasos := _pasos
-		if not sprites.tiene(nombre, animacion):
-			if animacion == "andar":         # sin dibujo de andar, correr a la mitad
-				pasos /= 2
-			animacion = "correr" if animacion == "andar" else "quieto"
-		var textura := sprites.textura(nombre, animacion, sprites.fotograma(nombre, animacion, pasos))
+		var dibujo := dibujo_de(quien, e.animacion)
+		var textura := sprites.textura(dibujo[0], dibujo[1], dibujo[2])
 		if textura:
 			var medida := textura.get_size()
 			var esquina := Nivel.esquina_apoyada(medida, pies)

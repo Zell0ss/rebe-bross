@@ -141,3 +141,14 @@ func test_seguir_no_la_ensena() -> void:
 	_pulsa("carga")
 	assert_false(juego.intro.visible)
 	assert_true(juego.nivel.visible)
+
+
+func test_los_cuatro_salen_con_su_dibujo() -> void:
+	_abre()
+	_pulsa("saltar")
+	var esperado := {"rebeca": "rebe", "josem": "josem", "sobrino1": "sobrinoa", "sobrino2": "sobrinob"}
+	for quien in QUIENES:
+		for paso in juego.intro.guion[quien]:
+			var dibujo: Array = juego.intro.dibujo_de(quien, paso[2])
+			assert_eq(dibujo.slice(0, 2), [esperado[quien], paso[2]], "%s %s" % [quien, paso[2]])
+			assert_not_null(juego.nivel.sprites.textura(dibujo[0], dibujo[1], dibujo[2]))

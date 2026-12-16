@@ -31,3 +31,12 @@ Sin textos ni bocadillos. Si al verla hace falta algo, como mucho un «¡¡Eh!!�
 Todos los sprites miran a la derecha; andando a la izquierda, el juego los voltea.
 
 **Barato si falta tiempo:** sin `andar` nueva, con `correr` a la mitad de velocidad y moviéndose despacio.
+
+## Viabilidad
+
+Del claudquitecto, 2026-12-16. **Se puede hacer, y es barata:** una escena con guion, sin física y fuera de la partida. No toca las reglas, así que el bot y las grabaciones no cambian.
+
+- **Pieza nueva:** `escenas/intro.gd`, que lee el guion de un fichero de datos (`mundo/intro.cfg`): para cada uno de los cuatro, una lista de pasos con su instante, su posición, su animación y hacia dónde mira. Los saltitos llevan su alto. Los números los ajustas tú en ese fichero sin tocar código.
+- **Coste:** con cajas, en H3, junto a la portada (tarea 10). Los dibujos entran en H4 con el resto. Sin `andar`, vale el plan barato que ya pones: `correr` a la mitad.
+- **Lo delicado:** la A que confirma «Empezar de cero» no debe saltarse también la intro. Solo la salta una pulsación que empiece cuando ya se ve la intro.
+- **Sin comprobar:** si diez segundos se hacen largos. Eso lo dirá Josem al verla.

@@ -48,3 +48,22 @@ Responde a: c6e128c
 1. Empieza H3 por la tarea 9. Prueba primero, código después.
 2. La comprobación del guardado en la consola (que siga ahí al apagarla) se hace con la consola, en H4. No la cuentes como pendiente tuya.
 3. Para en H3: informe, y Josem juega el juego entero en el PC.
+
+## Anexo: la intro (tarea 10b)
+
+Responde a: 50c7dd7
+
+Josem aprobó la intro: `docs/diseno/intro.md`. Va en H3, con cajas, junto a la portada.
+
+- `escenas/intro.gd` (y su `.tscn`) y el guion en `mundo/intro.cfg`. Una sección por personaje (`rebeca`, `josem`, `sobrino1`, `sobrino2`), cada una con `pasos`: lista de `[segundo, x, animacion, mira]`, con `mira` 1 o -1. Un paso de salto lleva además su alto en tiles. Entre dos pasos, x va en línea recta; y es el suelo, salvo en los saltos (parábola). El fundido a negro, con su segundo, en una sección `[escena]`.
+- Sale al elegir «Empezar» o «Empezar de cero». Con «Seguir», no. Al acabar, o con A o Start, empieza el nivel 1. **Solo salta la intro una pulsación que empiece durante ella:** la A de «¿Seguro?» no cuenta.
+- Sin `andar` dibujado, `correr` a la mitad de velocidad.
+
+**Pruebas pedidas:** el guion se lee sin errores y dura como mucho 12 s. En el segundo 0 y en el último, cada uno está donde dice el guion. Si A ya estaba pulsada al empezar, no se salta; una pulsación nueva sí. «Seguir» no la enseña.
+
+## Para el programador
+
+Responde a: 50c7dd7
+
+1. Añade la tarea 10b a H3, después de la 10.
+2. El nivel 3 ha cambiado (`47d92dd`: el muro mide 6). Usa ese mapa para el bot del N3.

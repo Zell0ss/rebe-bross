@@ -215,6 +215,8 @@ Necesita `niveles/N2.txt` del claudesigner, con las letras de este plan.
 
 Necesita `niveles/N3.txt` del claudesigner: el camino hasta la sala, la sala con estas medidas y la mazmorra.
 
+**Encargo con los detalles (guardado, portada según D26, mazmorra):** `docs/fase4/H3-encargo.md`.
+
 ### Tarea 9: el guardado
 
 - [ ] Al acabar cada nivel se guardan el último nivel acabado y las cosas recogidas de cada uno. La ruta la recibe quien guarda; en el juego, `user://partida.cfg`.

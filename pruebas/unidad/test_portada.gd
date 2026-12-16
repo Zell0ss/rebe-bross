@@ -1,16 +1,21 @@
 extends GutTest
 ## La portada, el paso al nivel y la música.
 
+const RUTA := "user://prueba_portada.cfg"       # nunca la partida de verdad
+
 var juego: Node2D
 
 
 func before_each() -> void:
+	Guardado.borrar(RUTA)
 	juego = load("res://escenas/juego.tscn").instantiate()
+	juego.ruta_guardado = RUTA
 
 
 func after_each() -> void:
-	Input.action_release("saltar")
-	Input.action_release("pausa")
+	Guardado.borrar(RUTA)
+	for accion in ["saltar", "pausa", "carga", "izquierda", "derecha"]:
+		Input.action_release(accion)
 
 
 func _abre(automatico := false) -> void:
@@ -96,23 +101,180 @@ func test_la_musica_baja_en_pausa_y_se_calla_en_la_pantalla_final() -> void:
 	assert_false(juego.nivel.musica.playing)
 
 
-func test_despues_del_final_se_vuelve_a_la_portada() -> void:
-	_abre()
-	_pulsa_b()
+func _pulsa(accion: String) -> void:
+	Input.action_press(accion)
+	_pasos(1)
+	Input.action_release(accion)
+	_pasos(1)
+
+
+func _guardado_con(acabado: int) -> void:
+	var g := Guardado.new()
+	for nivel in range(1, acabado + 1):
+		var cosas: Array[bool] = [true, false, false]
+		g.apuntar(nivel, cosas)
+	g.escribir(RUTA)
+
+
+## Acaba el nivel en curso por las bravas y deja la pantalla final completa.
+func _acaba_el_nivel() -> void:
+	juego.nivel.set_physics_process(false)
 	juego.nivel.partida.fin = true
 	juego.nivel._empezar_cierre()
 	_pasa_las_frases()
 	_pasos(90)
+
+
+func _b_en_la_pantalla_final() -> void:
+	_pulsa_b()
+	juego.nivel.set_physics_process(false)
+
+
+func _mapa() -> String:
+	return juego.nivel.partida.mapa.nombre
+
+
+# --- De un nivel al siguiente (fase 4, tarea 10) ---
+
+func test_al_acabar_un_nivel_se_guarda() -> void:
+	_abre()
+	_pulsa_b()
+	juego.nivel.partida.cogidas[1] = true
+	juego.nivel.partida.fin = true
+	juego.nivel._empezar_cierre()
+	var g := Guardado.leer(RUTA)
+	assert_eq(g.acabado, 1, "ya al llegar a Brote: apagar mientras habla no lo pierde")
+	assert_eq(g.cogidas[1], [false, true, false] as Array[bool])
+
+
+func test_tras_el_nivel_1_b_lleva_al_2() -> void:
+	_abre()
+	_pulsa_b()
+	_acaba_el_nivel()
+	_b_en_la_pantalla_final()
+	assert_eq(_mapa(), "La puerta de la cebolla")
+	assert_false(juego.portada.visible)
+	assert_true(juego.nivel.visible)
+	assert_false(juego.nivel.partida.fin)
+
+
+func test_tras_el_nivel_2_b_lleva_al_3() -> void:
+	_guardado_con(1)
+	_abre()
+	_pulsa("carga")
+	_acaba_el_nivel()
+	_b_en_la_pantalla_final()
+	assert_eq(_mapa(), "La siesta de la cebolla")
+
+
+func test_tras_el_nivel_3_se_vuelve_a_la_portada() -> void:
+	_guardado_con(2)
+	_abre()
+	_pulsa("carga")
+	_acaba_el_nivel()
 	Input.action_press("saltar")
 	_pasos(10)
 	assert_true(juego.portada.visible, "y ese B no vuelve a empezar")
 	assert_true(juego.portada.musica.playing)
-	assert_false(juego.nivel.musica.playing)
-	Input.action_release("saltar")
-	_pasos(1)
+	assert_eq(Guardado.leer(RUTA).acabado, 3)
+
+
+func test_el_b_que_pasa_de_nivel_no_es_un_salto() -> void:
+	_abre()
 	_pulsa_b()
-	assert_true(juego.nivel.visible)
-	assert_false(juego.nivel.partida.fin)
+	_acaba_el_nivel()
+	Input.action_press("saltar")
+	_pasos(12)
+	assert_eq(_mapa(), "La puerta de la cebolla")
+	assert_true(juego.nivel.partida.en_suelo)
+
+
+# --- La portada con partida guardada (D26) ---
+
+func test_sin_guardado_no_hay_menu() -> void:
+	_abre()
+	assert_false(juego.portada.con_menu)
+	assert_eq(juego.portada.texto(), "Pulsa B")
+
+
+func test_con_guardado_salen_seguir_y_empezar_de_cero() -> void:
+	_guardado_con(1)
+	_abre()
+	assert_true(juego.portada.con_menu)
+	assert_string_contains(juego.portada.texto(), "Seguir")
+	assert_string_contains(juego.portada.texto(), "Empezar de cero")
+
+
+func test_con_guardado_b_no_empieza() -> void:
+	_guardado_con(1)
+	_abre()
+	_pulsa_b()
+	assert_true(juego.portada.visible)
+
+
+func test_seguir_abre_el_nivel_que_toca() -> void:
+	_guardado_con(1)
+	_abre()
+	_pulsa("carga")
+	assert_false(juego.portada.visible)
+	assert_eq(_mapa(), "La puerta de la cebolla")
+
+
+func test_seguir_con_el_juego_acabado_abre_el_3() -> void:
+	_guardado_con(3)
+	_abre()
+	_pulsa("carga")
+	assert_eq(_mapa(), "La siesta de la cebolla")
+
+
+func test_empezar_de_cero_pregunta_antes() -> void:
+	_guardado_con(2)
+	_abre()
+	_pulsa("derecha")
+	_pulsa("carga")
+	assert_true(juego.portada.visible)
+	assert_string_contains(juego.portada.texto(), "¿Seguro? Se borra lo guardado")
+	assert_eq(Guardado.leer(RUTA).acabado, 2, "todavía no ha borrado nada")
+
+
+func test_empezar_de_cero_y_b_no_borra() -> void:
+	_guardado_con(2)
+	_abre()
+	_pulsa("derecha")
+	_pulsa("carga")
+	_pulsa_b()
+	assert_true(juego.portada.visible)
+	assert_string_contains(juego.portada.texto(), "Seguir")
+	assert_eq(Guardado.leer(RUTA).acabado, 2)
+
+
+func test_empezar_de_cero_y_a_borra_y_abre_el_1() -> void:
+	_guardado_con(2)
+	_abre()
+	_pulsa("derecha")
+	_pulsa("carga")
+	_pulsa("carga")
+	assert_false(juego.portada.visible)
+	assert_eq(_mapa(), "La merienda perdida")
+	assert_false(FileAccess.file_exists(RUTA))
+
+
+func test_mantener_a_no_confirma_el_borrado() -> void:
+	_guardado_con(2)
+	_abre()
+	_pulsa("derecha")
+	Input.action_press("carga")
+	_pasos(40)
+	assert_true(FileAccess.file_exists(RUTA))
+
+
+func test_al_volver_a_la_portada_esta_marcado_seguir() -> void:
+	_guardado_con(2)
+	_abre()
+	_pulsa("derecha")
+	_pulsa("izquierda")
+	_pulsa("carga")
+	assert_eq(_mapa(), "La siesta de la cebolla")
 
 
 func test_en_automatico_no_hay_portada() -> void:

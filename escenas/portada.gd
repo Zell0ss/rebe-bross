@@ -14,6 +14,18 @@ const PERIODO := 12800.0                    # píxeles tras los que el fondo se 
 @export var heroes_x := Vector2(130, 186)   # Rebeca y Josem
 @export var parpadeo_pasos := 30            # del «Pulsa B»
 @export var titulo_en := Vector2(48, 27)     # esquina del nombre dibujado
+@export_group("Textos")
+@export var texto_empezar := "Pulsa B"
+@export var opciones: PackedStringArray = ["Seguir", "Empezar de cero"]
+@export var marca_si := "> %s <"
+@export var marca_no := "  %s  "
+@export var separacion := "   "
+@export_multiline var texto_seguro := "¿Seguro? Se borra lo guardado\nA borrar   B volver"
+
+var con_menu: bool                          # hay partida guardada: «Seguir» y «Empezar de cero» (D26)
+var opcion: int
+var confirmando: bool
+var _antes := {}                            # acción -> si estaba pulsada en el paso anterior
 
 var musica: AudioStreamPlayer
 var titulo: Texture2D                       # si falta, sale la letra
@@ -26,7 +38,7 @@ var _pasos: int
 
 ## El nivel ya ha cargado los dibujos y la paleta.
 func preparar(nivel: Node2D) -> void:
-	_nivel = nivel
+	usar(nivel)
 	for etiqueta in [_titulo, _pulsa]:
 		etiqueta.add_theme_color_override("font_color", _nivel.color(Nivel.Tono.BORDE))
 		etiqueta.add_theme_color_override("font_outline_color", _nivel.color(Nivel.Tono.CONTORNO))
@@ -35,16 +47,27 @@ func preparar(nivel: Node2D) -> void:
 	add_child(musica)
 
 
+## Al cambiar de nivel: el anterior ya no existe.
+func usar(nivel: Node2D) -> void:
+	_nivel = nivel
+
+
 func _poner_titulo() -> void:
 	titulo = _nivel.sprites.textura("titulo", "portada")
 	_titulo.visible = titulo == null
 	queue_redraw()
 
 
-func abrir() -> void:
+func abrir(hay_guardado := false) -> void:
 	_pasos = 0
 	visible = true
+	con_menu = hay_guardado
+	opcion = 0
+	confirmando = false
+	for accion in ["saltar", "carga", "izquierda", "derecha"]:     # hay que soltarlos antes
+		_antes[accion] = Input.is_action_pressed(accion)
 	_pulsa.visible = true
+	_escribir()
 	if musica.stream:
 		musica.play()
 	queue_redraw()
@@ -55,10 +78,51 @@ func cerrar() -> void:
 	musica.stop()
 
 
-func paso() -> void:
+## Lo que se ve debajo del nombre.
+func texto() -> String:
+	return _pulsa.text
+
+
+## Un paso de la portada. Devuelve lo que se ha elegido: &"empezar", &"seguir", &"de_cero", o nada todavía.
+func paso() -> StringName:
 	_pasos += 1
-	_pulsa.visible = (_pasos / parpadeo_pasos) % 2 == 0
+	_pulsa.visible = con_menu or (_pasos / parpadeo_pasos) % 2 == 0
 	queue_redraw()
+	var pulsa := {}
+	for accion in _antes:
+		var ahora := Input.is_action_pressed(accion)
+		pulsa[accion] = ahora and not _antes[accion]
+		_antes[accion] = ahora
+	var elegido := &""
+	if not con_menu:
+		if pulsa.saltar:
+			elegido = &"empezar"
+	elif confirmando:
+		if pulsa.saltar:
+			confirmando = false
+		elif pulsa.carga:
+			elegido = &"de_cero"
+	elif pulsa.izquierda or pulsa.derecha:
+		opcion = 1 if pulsa.derecha else 0
+	elif pulsa.carga:
+		if opcion == 0:
+			elegido = &"seguir"
+		else:
+			confirmando = true
+	_escribir()
+	return elegido
+
+
+func _escribir() -> void:
+	if not con_menu:
+		_pulsa.text = texto_empezar
+	elif confirmando:
+		_pulsa.text = texto_seguro
+	else:
+		var partes := PackedStringArray()
+		for i in opciones.size():
+			partes.append((marca_si if i == opcion else marca_no) % opciones[i])
+		_pulsa.text = separacion.join(partes)
 
 
 func _draw() -> void:

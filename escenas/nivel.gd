@@ -2,6 +2,7 @@ extends Node2D
 ## Cualquier nivel: lee botones, llama a Partida.paso() y dibuja. Las reglas están en nucleo/ (D15).
 ## Con "-- --auto" corre solo hacia la derecha y sale con 0 (hay partida y avanza) o 1.
 
+signal llegado                              # a Brote o a los sobrinos, antes de que hablen
 signal terminado                             # tras la pantalla final, con el nivel ya como nuevo
 
 const RUTA_PARAMETROS := "res://mundo/parametros.tres"
@@ -337,6 +338,7 @@ func _acabar_auto() -> void:
 # --- Final del nivel ---
 
 func _empezar_cierre() -> void:
+	llegado.emit()
 	_frases = textos.frases(partida.cogidas.count(true)) if textos else PackedStringArray()
 	_frase = 0
 	_pasos_final = 0

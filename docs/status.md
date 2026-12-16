@@ -56,7 +56,8 @@ H2 (el nivel 2 con cajas) está hecho y revisado, con 277 pruebas: el bot lo aca
 Mapa del nivel 3 («La siesta de la cebolla») y D26 (empezar de cero), aprobados por Josem. Viabilidad del N3 contestada: se monta tal cual; dos tramos no obligan a cambiar de héroe, y eso lo decide el claudesigner.
 H3 encargado al claudcoder: `docs/fase4/H3-encargo.md` (guardado, de un nivel al siguiente, la intro aprobada por Josem, el nivel 3 y el final). El muro del N3 ya mide 6.
 H3 (guardado, intro, nivel 3 y final, con cajas) está hecho y revisado, con 325 pruebas: el juego se juega de principio a fin (`docs/fase4/H3-revision.md`).
-Siguiente: **Josem** juega el juego entero en el PC (`jugar.bat`); después, H4 (arte, música y paquete).
+Josem lo ha jugado entero en el PC y abre H4 (2026-12-16). Encargo: `docs/fase4/H4-encargo.md`. Todo el arte de Reyes está aprobado, salvo los sobrinos.
+Siguiente: **claudcoder** monta la cebolla (lote 1) y para; **Josem** la ve en el PC.
 El código de Reyes va en la rama `fase4-reyes`. El nivel del 25 se queda en `fase3-graficos`.
 
 Lo que queda de la fase 1: H3 es la consola: su prueba técnica pasa delante en cuanto llegue.

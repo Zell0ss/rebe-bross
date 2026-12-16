@@ -189,3 +189,19 @@ func test_con_brote_no_hay_ni_sentados_ni_consola() -> void:
 		if n._cierre == C_FRASES:
 			_b()
 	assert_eq(n._cierre, C_PANTALLA)
+
+
+func test_el_atajo_del_final_deja_en_la_mazmorra_con_las_seis_cosas() -> void:
+	n.ir_al_final()
+	assert_eq(n.nombres_de_la_mazmorra().size(), 6)
+	_pasos(30)
+	assert_false(n.partida.fin, "todavía hay que andar hasta ellos")
+	assert_false(n._charla, "la cebolla no se presenta")
+	assert_eq(n.musica_que_toca(), "res://musica/apple-cider.wav")
+	Input.action_press("derecha")
+	for i in 600:
+		_pasos(1)
+		if n.partida.fin:
+			break
+	Input.action_release("derecha")
+	assert_true(n.partida.fin)

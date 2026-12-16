@@ -74,6 +74,7 @@ enum Tono {
 @export var cojines_x: PackedFloat32Array = [-148, -76, 48]
 @export var merienda_x: PackedFloat32Array = [-163, 108, 126]
 @export_group("Final")
+@export var atajo_tiles := 8.0               # con --final, a cuántos tiles de los sobrinos se empieza
 @export var sentados_s := 5.0                # los cuatro juntos, antes de la consola
 @export var consola_s := 5.0                 # el primer plano, antes de «FIN»
 @export var minimo_escena_s := 1.0           # hasta que B puede adelantar cada uno
@@ -166,6 +167,22 @@ func _ready() -> void:
 	_ruta_sonando = ruta_musica
 	add_child(musica)
 	cargar(ruta_mapa, load(RUTA_PARAMETROS) as Parametros, ruta_textos)
+	if "--final" in OS.get_cmdline_user_args():
+		ir_al_final()
+
+
+## Atajo para mirar el final sin jugar el juego entero: la cebolla vencida, todo recogido y a unos pasos de los sobrinos.
+func ir_al_final() -> void:
+	if partida == null or partida.mapa.sobrinos == Mapa.NINGUNA:
+		return
+	partida.sala_cerrada = true
+	partida.salida_abierta = true
+	if partida.cebolla:
+		partida.cebolla.estado = Cebolla.Estado.RENDIDA
+	var s := partida.mapa.sobrinos
+	partida.pos = Vector2((s.x - atajo_tiles) * TILE, (s.y + 1) * TILE)
+	_cosas_guardadas = cosas_de_antes.duplicate()
+	_vista = camara()
 
 
 func cargar(mapa_ruta: String, parametros: Parametros, textos_ruta := "") -> void:

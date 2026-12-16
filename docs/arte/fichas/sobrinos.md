@@ -22,7 +22,7 @@ Solo las que pide la escena. Las de `quieto` y `correr` de la prueba no se usan.
 | Nombre | Fotogramas | Velocidad | Qué se ve |
 |---|---|---|---|
 | `jugar` | 2 | 3 por segundo | Sentado en el suelo, de lado y un poco de frente (tres cuartos), mirando a la izquierda y hacia abajo, a la consola del regazo. Entre fotogramas se mueven los codos y la pantalla cambia de brillo |
-| `hablar` | 2 | 4 por segundo | Igual, pero con la cabeza levantada hacia la izquierda, hacia donde llegan los héroes, y la boca abierta y cerrada. La consola sigue en el regazo |
+| `hablar` | 2 | 4 por segundo | Igual, pero con la cabeza levantada hacia la izquierda, hacia donde llegan los héroes. Al hablar, la cabeza sube y baja 1 px entre fotogramas: la boca no se lee a este tamaño (Josem, 2026-12-16). La consola sigue en el regazo |
 
 - Miran a la izquierda en `hablar` y no se voltean nunca, como la cebolla: son la excepción a «todo mira a la derecha».
 - Sentados, la fila de abajo del cuerpo va 1 px por debajo del suelo, como los pies de los héroes. Centrados en el lienzo, a lo ancho.

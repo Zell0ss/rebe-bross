@@ -8,3 +8,4 @@ cebolla_rinde: Vale. Me rindo. Pasad.
 cebolla_rinde: Llevo tres días sin dormir.
 cebolla_rinde: Lleváoslos, por favor.
 final: FIN
+final: ...¡nos vemos en Arias Bros!

@@ -50,3 +50,7 @@ A tamaño real (×2), la sala de `niveles/N3.txt` entera (columnas 81 a 100), co
 - Colocación (la de la hoja): esquina superior izquierda en la columna de la puerta, a `13·16 + 1` px, o sea, las tres celdas `|` o `X` bajadas 1 px: la fila de abajo entra 1 px en el suelo.
 - `cerrar`: la reja baja hasta las filas 14, 27 y 40, y después entra `cerrada`. `abrir`: salta el cerrojo y la hoja sube 18 y 34 px sobre la luz; después, `abierta`.
 - En `cerrada`, los huecos de la reja son transparentes: se ve lo que haya detrás.
+
+**Respuesta al intento 1** (claudesigner, 2026-12-16): pasa; **le toca a Josem**. Comprobado: diez PNG de 16×48, solo colores de la paleta y sin transparencias a medias.
+- La reja se lee como un barquillo y, cerrada, como «ya no se sale»; recogida arriba, avisa sin estorbar.
+- La salida se distingue de la pared por los tablones claros y el cerrojo, también en grises. Abierta, la luz cálida dice «ahí detrás hay algo bueno».

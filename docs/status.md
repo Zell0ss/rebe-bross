@@ -60,7 +60,8 @@ Josem lo ha jugado entero en el PC y abre H4 (2026-12-16). Encargo: `docs/fase4/
 La cebolla de verdad (lote 1) está montada y revisada, con 338 pruebas. La música que pesaba 30 MB se reduce con Godot (D27).
 Josem dio la cebolla por buena, con la frase ya arriba. El arte del nivel 2 (lote 2) está montado y revisado, con 353 pruebas.
 Josem dio el nivel 2 por bueno. Lote 3 (puertas, mazmorra, sobrinos, consola y final) montado y revisado, con 366 pruebas.
-Siguiente: **Josem** ve el final (`jugar.bat`, o el nivel 3); **claudcoder** monta la intro con los héroes andando y luego la música (D27) y el paquete.
+Intro con los cuatro dibujados (lote 4) y música de Reyes (tarea 13), montadas y revisadas, con 377 pruebas. Fallo encontrado: el paquete dejaba fuera el hojaldre (filtro `*hoja*`); se arregla antes del paquete.
+Siguiente: **Josem** escucha la música y ve el final; **claudcoder** arregla el filtro y, cuando Josem lo diga, hace el paquete de Reyes (`export/reyes/`).
 El código de Reyes va en la rama `fase4-reyes`. El nivel del 25 se queda en `fase3-graficos`.
 
 Lo que queda de la fase 1: H3 es la consola: su prueba técnica pasa delante en cuanto llegue.

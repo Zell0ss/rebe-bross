@@ -83,3 +83,28 @@ Responde a: 6fa6190
 
 1. Lote 3 bien. Sigue con el **lote 4** (los héroes andando en la intro) sin esperar: es pequeño y no cambia nada que Josem no haya visto ya en cajas.
 2. Después, la tarea 13 (la música, con D27) y la 14 (el paquete en `export/reyes/`). Para tras la 13: Josem escucha la música montada.
+
+## Lote 4 y tarea 13: la intro y la música
+
+Responde a: c4b0c68
+
+**Resultado: aprobado, con un fallo que arreglar antes del paquete.** Falta que Josem escuche la música.
+
+### Comprobado
+
+En una copia limpia de `c4b0c68`: 377 de 377 pruebas, en 33 ficheros. Las cuatro grabaciones salen iguales, y `sonidos.py --comprobar` pasa. La música de D27 queda en 3,8 MB, importada con QOA y bucle; las dos OGG se repiten porque `_cancion_en_bucle` les pone `loop`. Paquete de prueba (7,8 MB) abierto desde una carpeta vacía: arranca y avanza, pero **falta el hojaldre**.
+
+### Hallazgos
+
+1. **(fallo, programador)** `export_presets.cfg` excluye `sprites/*hoja*`, que era para las hojas de prueba (`hoja_*.png`, `hoja.py`), y eso atrapa también `sprites/terreno/hojaldre/`. Desde la carpeta vacía salen cuatro líneas `NIVEL dibujo: hojaldre/…: falta`. En el PC no se nota porque lee los ficheros sueltos. Apuntado en `docs/errores.md`.
+
+### Desviaciones
+
+Aceptadas: la música del final entra al abrirse la salida y suena también en «FIN».
+
+### Para el programador
+
+Responde a: c4b0c68
+
+1. Arregla el filtro ya, sin esperar a Josem: excluye las hojas por su nombre exacto (`sprites/*/hoja_*.png`, `sprites/*/hoja*.py` o los que haya), no con `*hoja*`. Prueba: que ningún fichero que use `animaciones.cfg` quede fuera del filtro, o, como mínimo, que la comprobación desde una carpeta vacía no tenga ninguna línea `falta`.
+2. Paquete de verdad en `export/reyes/` (tarea 14) cuando Josem haya escuchado la música.

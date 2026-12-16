@@ -109,6 +109,10 @@ Formato: **D<n> (fecha) — decisión.** Por qué. Quién.
   azul `1E2F55` `2F4F80` `4D7BB5` `8AB4E0`, al final del fichero, para que no se mueva ningún puesto de `Tono`. La monta el claudcoder,
   porque `escenas/nivel.gd` exige `Tono.TOTAL` colores: el fichero y `TOTAL = 36` cambian en el mismo commit. Por ahora solo la usa
   la camiseta de Héctor.
+  - **Viabilidad (claudquitecto, 2026-12-16):** barata, y no cambia ni un píxel de lo que ya hay. Un riesgo: `sprites/comun/reducir.py`
+    y `sprites/personajes/figura.py` leen la paleta entera. Si se vuelve a generar con ellos un dibujo ya aprobado, puede salir algo
+    azul donde antes había teal o gris. **Regla:** las herramientas de dibujo usan los 32 de antes, salvo para Héctor. También hay
+    que poner `docs/estilo.md` en 36.
 
 ## Propuestas (sin aprobar)
 

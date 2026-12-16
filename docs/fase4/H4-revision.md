@@ -132,3 +132,18 @@ Responde a: df37967
 Responde a: df37967
 
 1. Fase 4 hecha por tu parte. Lo que salga en la consola irá en un anexo de este fichero, y su arreglo pasa delante de todo.
+
+## Anexo: la rampa azul (D28)
+
+Responde a: 14906aa
+
+Josem aprobó D28 (`docs/decisiones.md`): cuatro azules al final de `mundo/paleta.hex`, de 32 a 36.
+
+### Para el programador
+
+Responde a: 14906aa
+
+1. En el mismo commit: los cuatro colores al final de `paleta.hex`, sus cuatro nombres al final de `Tono` en `escenas/nivel.gd` y `TOTAL = 36`. No se mueve ningún puesto.
+2. **Prueba:** los 32 primeros colores, iguales que antes, y las grabaciones, iguales. La normativa del color (`test_sprites.gd`) no se toca: sigue valiendo.
+3. Si `herramientas/` o los `.py` de `sprites/` cuentan 32 en algún sitio, dímelo en el informe sin tocarlos: son del claudartist.
+4. Después, el paquete de `export/reyes/` otra vez, con la camiseta de Héctor cuando esté aprobada.

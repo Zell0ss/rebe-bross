@@ -108,7 +108,7 @@ Todas son **CC0** (dominio público). No es obligatorio citarlas, pero aquí van
 | La pelea de la cebolla | OMG the big bad has awakened | Fupi | [OpenGameArt](https://opengameart.org/content/omg-the-big-bad-has-awakened) |
 | La mazmorra y el final | Apple Cider Juiced! | Zane Little Music | [OpenGameArt](https://opengameart.org/content/apple-cider-juiced) |
 
-La licencia de cada tema, con la fecha en que se comprobó, se apunta en [`musica/LICENCIAS.md`](musica/LICENCIAS.md). Los tres temas de Reyes están elegidos, pero aún sin montar: su licencia se confirma en su página al descargarlos.
+La licencia de cada tema, con la fecha en que se comprobó, se apunta en [`musica/LICENCIAS.md`](musica/LICENCIAS.md). Los tres temas de Reyes se comprobaron el 16 de diciembre de 2026.
 
 ### Modelos 3D
 

@@ -1,6 +1,6 @@
 ---
 sprite: sobrinoa y sobrinob
-estado: lista
+estado: revision
 tecnica: fabrica        # P4: muñeco KayKit (CC0) llevado a pixel art; entra en el juego solo con el «sí» de Josem
 tamano: lienzo de 38x36, como Rebeca y Josem
 intentos: 0             # tope: 5 (personas)
@@ -55,3 +55,11 @@ A tamaño real (×2):
 **Para la fábrica:** entrega en `sprites/personajes/sobrinos/sobrinoa_<anim>_<n>.png` y `sobrinob_<anim>_<n>.png` (D22), con el bloque de `mundo/animaciones.cfg` para pegar. No sobrescribe nada.
 
 **Pendiente:** Rebeca y Josem se sientan con ellos al final. Hace falta una postura sentada para los dos héroes; va en otra ficha, con la mazmorra.
+
+## Revisión
+**Intento 1 (fábrica, 2026-12-16).** 32 PNG en `sprites/personajes/sobrinos/`, 16 por sobrino: `quieto` y `correr` de la primera prueba, `andar` nuevo (Walking_A) y `jugar` y `hablar` de la prueba B, con el cabeceo. Láminas fuera del repo: `D:\data\character-factory\spike\entrega_sobrinos_pie_x2.png` y `spike\cf\output\sentados_b_x2.png`. Sin commit. Bloque para `mundo/animaciones.cfg` en el mensaje de la fábrica: `[sobrinoa]` y `[sobrinob]`, `carpeta="personajes/sobrinos"`, con los fotogramas y velocidades de la tabla de arriba.
+- **Provisional:** llevan la túnica de KayKit teñida, no la ropa de deporte. Cuando la fábrica la haga, cambian los PNG, no los nombres ni los tamaños.
+
+**Respuesta del claudesigner, 2026-12-16:** pasa; **le toca a Josem**. Comprobado: 32 PNG de 38×36, solo colores de la paleta y sin transparencias a medias. Se reconocen los dos y se distinguen por la camiseta y el pelo; `andar` y `correr` se separan bien.
+- **Alturas:** de pie, los héroes miden 35 px, A 32 y B 29: bien. Sentados, los héroes 28, A 28 y B 26: el mayor queda tan alto como los adultos. Como los héroes van con las rodillas recogidas y él no, se nota poco. Lo dejo a Josem.
+- Que la ropa sea provisional no impide montarlos: el cambio será solo de PNG.

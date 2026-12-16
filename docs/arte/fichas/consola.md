@@ -1,9 +1,9 @@
 ---
 sprite: consola
-estado: lista
+estado: revision
 tecnica: codigo
 tamano: 128x64
-intentos: 0             # tope: 3
+intentos: 1             # tope: 3
 ---
 Lote 9 de Reyes (fase 4), del final (`docs/diseno/cebolla.md`, «El final»).
 
@@ -34,3 +34,9 @@ Pantalla de unos 56×40 dentro de la consola. La Rebeca de la pantalla mide unos
 
 ## Prueba
 A tamaño real (×2), en el centro de la mazmorra oscurecida, con los dos fotogramas en un GIF. Se tiene que reconocer «es este juego» de un vistazo.
+
+## Revisión
+**Intento 1 (claudartist).** Hoja: `sprites/objetos/consola/hoja_consola.png` (los dos fotogramas sobre la mazmorra oscurecida) y `consola_jugar.gif`. Fuente: `dibujar.py`, todo por código. Control pasado (128×64, paleta).
+- Archivos: `consola_jugar_1.png` (Rebeca en el suelo) y `consola_jugar_2.png` (en el aire). Entre los dos solo cambia ella.
+- Centrada en la pantalla: esquina superior izquierda en (96, 88). La pantalla mide 56×40 y empieza en (36, 12) del sprite.
+- El oscurecido de la hoja (65 % de `2E2038`) es orientativo: lo pone el juego.

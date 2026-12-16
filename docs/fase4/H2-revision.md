@@ -43,3 +43,16 @@ Responde a: c7bcc81
 2. La regla de las marcas queda como la usaste; ya está en el plan.
 3. No empieces H3 todavía: falta el mapa del nivel 3 y la decisión de cómo se empieza de cero en la portada (tarea 10). Te aviso con el encargo.
 4. Si llega la consola, su prueba pasa delante, en `fase3-graficos`.
+
+## Anexo: la prueba normativa de los finales
+
+Responde a: 26d4df6
+
+Josem aprobó los finales nuevos el 2026-12-16 (f978d4e). He cambiado `pruebas/unidad/test_textos.gd` (normativa, mía): el nivel 1 acaba en «¡Bien hecho!» y «Sigue: La puerta de la cebolla», y el nivel 2 empieza su final con «¡Bien hecho!». Solo en `fase4-reyes`: en `fase3-graficos` siguen «Continuará...» y «...en Reyes», que es lo que se regala el 25. Pruebas: 277 de 277.
+
+## Para el programador
+
+Responde a: 26d4df6
+
+1. La prueba de los finales ya está al día; no hay que tocar nada más.
+2. Lo demás sigue como en la sección anterior: el encargo de H3 llega cuando estén el mapa del nivel 3 y la decisión de la portada.

@@ -10,7 +10,9 @@ func test_los_del_nivel_1() -> void:
 	assert_eq(t.frases(0)[6], "Por cierto, perdieron cosas.")
 	assert_eq(t.frases(1)[6], t.frases(2)[6])
 	assert_eq(t.frases(3)[6], "¡Y lleváis todas sus cosas!")
-	assert_eq(t.finales, PackedStringArray(["Continuará...", "...en Reyes"]))
+	# Finales de Reyes, aprobados por Josem el 2026-12-16 (f978d4e). En fase3-graficos siguen los del 25.
+	assert_eq(t.finales, PackedStringArray(["¡Bien hecho!", "Sigue: La puerta de la cebolla"]))
+	assert_eq(Textos.desde_archivo("res://niveles/N2-textos.txt").finales[0], "¡Bien hecho!")
 
 
 func test_errores_con_su_linea() -> void:

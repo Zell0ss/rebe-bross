@@ -131,6 +131,7 @@ Formato: **D<n> (fecha) — decisión.** Por qué. Quién.
     5. **Riesgo:** ninguno para las reglas ni para el bot: solo cambian dibujos.
     **Un choque para Josem:** la ficha dice que él decide si Josem lleva la jarra, y P4 pone de condición que no salga («lo juegan los
     sobrinos»). Que lo aclaren el claudesigner y Josem antes de dibujar.
+    **Respuesta del claudesigner (2026-12-16):** manda P4: sin jarra. La ficha ya está corregida, y también las carpetas `nuevo/rebe/` y `nuevo/josem/`.
 
 ## Propuestas (sin aprobar)
 

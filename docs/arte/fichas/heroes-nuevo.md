@@ -26,7 +26,7 @@ Las mismas que el aspecto clásico (`mundo/animaciones.cfg`, `[rebe]` y `[josem]
 - Miran a la derecha y el juego los voltea. Mismo ancla y misma línea de pies que el clásico: la caja de choque (12×28) no cambia.
 - `segundo_salto` tiene que leerse como un impulso en el aire (de Rebeca), y `carga` como embestida con el hombro (de Josem): es lo que cada uno sabe hacer.
 - `sentado`: como en `heroes-sentados.md`, al lado de los sobrinos en la mazmorra.
-- **La jarra de Josem:** la fábrica la lleva en la mano. Que salga en la prueba y Josem decide si se queda.
+- **Sin la jarra de cerveza** (condición de P4: lo juegan los sobrinos). Josem va con las manos libres; en `carga`, el puño por delante.
 
 ## Colores
 Paleta de 32 (D28: el azul es solo de Héctor). Piel de las personas (D21): `FBD9A8`, sombra `F6B680`, luz `FFF4DC`. Contorno `2B1408`.
@@ -36,7 +36,7 @@ Paleta de 32 (D28: el azul es solo de Héctor). Piel de las personas (D21): `FBD
 | Ropa | abrigo, rampa uva: `553A5C`, sombra `2E2038`, luz `85607F` | chaleco o túnica, rampa teal: `3C8582`, sombra `23585C`, luz `7DB8A8`; mangas `16343A` |
 | Pelo / barba | `6E4630`, sombra `4A2A1A` | barba `B98A5E`, sombra `94684A` |
 | Gafas | `85607F` (violáceas) | `2B1408` |
-| Pañuelo / jarra | rampa roja: `CF5240`, sombra `9C2F2A`, luz `EE8A6A` | jarra `F3DDB3`, espuma `FFF4DC` |
+| Pañuelo | rampa roja: `CF5240`, sombra `9C2F2A`, luz `EE8A6A` | — |
 | Pantalón, botas | `4A2A1A`, sombra `2B1408` | igual |
 
 Son de partida: si la fábrica necesita otro tono de la paleta para que algo se lea, avisa y se decide aquí.
@@ -49,6 +49,6 @@ Son de partida: si la fábrica necesita otro tono de la paleta para que algo se 
 
 **Después, si Josem dice que sí:** el resto de animaciones, con una hoja de cada héroe (todas las animaciones ×2) y un GIF de `correr`, `segundo_salto` y `carga`.
 
-**Para la fábrica:** entrega en `sprites/personajes/nuevo/rebe_<anim>_<n>.png` y `josem_<anim>_<n>.png`, con los mismos nombres que el clásico, para que el juego solo cambie de carpeta. No sobrescribe nada de `personajes/rebe/` ni `personajes/josem/`.
+**Para la fábrica:** entrega en `sprites/personajes/nuevo/rebe/rebe_<anim>_<n>.png` y `sprites/personajes/nuevo/josem/josem_<anim>_<n>.png` (D29, viabilidad), con los mismos nombres que el clásico, para que el juego solo cambie de carpeta. Tienen que estar todas las animaciones, con el mismo lienzo y la misma línea de pies: si falta una, el juego no ofrece el aspecto. No sobrescribe nada de `personajes/rebe/` ni `personajes/josem/`.
 
 ## Revisión

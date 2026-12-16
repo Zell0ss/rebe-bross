@@ -1,0 +1,73 @@
+class_name Guardado extends RefCounted
+## Por dónde va la partida: el último nivel acabado y las cosas perdidas que se han recogido alguna vez.
+
+const NIVELES := 3
+const SECCION := "partida"
+const CLAVE_ACABADO := "acabado"
+const SECCION_COSAS := "cosas"
+const CLAVE_NIVEL := "nivel%d"
+
+var acabado: int                            # de 0 (ninguno) a NIVELES
+var cogidas: Dictionary                     # nivel -> Array[bool], en el orden de mapa.cosas
+var errores: PackedStringArray              # vacío si se leyó bien o no había fichero
+
+
+## Sin fichero, vacío. Con uno que no se entiende, vacío también y con su error: el juego empieza de cero.
+static func leer(ruta: String) -> Guardado:
+	var g := Guardado.new()
+	if not FileAccess.file_exists(ruta):
+		return g
+	var error := g._leer(ruta)
+	if not error.is_empty():
+		g = Guardado.new()
+		g.errores.append("%s: %s" % [ruta, error])
+		printerr("GUARDADO ", g.errores[0])
+	return g
+
+
+## Vacío si se ha leído entero.
+func _leer(ruta: String) -> String:
+	var archivo := ConfigFile.new()
+	var error := archivo.load(ruta)
+	if error != OK:
+		return "no se puede leer: " + error_string(error)
+	if not archivo.has_section_key(SECCION, CLAVE_ACABADO):
+		return "falta " + CLAVE_ACABADO
+	var valor: Variant = archivo.get_value(SECCION, CLAVE_ACABADO)
+	if typeof(valor) != TYPE_INT or valor < 0 or valor > NIVELES:
+		return "acabado tiene que ser un numero de 0 a %d" % NIVELES
+	acabado = valor
+	for nivel in range(1, NIVELES + 1):
+		var clave := CLAVE_NIVEL % nivel
+		if not archivo.has_section_key(SECCION_COSAS, clave):
+			continue
+		var lista: Variant = archivo.get_value(SECCION_COSAS, clave)
+		if typeof(lista) != TYPE_ARRAY or not lista.all(func(x: Variant) -> bool: return typeof(x) == TYPE_BOOL):
+			return "%s tiene que ser una lista de true y false" % clave
+		var bools: Array[bool] = []
+		bools.assign(lista)
+		cogidas[nivel] = bools
+	return ""
+
+
+## Se ha acabado `nivel` con esas cosas recogidas. Lo recogido una vez se queda.
+func apuntar(nivel: int, cogidas_del_nivel: Array[bool]) -> void:
+	acabado = maxi(acabado, nivel)
+	var suma: Array[bool] = cogidas_del_nivel.duplicate()
+	var antes: Array = cogidas.get(nivel, [])
+	for i in mini(antes.size(), suma.size()):
+		suma[i] = suma[i] or antes[i]
+	cogidas[nivel] = suma
+
+
+func escribir(ruta: String) -> Error:
+	var archivo := ConfigFile.new()
+	archivo.set_value(SECCION, CLAVE_ACABADO, acabado)
+	for nivel in cogidas:
+		archivo.set_value(SECCION_COSAS, CLAVE_NIVEL % nivel, cogidas[nivel])
+	return archivo.save(ruta)
+
+
+static func borrar(ruta: String) -> void:
+	if FileAccess.file_exists(ruta):
+		DirAccess.remove_absolute(ruta)

@@ -164,6 +164,7 @@ func empezar() -> void:
 	_empezar_de_nuevo()
 	_pausado = false
 	_soltar_b = true                        # el B que ha empezado no es un salto
+	_pausa_antes = Input.is_action_pressed("pausa")    # ni el Start que ha saltado la intro, una pausa
 	_previo_us = 0                          # lo que ha estado parado no cuenta como fotograma lento
 	_fotogramas = 0
 	_reloj_us = 0

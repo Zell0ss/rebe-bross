@@ -38,6 +38,17 @@ func _pulsa_b() -> void:
 	_pasos(1)
 	Input.action_release("saltar")
 	_pasos(1)
+	_salta_la_intro()
+
+
+## La intro tiene sus pruebas en test_intro.gd; aquí se pasa de largo.
+func _salta_la_intro() -> void:
+	if not juego.intro.visible:
+		return
+	Input.action_press("pausa")
+	_pasos(1)
+	Input.action_release("pausa")
+	_pasos(1)
 
 
 ## B completa cada frase y pasa a la siguiente.
@@ -64,7 +75,9 @@ func test_b_empieza_y_no_salta_mientras_siga_pulsado() -> void:
 	_abre()
 	_pasos(5)
 	Input.action_press("saltar")
-	_pasos(10)
+	_pasos(2)
+	_salta_la_intro()
+	_pasos(8)
 	assert_false(juego.portada.visible)
 	assert_true(juego.nivel.visible)
 	assert_true(juego.nivel.musica.playing)
@@ -254,6 +267,7 @@ func test_empezar_de_cero_y_a_borra_y_abre_el_1() -> void:
 	_pulsa("derecha")
 	_pulsa("carga")
 	_pulsa("carga")
+	_salta_la_intro()
 	assert_false(juego.portada.visible)
 	assert_eq(_mapa(), "La merienda perdida")
 	assert_false(FileAccess.file_exists(RUTA))

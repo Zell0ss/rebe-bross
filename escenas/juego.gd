@@ -12,6 +12,7 @@ var guardado: Guardado
 
 @onready var nivel: Node2D = $Nivel
 @onready var portada: Node2D = $Portada
+@onready var intro: Node2D = $Intro
 
 
 func _ready() -> void:
@@ -36,6 +37,13 @@ func empezar() -> void:
 	nivel.process_mode = Node.PROCESS_MODE_INHERIT
 	nivel.visible = true
 	nivel.empezar()
+
+
+## Antes del nivel 1, la intro. El nivel espera parado.
+func _contar_la_intro() -> void:
+	poner_nivel(1)
+	portada.cerrar()
+	intro.abrir(nivel)
 
 
 func poner_nivel(cual: int) -> void:
@@ -77,20 +85,22 @@ func _al_terminar() -> void:
 
 
 func _physics_process(_delta: float) -> void:
-	if not portada.visible:
+	if not (portada.visible or intro.visible):
 		return
 	if nivel.quiere_salir():
 		get_tree().quit()
 		return
+	if intro.visible:
+		if intro.paso():
+			empezar()
+		return
 	match portada.paso():
 		&"empezar":
-			poner_nivel(1)
-			empezar()
+			_contar_la_intro()
 		&"seguir":
 			poner_nivel(mini(guardado.acabado + 1, NIVELES.size()))
 			empezar()
 		&"de_cero":
 			Guardado.borrar(ruta_guardado)
 			guardado = Guardado.new()
-			poner_nivel(1)
-			empezar()
+			_contar_la_intro()

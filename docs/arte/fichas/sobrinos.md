@@ -17,14 +17,17 @@ El final del juego (`docs/diseno/cebolla.md`, «El final»): detrás de la puert
 4. La consola en el regazo, en las manos: un rectángulo pequeño con la pantalla encendida. Este juego en su pantalla no se ve a este tamaño: va en la ficha `consola`, en primer plano.
 
 ## Animaciones
-Solo las que pide la escena. Las de `quieto` y `correr` de la prueba no se usan.
+Las que piden el final y la intro (`docs/diseno/intro.md`, aprobada por Josem el 2026-12-16).
 
 | Nombre | Fotogramas | Velocidad | Qué se ve |
 |---|---|---|---|
 | `jugar` | 2 | 3 por segundo | Sentado en el suelo, de lado y un poco de frente (tres cuartos), mirando a la izquierda y hacia abajo, a la consola del regazo. Entre fotogramas se mueven los codos y la pantalla cambia de brillo |
 | `hablar` | 2 | 4 por segundo | Igual, pero con la cabeza levantada hacia la izquierda, hacia donde llegan los héroes. Al hablar, la cabeza sube y baja 1 px entre fotogramas: la boca no se lee a este tamaño (Josem, 2026-12-16). La consola sigue en el regazo |
+| `quieto` | 2 | 2 por segundo | De pie, como en la prueba. Para la intro: se paran y se giran el uno hacia el otro |
+| `andar` | 4 | 8 por segundo | De pie, andando tranquilos. Para la intro |
+| `correr` | 6 | 12 por segundo | De pie, como en la prueba. Para la intro: se escapan |
 
-- Miran a la izquierda en `hablar` y no se voltean nunca, como la cebolla: son la excepción a «todo mira a la derecha».
+- Sentados (`jugar`, `hablar`) miran a la izquierda y no se voltean nunca, como la cebolla. De pie (`quieto`, `andar`, `correr`) miran a la derecha, como todo, y el juego los voltea.
 - Sentados, la fila de abajo del cuerpo va 1 px por debajo del suelo, como los pies de los héroes. Centrados en el lienzo, a lo ancho.
 - Si alguna postura no cabe en 38×36, la fábrica avisa y se decide aquí.
 

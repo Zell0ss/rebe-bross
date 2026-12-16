@@ -1,6 +1,6 @@
 # La intro
 
-Estado: **propuesta del claudesigner, 2026-12-16,** sobre una idea de Josem. Falta su «sí» y la viabilidad.
+Estado: **aprobada por Josem el 2026-12-16,** con el `andar` nuevo para los cuatro. Idea suya. Falta la viabilidad.
 
 ## Intención
 Contar en diez segundos, sin leer nada, por qué Rebeca y Josem echan a correr: los sobrinos se les escapan. Es la pregunta que cierra el final, cuando los encuentran en la mazmorra. Los niños la entienden sin texto.

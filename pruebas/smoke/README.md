@@ -33,3 +33,22 @@ Cruceta mueve, A o B saltan, R1 añade 50 sprites, L1 los quita, Start+Select sa
 
 **Pasa** si mantiene unos 60 fps sin sprites y con 50, arranca en un tiempo razonable y los botones responden.
 **Si no pasa,** se prueba con Godot 4.3 (D8).
+
+## El juego entero (Reyes)
+
+El paquete está en `export/reyes/`. Se copia igual que el del nivel 1, en el mismo sitio, así que **lo sustituye**:
+
+| De `export/reyes/` | A la SD |
+|---|---|
+| `ports/rebebros/rebebros.pck` | `ports/rebebros/` |
+| `ports/Rebe Bross.sh` | `ROMS/Ports/` |
+| `PortMaster-libs/*.squashfs` | `MUOS/PortMaster/libs/` (si ya están del nivel 1, no hace falta) |
+
+Qué probar:
+
+1. Los tres niveles seguidos, hasta «FIN».
+2. Al acabar el nivel 1, salir con Start+Select, volver a entrar y elegir «Seguir»: empieza en el 2.
+3. Que suene la música en cada parte: nivel 2, la cebolla y los sobrinos.
+4. Traer `ports/rebebros/log.txt`: ahí salen los fps (`NIVEL fps=`). Pasa con unos 60.
+
+**Antes de regalarla, borra `ports/rebebros/conf/`:** ahí se guarda la partida, y si no, se encontrarán la tuya empezada.

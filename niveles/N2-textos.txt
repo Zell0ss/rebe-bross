@@ -9,5 +9,6 @@ cosas 0: Se dejaron más cosas, ¿eh?
 cosas 1: Os falta alguna cosa, ¿eh?
 cosas 2: Os falta alguna cosa, ¿eh?
 cosas 3: ¡Cómo corren esos dos!
-; Al nombre del nivel 3, se añade «final: Sigue: <nombre>» (aprobado por Josem el 2026-12-16).
+; Final aprobado por Josem el 2026-12-16: «¡Bien hecho!» y el nombre del nivel 3.
 final: ¡Bien hecho!
+final: Sigue: La siesta de la cebolla

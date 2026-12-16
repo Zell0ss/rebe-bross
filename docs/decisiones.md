@@ -94,6 +94,9 @@ Formato: **D<n> (fecha) — decisión.** Por qué. Quién.
   El código de Reyes va en `fase4-reyes`, y el nivel del 25 se queda en `fase3-graficos`, donde van los arreglos de la consola. Letras nuevas:
   `P` paraguas, `|` puerta de la sala, `K` cebolla, `X` puerta de salida, `S` sobrinos, `H` hojaldre, `D` donut, `*` y `!` fin de su ruta.
   La cebolla es parte de `Partida`, como los croissants: así el bot puede demostrar que se le gana.
+- **D26 (2026-12-16) — Empezar de cero con partida guardada.** Josem, a propuesta del claudesigner. Si hay guardado, la portada
+  ofrece «Seguir» y «Empezar de cero». La segunda pregunta «¿Seguro? Se borra lo guardado» y pide A otra vez; B vuelve atrás. Sin
+  guardado, la portada no cambia. Así los sobrinos no borran la partida sin querer.
 
 ## Propuestas (sin aprobar)
 

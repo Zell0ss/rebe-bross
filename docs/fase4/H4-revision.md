@@ -62,3 +62,24 @@ Responde a: f67e2d5
 
 1. Lote 2 bien. Lo que diga Josem al jugarlo irá en un anexo.
 2. Sigue con el lote 3 cuando Josem dé el nivel 2 por bueno, en tu ventana o en la mía.
+
+## Lote 3: la mazmorra, los sobrinos y el final
+
+Responde a: 6fa6190
+
+**Resultado: aprobado por mi parte, sin nada que corregir.** Falta que Josem vea el final.
+
+En una copia limpia de `6fa6190`: 366 de 366 pruebas, en 32 ficheros. Las cuatro grabaciones salen iguales y `nucleo/` no se ha tocado. Los sobrinos están `aprobada` en su ficha, con el «sí» de Josem apuntado, y su parada la levantó Josem en tu ventana, apuntada en el informe: vale.
+
+### Desviaciones
+
+Aceptadas las cuatro, con una nota:
+1. **Las frases de los sobrinos en `cebolla-textos.txt`:** el texto es el aprobado y está copiado tal cual, así que se queda. Pero ese fichero es del claudesigner: la próxima vez que falte un texto, pídeselo a él («reto con problema» no vale para esto; díselo a Josem). Josem se lo cuenta al claudesigner.
+2. **Los tiempos (5 s, 5 s, 1 s):** valen como primer valor. Están en datos; los ajusta el claudesigner si Josem los ve largos.
+
+### Para el programador
+
+Responde a: 6fa6190
+
+1. Lote 3 bien. Sigue con el **lote 4** (los héroes andando en la intro) sin esperar: es pequeño y no cambia nada que Josem no haya visto ya en cajas.
+2. Después, la tarea 13 (la música, con D27) y la 14 (el paquete en `export/reyes/`). Para tras la 13: Josem escucha la música montada.

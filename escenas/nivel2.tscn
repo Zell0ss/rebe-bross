@@ -8,7 +8,7 @@ ruta_mapa = "res://niveles/N2.txt"
 ruta_textos = "res://niveles/N2-textos.txt"
 mostrar_medidas = false
 permitir_reiniciar = false
-nombres_cosas = Array[String](["", "", ""])
+nombres_cosas = Array[String](["zapatilla", "medalla", "botella"])
 marcas_cielo_tiles = 0
 
 [node name="Marcador" type="Label" parent="."]

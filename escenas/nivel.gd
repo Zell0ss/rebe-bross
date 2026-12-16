@@ -61,6 +61,10 @@ enum Tono {
 @export_group("Cebolla")
 @export var cebolla_ancla := Vector2(32, 70)  # sus pies dentro del lienzo de 64x72
 @export var piel_vuelo := Vector2(-1.2, -1.0) # px por paso de la piel arrancada
+@export_group("Paraguas")
+@export var paraguas_espalda := Vector2(-6, 2)   # del centro de los pies, mirando a la derecha, y de lo alto del dibujo del héroe
+@export var paraguas_vuelo := Vector2(-2.5, -3.5) # px por paso al romperse: atrás y arriba
+@export var paraguas_vuelo_s := 1.0          # lo que tarda en salirse
 @export_group("Mazmorra")
 @export var caja_sobrino := Vector2(12, 22)  # px, mientras no tengan dibujo
 @export var sobrinos_x: PackedFloat32Array = [-10, 10]   # px desde el centro de la S
@@ -129,6 +133,9 @@ var _temblor: int                           # pasos que quedan
 var _pausa_caramelo: int                    # pasos que dura el hundimiento en curso
 var _corazones_enteros: int                 # los que se tienen al empezar
 var _vivos: Array[bool] = []                # croissants vivos en el paso anterior
+var _crujiendo := {}                        # celda de hojaldre -> pasos que lleva crujiendo
+var _hinchando := {}                        # celda de hojaldre -> pasos que lleva volviendo
+var _caidos := {}                           # celdas de hojaldre que no estaban en el paso anterior
 
 @onready var _marcador: Label = $Marcador
 @onready var _aviso: Label = $Aviso
@@ -322,6 +329,7 @@ func _physics_process(_delta: float) -> void:
 		_medir_salto(antes)
 		_mover_efectos()
 		_lanzar_efectos()
+		_seguir_hojaldres()
 		if partida.fin:
 			_empezar_cierre()
 		elif _charla:
@@ -499,6 +507,9 @@ func _empezar_de_nuevo() -> void:
 	_temblor = 0
 	_pausa_caramelo = 0
 	efectos.clear()
+	_crujiendo.clear()
+	_hinchando.clear()
+	_caidos.clear()
 	postura.reiniciar()
 	_vivos.clear()
 	if partida:
@@ -539,6 +550,11 @@ func _lanzar_efectos() -> void:
 		_salpicar()
 	if &"capa" in partida.eventos:
 		_soltar_piel()
+	if &"paraguas_roto" in partida.eventos:
+		efectos.append({"sprite": "paraguas", "animacion": "roto", "edad": 0,
+			"pos": rect_de_espalda().position,
+			"vuelo": Vector2(paraguas_vuelo.x * partida.mirando, paraguas_vuelo.y),
+			"dura": roundi(paraguas_vuelo_s * Partida.PASOS_POR_SEGUNDO)})
 	for i in partida.croissants.size():
 		var c := partida.croissants[i]
 		if _vivos[i] and not c.vivo:
@@ -579,6 +595,8 @@ func _efecto(sprite: String, animacion: String, pos: Vector2) -> void:
 
 ## En pasos, lo que tarda en dar una vuelta entera.
 func _duracion(e: Dictionary) -> int:
+	if e.has("dura"):
+		return e.dura
 	var velocidad := sprites.velocidad(e.sprite, e.animacion)
 	if velocidad <= 0:
 		return 0
@@ -720,9 +738,24 @@ func _pintar_apoyado(textura: Texture2D, pies: Vector2, direccion: int) -> void:
 	draw_texture_rect(textura, Rect2(esquina_apoyada(medida, pies), Vector2(medida.x * direccion, medida.y)), false)
 
 
+## Dónde va el paraguas que se lleva. Con el ancho negativo, volteado.
+func rect_de_espalda() -> Rect2:
+	var textura := sprites.textura("paraguas", "espalda")
+	var medida := textura.get_size() if textura else Vector2.ONE * TILE
+	var cuerpo := sprites.textura(NOMBRES[partida.heroe], "quieto")
+	var alto := cuerpo.get_size().y if cuerpo else Partida.ALTO
+	var pies := partida.pos.round() + Vector2(0, roundf(hundido()))
+	var esquina := Vector2(pies.x + paraguas_espalda.x * partida.mirando - floorf(medida.x / 2), pies.y + 1 - alto + paraguas_espalda.y)
+	return Rect2(esquina, Vector2(medida.x * partida.mirando, medida.y))
+
+
 func _dibujar_heroe() -> void:
 	if partida.quemandose == 0 and (partida.invulnerable / parpadeo_pasos) % 2 == 1:
 		return
+	if partida.paraguas:                    # detrás de él
+		var paraguas := sprites.textura("paraguas", "espalda")
+		if paraguas:
+			draw_texture_rect(paraguas, rect_de_espalda(), false)
 	var nombre: String = NOMBRES[partida.heroe]
 	var n := sprites.fotograma(nombre, postura.animacion, postura.pasos)
 	var textura := sprites.textura(nombre, postura.animacion, n)
@@ -735,24 +768,76 @@ func _dibujar_heroe() -> void:
 	_ojo(r, partida.mirando)
 
 
-## Sin dibujo: una caja crema; avisa temblando.
+## Lleva la cuenta de lo que hace cada hojaldre, que es solo dibujo: cruje, cae y vuelve.
+func _seguir_hojaldres() -> void:
+	for h: Vector2i in partida.mapa.hojaldres:
+		var esta := partida.celda(h.x, h.y) == Mapa.HOJALDRE
+		if not esta:
+			if not _caidos.has(h):
+				_caidos[h] = true
+				_efecto("hojaldre", "cae", Vector2(h * TILE))
+			_crujiendo.erase(h)
+			_hinchando.erase(h)
+			continue
+		if _caidos.erase(h):
+			_hinchando[h] = 0
+		elif _hinchando.has(h):
+			_hinchando[h] += 1
+			if _hinchando[h] >= _duracion({"sprite": "hojaldre", "animacion": "vuelve"}):
+				_hinchando.erase(h)
+		if not partida.hojaldre_tiembla(h):
+			_crujiendo.erase(h)
+		elif _crujiendo.has(h):
+			_crujiendo[h] += 1
+		else:
+			_crujiendo[h] = 0
+
+
+## Sprite, animación y fotograma de un hojaldre; vacío mientras está caído.
+func dibujo_de_hojaldre(h: Vector2i) -> Array:
+	if partida.celda(h.x, h.y) != Mapa.HOJALDRE:
+		return []
+	for momento in [["cruje", _crujiendo], ["vuelve", _hinchando]]:
+		if momento[1].has(h):               # de una pasada: se queda en el último
+			var ultimo := _duracion({"sprite": "hojaldre", "animacion": momento[0]}) - 1
+			return ["hojaldre", momento[0], sprites.fotograma("hojaldre", momento[0], mini(momento[1][h], maxi(ultimo, 0)))]
+	return ["hojaldre", "quieto", 0]
+
+
 func _dibujar_hojaldres() -> void:
 	for h in partida.mapa.hojaldres:
-		if partida.celda(h.x, h.y) != Mapa.HOJALDRE:
+		var dibujo := dibujo_de_hojaldre(h)
+		if dibujo.is_empty():
 			continue
-		var r := Rect2(Vector2(h * TILE), Vector2.ONE * TILE)
-		if partida.hojaldre_tiembla(h):
-			r.position.x += 1 if _reloj % 4 < 2 else -1
-		_caja(r, Tono.TARTA)
-		draw_rect(Rect2(r.position + Vector2(3, 5), Vector2(10, 1)), _color(Tono.CONTORNO))
-		draw_rect(Rect2(r.position + Vector2(3, 10), Vector2(10, 1)), _color(Tono.CONTORNO))
+		var textura := sprites.textura(dibujo[0], dibujo[1], dibujo[2])
+		if textura:
+			draw_texture(textura, Vector2(h * TILE))
+		else:
+			_caja(Rect2(Vector2(h * TILE), Vector2.ONE * TILE), Tono.TARTA)
 
 
-## Sin dibujo: un anillo rosa con su agujero; sin color mientras no hace daño.
+func dibujo_de_donut(d: Donut) -> Array:
+	var animacion := "pisado" if d.inofensivo > 0 else "volar"
+	return ["donut", animacion, sprites.fotograma("donut", animacion, _reloj)]
+
+
+## Centrado en su caja. Con el ancho negativo, volteado: mira hacia donde va.
+func rect_de_donut(d: Donut) -> Rect2:
+	var dibujo := dibujo_de_donut(d)
+	var textura := sprites.textura(dibujo[0], dibujo[1], dibujo[2])
+	var medida := textura.get_size() if textura else d.caja().size
+	var rumbo := (d.destino.x - d.origen.x) * (1 if d.hacia_destino else -1)
+	var esquina := (d.caja().get_center() - medida / 2).round()
+	return Rect2(esquina, Vector2(-medida.x if rumbo < 0 else medida.x, medida.y))
+
+
 func _dibujar_donut(d: Donut) -> void:
-	var r := d.caja()
-	_caja(r, Tono.JOSEM if d.inofensivo > 0 else Tono.CORAZON)
-	draw_rect(Rect2((r.position + r.size / 2).round() - Vector2(2, 2), Vector2(4, 4)), _color(Tono.CONTORNO))
+	var dibujo := dibujo_de_donut(d)
+	var textura := sprites.textura(dibujo[0], dibujo[1], dibujo[2])
+	if textura:
+		draw_texture_rect(textura, rect_de_donut(d), false)
+	else:
+		_caja(d.caja(), Tono.CORAZON)
 
 
 func _dibujar_croissant(c: Croissant) -> void:
@@ -783,12 +868,12 @@ func piezas_del_marcador() -> Array:
 	for i in _corazones_enteros:
 		lista.append(["marcador", "corazon" if i < partida.corazones else "corazon_vacio", Vector2(4 + i * 14, 2)])
 	if partida.paraguas:
-		lista.append(["marcador", "paraguas", Vector2(4 + _corazones_enteros * 14 + 2, 2)])
+		lista.append(["paraguas", "marcador", Vector2(4 + _corazones_enteros * 14 + 2, 2)])
 	var total := partida.cogidas.size()
 	for i in total:
 		var x := PANTALLA.x - total * 18 - 2 + i * 18
-		if partida.cogidas[i] and i < COSAS.size():
-			lista.append(["cosa", COSAS[i], Vector2(x, 0)])
+		if partida.cogidas[i] and i < nombres_cosas.size() and not nombres_cosas[i].is_empty():
+			lista.append(["cosa", nombres_cosas[i], Vector2(x, 0)])
 		else:
 			lista.append(["marcador", "cosa_vacia", Vector2(x + 2, 2)])
 	return lista
@@ -802,7 +887,7 @@ func _dibujar_franja() -> void:
 		match pieza[1]:
 			"corazon": draw_rect(Rect2(pieza[2] + Vector2(2, 2), Vector2(8, 8)), _color(Tono.CORAZON))
 			"cosa_vacia": draw_circle(pieza[2] + Vector2(6, 6), 4, _color(Tono.BORDE))
-			"paraguas":
+			"marcador":
 				draw_rect(Rect2(pieza[2] + Vector2(1, 2), Vector2(10, 4)), _color(Tono.CORAZON))
 				draw_rect(Rect2(pieza[2] + Vector2(5, 6), Vector2(2, 6)), _color(Tono.BORDE))
 
@@ -873,6 +958,8 @@ func _dibujar_mazmorra() -> void:
 ## Sin dibujo: un sombrero rojo sobre un palo.
 func _dibujar_paraguas(celda: Vector2i) -> void:
 	var p := _pies(celda)
+	if _pintar_en_el_suelo(["paraguas", "suelo"], p):
+		return
 	draw_rect(Rect2(p + Vector2(-1, -12), Vector2(2, 12)), _color(Tono.CONTORNO))
 	_caja(Rect2(p + Vector2(-8, -17), Vector2(16, 7)), Tono.CORAZON)
 

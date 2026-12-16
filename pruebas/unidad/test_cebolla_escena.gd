@@ -178,5 +178,5 @@ func test_el_dibujo_con_cajas_no_da_errores() -> void:
 		n.partida.cebolla.estado = estado
 		n.notification(CanvasItem.NOTIFICATION_DRAW)
 	n.partida.paraguas = true
-	assert_eq(n.piezas_del_marcador().filter(func(p: Array) -> bool: return p[1] == "paraguas").size(), 1)
+	assert_eq(n.piezas_del_marcador().filter(func(p: Array) -> bool: return p[0] == "paraguas").size(), 1)
 	assert_true(true)

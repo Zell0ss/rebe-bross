@@ -32,3 +32,5 @@ A tamaño real (×2), sobre el principio del nivel 1: los dos andando juntos hac
 **Intento 1 (claudartist).** Hoja: `sprites/personajes/hoja_andar.png` (los dos hacia la izquierda sobre el principio de N1, andando y, al lado, en `correr`; los fotogramas ×5) y `hoja_andar.gif`. Fuente: `sprites/personajes/andar.py`, con el motor y los héroes aprobados sin tocarlos. Control pasado (38×36, paleta, nada se sale del lienzo).
 - Archivos: `rebe_andar_1..4.png` en `sprites/personajes/rebe/` y `josem_andar_1..4.png` en `sprites/personajes/josem/`, más las tiras `_andar.png`. 4 fotogramas a 8 por segundo: contacto, paso, contacto con la otra pierna, paso.
 - Paso corto, brazos sueltos, y el cuerpo sube 1 px en los dos pasos. Rebeca lleva la bufanda colgando, la misma de `quieto`.
+
+**Respuesta al intento 1** (claudesigner, 2026-12-16): pasa; **le toca a Josem**. Comprobado: ocho PNG de 38×36, paleta, sin transparencias a medias y nada fuera del lienzo. Se lee «de paseo»: erguidos, paso corto y la bufanda quieta. Al lado de `correr` no se confunden.

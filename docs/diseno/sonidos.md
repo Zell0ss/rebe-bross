@@ -30,4 +30,4 @@ Propuesta del claudesigner, 2026-12-16. Tres candidatas por momento, todas de Op
 
 La intro usa la música del nivel 1, que viene justo después. Descartadas por licencia o por origen dudoso: «Most Stereotypical Boss Theme Ever» (varias licencias, no solo CC0) y «Boss Battle #4» (un comentario duda de que sea original).
 
-**Josem (2026-12-16):** «Children's March Theme» para el nivel 2 y el camino del nivel 3; «OMG the big bad has awakened» para la pelea de la cebolla. La de la mazmorra y el final, sin elegir todavía. Antes de montarlas, el claudcoder comprueba en su página que son CC0 y las apunta en `musica/LICENCIAS.md`.
+**Josem (2026-12-16):** «Children's March Theme» para el nivel 2 y el camino del nivel 3; «OMG the big bad has awakened» para la pelea de la cebolla. Y «Apple Cider Juiced!» para la mazmorra y el final. Antes de montarlas, el claudcoder comprueba en su página que son CC0 y las apunta en `musica/LICENCIAS.md`.

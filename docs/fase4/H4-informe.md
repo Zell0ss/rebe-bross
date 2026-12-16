@@ -38,3 +38,21 @@ Responde a: 9ce7582
 **Hecho** (6ddde35). La frase sale de 18 a 50, debajo del marcador, en las cinco escenas. La posición está una sola vez: `frase_en`, en `escenas/nivel.gd`, y se ha quitado de los cinco `.tscn`. Prueba nueva: `pruebas/unidad/test_frase_arriba.gd` (posición en las cinco, la sala y el cierre de Brote; antes fallaban las dos primeras, la de Brote ya pasaba y queda de guarda). 341 de 341, en 30 ficheros. `nucleo/` y las grabaciones, sin tocar. Visto en ventana en la sala: no tapa a nadie.
 
 **Gasto:** ninguno. **Desviaciones:** ninguna. **Decisiones que necesito:** ninguna. Falta que Josem vuelva a mirar la sala; el lote 2 sigue sin empezar.
+
+## Lote 2: el arte del nivel 2
+
+Responde a: 9ce7582. Lo pide Josem en el chat el 16 de diciembre, después de ver la sala: «Pues perfecto! sigue metiendo el arte del nivel 2». Se levanta así la parada del lote 1.
+
+**Hecho** (348454c, más 5e72001).
+- Donut: `volar` y `pisado`, centrado en su caja y mirando hacia donde va.
+- Hojaldre: `quieto`, `cruje` de una pasada mientras avisa, `cae` como efecto y `vuelve` al reaparecer. La cuenta es de la escena; `Partida` no sabe nada.
+- Paraguas: en el suelo, a la espalda (`paraguas_espalda`, en datos, con los números de la hoja), el icono del marcador y `roto` saliendo volando atrás y arriba.
+- Cosas: zapatilla, medalla y botella.
+- Dos fallos arreglados de paso: el icono del paraguas salía debajo del nombre (lo vio Josem, 5e72001) y el marcador enseñaba las cosas del nivel 1 al coger las del 2.
+- 353 de 353, en 31 ficheros; prueba nueva `test_arte_nivel2.gd`. `nucleo/` y `pruebas/recorridos/` sin tocar. Visto en ventana, salvo `roto`, que solo está probado sin ventana.
+
+**Gasto:** ninguno.
+
+**Desviaciones:** dos pruebas mías no normativas buscaban el icono del paraguas por su segundo campo; ahora es `["paraguas", "marcador"]` y lo buscan por el primero.
+
+**Decisiones que necesito:** ninguna. Falta que Josem lo juegue. No empiezo el lote 3.

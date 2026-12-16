@@ -103,3 +103,11 @@ Responde a: la revisión del lote 3.
 **Sin comprobar:** cómo suena. No puedo oír: ni el bucle de «Apple Cider», ni los cambios de canción, ni los tres sonidos nuevos. Lo dice Josem.
 
 **Decisiones que necesito:** ninguna. Paro aquí hasta que Josem la escuche. La tarea 14 sigue sin empezar.
+
+## Arreglo: el filtro del paquete
+
+Responde a: c4b0c68
+
+**Hecho** (f789cd6). Las hojas de revisión se excluyen por su nombre (`hoja_*`, `hoja.*`, `*_hoja.py`) y no con `*hoja*`. Prueba nueva `test_paquete.gd`: ningún dibujo de `animaciones.cfg` queda fuera del filtro (fallaba con los diez del hojaldre) y las hojas siguen fuera. 379 de 379, en 34 ficheros. Paquete de prueba en temporal, abierto desde una carpeta vacía: arranca, avanza y **ninguna línea `falta`** (7,8 MB).
+
+**Gasto:** ninguno. **Desviaciones:** ninguna. **Decisiones que necesito:** ninguna. `export/reyes/` espera a que Josem escuche la música.

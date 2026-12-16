@@ -98,6 +98,12 @@ Formato: **D<n> (fecha) — decisión.** Por qué. Quién.
   ofrece «Seguir» y «Empezar de cero». La segunda pregunta «¿Seguro? Se borra lo guardado» y pide A otra vez; B vuelve atrás. Sin
   guardado, la portada no cambia. Así los sobrinos no borran la partida sin querer.
 
+- **D27 (2026-12-16) — La música que no viene en OGG se reduce con el propio Godot.** Claudquitecto. `F-apple-cider-loop.wav` (30 MB,
+  float de 32 bits, estéreo) no se convierte con programas de fuera, porque en este PC no hay ninguno y la consola tiene un solo altavoz.
+  Un script de `herramientas/` lo importa con Godot en mono y a 22 050 Hz, y lo guarda con `AudioStreamWAV.save_to_wav()` como WAV
+  de 16 bits, de unos 4 MB. Ese sí va a git, y la versión original se queda fuera. En el juego se importa con compresión QOA y su bucle.
+  Así cualquiera puede rehacerlo desde la original y el paquete crece menos de 1 MB.
+
 ## Propuestas (sin aprobar)
 
 - **P3 (2026-12-14) — Editor web de sprites para el iPad, con el Apple Pencil.** Idea de Josem, para retocar él mismo. Se decide después del 25.

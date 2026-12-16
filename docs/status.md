@@ -57,7 +57,8 @@ Mapa del nivel 3 («La siesta de la cebolla») y D26 (empezar de cero), aprobado
 H3 encargado al claudcoder: `docs/fase4/H3-encargo.md` (guardado, de un nivel al siguiente, la intro aprobada por Josem, el nivel 3 y el final). El muro del N3 ya mide 6.
 H3 (guardado, intro, nivel 3 y final, con cajas) está hecho y revisado, con 325 pruebas: el juego se juega de principio a fin (`docs/fase4/H3-revision.md`).
 Josem lo ha jugado entero en el PC y abre H4 (2026-12-16). Encargo: `docs/fase4/H4-encargo.md`. Todo el arte de Reyes está aprobado, salvo los sobrinos.
-Siguiente: **claudcoder** monta la cebolla (lote 1) y para; **Josem** la ve en el PC.
+La cebolla de verdad (lote 1) está montada y revisada, con 338 pruebas. La música que pesaba 30 MB se reduce con Godot (D27).
+Siguiente: **Josem** ve la cebolla en el PC (`jugar.bat cebolla`); después, el lote 2.
 El código de Reyes va en la rama `fase4-reyes`. El nivel del 25 se queda en `fase3-graficos`.
 
 Lo que queda de la fase 1: H3 es la consola: su prueba técnica pasa delante en cuanto llegue.

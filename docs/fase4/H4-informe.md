@@ -30,3 +30,11 @@ Ninguno.
 ### Decisiones que necesito
 
 Ninguna para seguir. **PARADA:** Josem quiere ver la cebolla en el PC antes del lote 2.
+
+## Anexo: la frase, arriba
+
+Responde a: 9ce7582
+
+**Hecho** (6ddde35). La frase sale de 18 a 50, debajo del marcador, en las cinco escenas. La posición está una sola vez: `frase_en`, en `escenas/nivel.gd`, y se ha quitado de los cinco `.tscn`. Prueba nueva: `pruebas/unidad/test_frase_arriba.gd` (posición en las cinco, la sala y el cierre de Brote; antes fallaban las dos primeras, la de Brote ya pasaba y queda de guarda). 341 de 341, en 30 ficheros. `nucleo/` y las grabaciones, sin tocar. Visto en ventana en la sala: no tapa a nadie.
+
+**Gasto:** ninguno. **Desviaciones:** ninguna. **Decisiones que necesito:** ninguna. Falta que Josem vuelva a mirar la sala; el lote 2 sigue sin empezar.

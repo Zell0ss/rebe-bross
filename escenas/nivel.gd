@@ -30,13 +30,14 @@ const PIEZA_GRANDE := {Pieza.Tipo.TARTA: 64.0, Pieza.Tipo.GALLETA: 48.0}   # anc
 
 enum Cierre { NO, FRASES, PANTALLA, SENTADOS, CONSOLA }   # qué se ve al llegar; las dos últimas, solo con los sobrinos
 
-## Puesto de cada color en mundo/paleta.hex: ocho rampas de cuatro, de oscuro a claro (docs/estilo.md).
+## Puesto de cada color en mundo/paleta.hex: nueve rampas de cuatro, de oscuro a claro (docs/estilo.md).
 enum Tono {
 	CONTORNO = 0, TINTA = 2, SUELO_OSCURO = 4, SUELO = 5, CROISSANT = 6, GALLETA = 7, GRIETA = 8,
 	BIZCOCHO = 10, BORDE = 11, CIELO = 14, MARCA = 15, HOJA = 17, BROTE = 18, CARAMELO = 21, CORAZON = 22,
 	TARTA = 23, JOSEM = 25, COSA = 27, FRANJA = 28, REBECA = 29,
 	CEBOLLA_1 = 31, CEBOLLA_2 = 30, CEBOLLA_3 = 3,          # una por capa, de lila a piel seca
-	TOTAL = 32,
+	AZUL_SOMBRA = 32, AZUL_OSCURO = 33, AZUL = 34, AZUL_CLARO = 35,   # D28
+	TOTAL = 36,
 }
 
 @export_file("*.txt") var ruta_mapa := "res://niveles/gimnasio.txt"

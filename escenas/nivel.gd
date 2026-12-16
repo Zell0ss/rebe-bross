@@ -29,7 +29,7 @@ const PIELES: Array[String] = ["capa", "capa2", "capa3"]   # la que sale volando
 const PELIGROS := {&"onda": "onda", &"rama": "rama", &"aros": "aro"}   # el dibujo de lo que lanza cada ataque
 const PIEZA_GRANDE := {Pieza.Tipo.TARTA: 64.0, Pieza.Tipo.GALLETA: 48.0}   # ancho desde el que es la grande
 
-enum Cierre { NO, FRASES, PANTALLA }        # qué se ve al llegar a Brote
+enum Cierre { NO, FRASES, PANTALLA, SENTADOS, CONSOLA }   # qué se ve al llegar; las dos últimas, solo con los sobrinos
 
 ## Puesto de cada color en mundo/paleta.hex: ocho rampas de cuatro, de oscuro a claro (docs/estilo.md).
 enum Tono {
@@ -66,10 +66,18 @@ enum Tono {
 @export var paraguas_vuelo := Vector2(-2.5, -3.5) # px por paso al romperse: atrás y arriba
 @export var paraguas_vuelo_s := 1.0          # lo que tarda en salirse
 @export_group("Mazmorra")
-@export var caja_sobrino := Vector2(12, 22)  # px, mientras no tengan dibujo
-@export var sobrinos_x: PackedFloat32Array = [-10, 10]   # px desde el centro de la S
-@export var cosas_x_tiles: PackedFloat32Array = [-3, 3, -5, 5, -7, 7]   # dónde va cada cosa recogida, desde la S
-@export var caja_cosa := Vector2(12, 12)
+@export var caja_sobrino := Vector2(20, 28)  # px que ocupa cada uno, sentado
+@export var sobrinos_x: PackedFloat32Array = [-2, 22]    # px desde el centro de la S
+@export var heroes_sentados_x: PackedFloat32Array = [-54, -28]   # Rebeca y Josem, al sentarse con ellos
+@export var cosas_x_tiles: PackedFloat32Array = [-5.25, 3.5, -6.5, 4.75, -7.75, 6]   # dónde va cada cosa recogida, desde la S
+@export var caja_cosa := Vector2(16, 16)
+@export var cosas_de_antes: Array[String] = ["futbol", "baloncesto", "consola", "zapatilla", "medalla", "botella"]   # tres por nivel
+@export var cojines_x: PackedFloat32Array = [-148, -76, 48]
+@export var merienda_x: PackedFloat32Array = [-163, 108, 126]
+@export_group("Final")
+@export var sentados_s := 5.0                # los cuatro juntos, antes de la consola
+@export var consola_s := 5.0                 # el primer plano, antes de «FIN»
+@export var minimo_escena_s := 1.0           # hasta que B puede adelantar cada uno
 @export_group("Parpadeo")
 @export var parpadeo_pasos := 4              # pasos visible y pasos invisible
 @export_group("Consola")
@@ -100,7 +108,10 @@ var sprites: Sprites                        # los dibujos; lo que falte sale com
 var postura := Postura.new()
 var efectos: Array[Dictionary] = []         # se animan una vez: {sprite, animacion, edad} y pos, o pies y direccion
 
-var _cosas_guardadas := 0                   # las de los niveles anteriores, para la mazmorra
+var _cosas_guardadas: Array[String] = []    # las de los niveles anteriores, para la mazmorra
+var _pasos_escena: int                      # los que lleva SENTADOS o CONSOLA
+var _sala_cerrandose := -1                  # pasos desde que bajó la reja; -1, abierta
+var _salida_abriendose := -1                # lo mismo con la puerta de salida
 var _salida: Vector2                        # dónde empezó el modo automático
 var _pasos_auto: int
 var _fotogramas: int                        # desde el último informe de fps
@@ -330,6 +341,7 @@ func _physics_process(_delta: float) -> void:
 		_mover_efectos()
 		_lanzar_efectos()
 		_seguir_hojaldres()
+		_seguir_puertas()
 		if partida.fin:
 			_empezar_cierre()
 		elif _charla:
@@ -422,17 +434,31 @@ func _decir_silaba() -> void:
 func _seguir_cierre() -> void:
 	if _cierre == Cierre.FRASES:
 		if _seguir_frases():
-			_cierre = Cierre.PANTALLA
+			_cierre = Cierre.SENTADOS if partida.mapa.sobrinos != Mapa.NINGUNA else Cierre.PANTALLA
+			_pasos_escena = 0
 		return
 	var b := Input.is_action_pressed("saltar")
 	var pulsa := b and not _b_antes
 	_b_antes = b
+	if _cierre != Cierre.PANTALLA:
+		_seguir_escena(pulsa)
+		return
 	_pasos_final += 1
 	if pulsa and _final_completo():
 		partida.reiniciar()
 		_empezar_de_nuevo()
 		_soltar_b = true
 		_hay_que_avisar = true
+
+
+## Los cuatro sentados y luego la consola: cada una dura lo suyo o hasta que se pulse B.
+func _seguir_escena(pulsa: bool) -> void:
+	_pasos_escena += 1
+	var dura := sentados_s if _cierre == Cierre.SENTADOS else consola_s
+	var adelanta := pulsa and _pasos_escena > roundi(minimo_escena_s * Partida.PASOS_POR_SEGUNDO)
+	if adelanta or _pasos_escena >= roundi(dura * Partida.PASOS_POR_SEGUNDO):
+		_cierre = Cierre.CONSOLA if _cierre == Cierre.SENTADOS else Cierre.PANTALLA
+		_pasos_escena = 0
 
 
 ## Un paso de frases: B completa la que se escribe o pasa a la siguiente. Verdadero al acabar la última.
@@ -510,6 +536,8 @@ func _empezar_de_nuevo() -> void:
 	_crujiendo.clear()
 	_hinchando.clear()
 	_caidos.clear()
+	_sala_cerrandose = -1
+	_salida_abriendose = -1
 	postura.reiniciar()
 	_vivos.clear()
 	if partida:
@@ -605,7 +633,7 @@ func _duracion(e: Dictionary) -> int:
 
 func _escribir() -> void:
 	_sonar_musica()
-	_marcador.visible = partida != null and _cierre != Cierre.PANTALLA
+	_marcador.visible = partida != null and not _cierre in [Cierre.PANTALLA, Cierre.CONSOLA]
 	var hablan := _cierre == Cierre.FRASES or _charla
 	_frase_label.visible = partida != null and hablan and not _pausado
 	_aviso.visible = partida == null or _pausado or _cierre == Cierre.PANTALLA
@@ -632,7 +660,11 @@ func _draw() -> void:
 		return
 	draw_rect(Rect2(Vector2.ZERO, PANTALLA), _color(Tono.CIELO))
 	var origen := _vista
+	if _cierre == Cierre.CONSOLA:
+		_dibujar_consola()
+		return
 	Fondo.pintar(self, sprites, origen, PANTALLA)
+	_dibujar_interior(origen)
 	if _temblor > 0:
 		origen.x += temblor_px if _temblor % 2 == 0 else -temblor_px
 	draw_set_transform(-origen)
@@ -646,7 +678,9 @@ func _draw() -> void:
 	_dibujar_puertas()
 	_dibujar_piezas()
 	_dibujar_cebolla()
-	if not hundiendose:
+	if _cierre == Cierre.SENTADOS:
+		_dibujar_heroes_sentados()
+	elif not hundiendose:
 		_dibujar_heroe()                    # por delante: el dibujo es más ancho que la caja
 	_dibujar_peligros()
 	_dibujar_caramelo(origen)
@@ -918,9 +952,17 @@ func _dibujar_objetos() -> void:
 
 ## Lo recogido en los niveles 1 y 2 sale alrededor de los sobrinos.
 func ensenar_mazmorra(guardado: Guardado) -> void:
-	_cosas_guardadas = 0
+	_cosas_guardadas = []
 	for numero in [1, 2]:
-		_cosas_guardadas += (guardado.cogidas.get(numero, []) as Array).count(true)
+		var cogidas: Array = guardado.cogidas.get(numero, [])
+		for i in cogidas.size():
+			var cual: int = (numero - 1) * 3 + i
+			if cogidas[i] and i < 3 and cual < cosas_de_antes.size():
+				_cosas_guardadas.append(cosas_de_antes[cual])
+
+
+func nombres_de_la_mazmorra() -> Array[String]:
+	return _cosas_guardadas.duplicate()
 
 
 func cajas_de_sobrinos() -> Array[Rect2]:
@@ -936,9 +978,21 @@ func cosas_de_la_mazmorra() -> Array[Rect2]:
 	var cajas: Array[Rect2] = []
 	if partida == null or partida.mapa.sobrinos == Mapa.NINGUNA:
 		return cajas
-	for i in mini(_cosas_guardadas, cosas_x_tiles.size()):
+	for i in mini(_cosas_guardadas.size(), cosas_x_tiles.size()):
 		cajas.append(_apoyada_en(partida.mapa.sobrinos, cosas_x_tiles[i] * TILE, caja_cosa))
 	return cajas
+
+
+## Cojines y merienda: [animación, fotograma, pies].
+func atrezo_de_la_mazmorra() -> Array:
+	var lista := []
+	if partida == null or partida.mapa.sobrinos == Mapa.NINGUNA:
+		return lista
+	var s := partida.mapa.sobrinos
+	for grupo in [["cojin", cojines_x], ["merienda", merienda_x]]:
+		for i in grupo[1].size():
+			lista.append([grupo[0], i, Vector2((s.x + 0.5) * TILE + grupo[1][i], (s.y + 1) * TILE)])
+	return lista
 
 
 func _apoyada_en(celda: Vector2i, x: float, medida: Vector2) -> Rect2:
@@ -946,13 +1000,76 @@ func _apoyada_en(celda: Vector2i, x: float, medida: Vector2) -> Rect2:
 	return Rect2(pies - Vector2(medida.x / 2, medida.y), medida)
 
 
-## Sin dibujo: dos cajas con ojos, y lo recogido en cajitas.
+## Levantan la cabeza mientras hablan; antes y después, juegan.
+func dibujo_de_sobrino(i: int) -> Array:
+	var sprite: String = ["sobrinoa", "sobrinob"][i]
+	if _cierre == Cierre.FRASES:
+		return [sprite, "hablar", sprites.fotograma(sprite, "hablar", _reloj) if _escribiendo() else 0]
+	return [sprite, "jugar", sprites.fotograma(sprite, "jugar", _reloj)]
+
+
+## [sprite, pies] de Rebeca y Josem sentados.
+func heroes_sentados() -> Array:
+	var lista := []
+	var s := partida.mapa.sobrinos
+	for i in heroes_sentados_x.size():
+		lista.append([["rebe", "josem"][i], Vector2((s.x + 0.5) * TILE + heroes_sentados_x[i], (s.y + 1) * TILE)])
+	return lista
+
+
+func _dibujar_heroes_sentados() -> void:
+	for h in heroes_sentados():
+		_pintar_en_el_suelo([h[0], "sentado"], h[1])
+
+
 func _dibujar_mazmorra() -> void:
-	for r in cosas_de_la_mazmorra():
-		_caja(r, Tono.COSA)
-	for r in cajas_de_sobrinos():
-		_caja(r, Tono.JOSEM)
-		_ojo(r, -1)
+	for pieza in atrezo_de_la_mazmorra():
+		var textura := sprites.textura("mazmorra", pieza[0], pieza[1])
+		if textura:
+			_pintar_apoyado(textura, pieza[2], 1)
+	var cosas := cosas_de_la_mazmorra()
+	for i in cosas.size():
+		var textura := sprites.textura("cosa", _cosas_guardadas[i])
+		if textura:
+			draw_texture(textura, cosas[i].position.round())
+		else:
+			_caja(cosas[i], Tono.COSA)
+	var sitios := cajas_de_sobrinos()
+	for i in sitios.size():
+		var dibujo := dibujo_de_sobrino(i)
+		var textura := sprites.textura(dibujo[0], dibujo[1], dibujo[2])
+		if textura:                         # sentados miran a la izquierda y no se voltean
+			_pintar_apoyado(textura, Vector2(sitios[i].get_center().x, sitios[i].end.y), 1)
+		else:
+			_caja(sitios[i], Tono.JOSEM)
+			_ojo(sitios[i], -1)
+
+
+## La parte de la pantalla que es dentro de la casa: de la reja en adelante.
+func rect_de_interior(origen: Vector2) -> Rect2:
+	if partida == null or partida.mapa.puerta_sala.is_empty():
+		return Rect2()
+	var x := maxf(partida.mapa.puerta_sala[0].x * TILE - roundf(origen.x), 0.0)
+	if x >= PANTALLA.x:
+		return Rect2()
+	return Rect2(x, 0, PANTALLA.x - x, PANTALLA.y)
+
+
+## Fijo a la pantalla: se recorta, no se mueve.
+func _dibujar_interior(origen: Vector2) -> void:
+	var r := rect_de_interior(origen)
+	var textura := sprites.textura("mazmorra", "interior")
+	if r.has_area() and textura:
+		draw_set_transform(Vector2.ZERO)
+		draw_texture_rect_region(textura, r, r)
+
+
+func _dibujar_consola() -> void:
+	draw_set_transform(Vector2.ZERO)
+	draw_rect(Rect2(Vector2.ZERO, PANTALLA), _color(Tono.FRANJA))
+	var textura := sprites.textura("consola", "jugar", sprites.fotograma("consola", "jugar", _reloj))
+	if textura:
+		draw_texture(textura, ((PANTALLA - textura.get_size()) / 2).floor())
 
 
 ## Sin dibujo: un sombrero rojo sobre un palo.
@@ -1120,14 +1237,51 @@ func _color(tono: Tono) -> Color:
 # --- La sala de la cebolla, con cajas ---
 
 ## Las puertas son pared mientras estén cerradas; se marcan para distinguirlas del resto.
+## Cuánto lleva moviéndose cada puerta, que es solo dibujo.
+func _seguir_puertas() -> void:
+	_sala_cerrandose = _sala_cerrandose + 1 if partida.sala_cerrada else -1
+	_salida_abriendose = _salida_abriendose + 1 if partida.salida_abierta else -1
+
+
+## [sprite, animación, fotograma] de una puerta: quieta, moviéndose una vez y quieta.
+func _dibujo_de_puerta(sprite: String, pasos: int, antes: String, moviendose: String, despues: String) -> Array:
+	if pasos < 0:
+		return [sprite, antes, 0]
+	if pasos < _duracion({"sprite": sprite, "animacion": moviendose}):
+		return [sprite, moviendose, sprites.fotograma(sprite, moviendose, pasos)]
+	return [sprite, despues, 0]
+
+
+func dibujo_de_puerta_sala() -> Array:
+	return _dibujo_de_puerta("puerta_sala", _sala_cerrandose, "abierta", "cerrar", "cerrada")
+
+
+func dibujo_de_puerta_salida() -> Array:
+	return _dibujo_de_puerta("puerta_salida", _salida_abriendose, "cerrada", "abrir", "abierta")
+
+
+## Encajada en sus celdas y 1 px hundida en el suelo, como los pies.
+func esquina_de_puerta(celdas: Array) -> Vector2:
+	var arriba: Vector2i = celdas[0]
+	for c: Vector2i in celdas:
+		if c.y < arriba.y:
+			arriba = c
+	return Vector2(arriba * TILE) + Vector2(0, 1)
+
+
 func _dibujar_puertas() -> void:
 	var m := partida.mapa
-	if partida.sala_cerrada:
-		for c in m.puerta_sala:
-			_caja(Rect2(c * TILE, Vector2.ONE * TILE), Tono.BIZCOCHO)
-	if not partida.salida_abierta:
-		for c in m.puerta_salida:
-			_caja(Rect2(c * TILE, Vector2.ONE * TILE), Tono.CARAMELO)
+	var puertas := [[m.puerta_sala, dibujo_de_puerta_sala(), partida.sala_cerrada, Tono.BIZCOCHO],
+		[m.puerta_salida, dibujo_de_puerta_salida(), not partida.salida_abierta, Tono.CARAMELO]]
+	for p in puertas:
+		if p[0].is_empty():
+			continue
+		var textura := sprites.textura(p[1][0], p[1][1], p[1][2])
+		if textura:
+			draw_texture(textura, esquina_de_puerta(p[0]))
+		elif p[2]:
+			for c: Vector2i in p[0]:
+				_caja(Rect2(c * TILE, Vector2.ONE * TILE), p[3])
 
 
 ## Qué dibujo le toca ahora: [sprite, animación, fotograma].

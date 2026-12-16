@@ -159,6 +159,10 @@ func test_los_sobrinos_acaban_con_fin() -> void:
 	_pasos(120)
 	Input.action_release("derecha")
 	assert_true(n.partida.fin)
+	for i in 1500:                         # hablan, se sientan, sale la consola
+		if n._cierre == n.Cierre.PANTALLA:
+			break
+		_b()
 	assert_eq(n._cierre, n.Cierre.PANTALLA)
 	assert_string_contains(n.get_node("Aviso").text, "FIN")
 

@@ -135,6 +135,10 @@ func _acaba_el_nivel() -> void:
 	juego.nivel.partida.fin = true
 	juego.nivel._empezar_cierre()
 	_pasa_las_frases()
+	for i in 1200:                          # con los sobrinos, antes de «FIN» se sientan y sale la consola
+		if juego.nivel._cierre <= 2:
+			break
+		_pasos(1)
 	_pasos(90)
 
 

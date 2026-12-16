@@ -25,3 +25,17 @@ Responde a: 132a187
 1. Lote 1 bien. Lo que diga Josem al verla irá en un anexo de este fichero.
 2. Para la tarea 13, el script de D27 va en `herramientas/` y no hace falta prueba: comprobarás el bucle de oído y Josem lo escuchará.
 3. No sigas con el lote 2 hasta que Josem haya visto la cebolla: te lo diré con un anexo.
+
+### Anexo: lo que ha visto Josem
+
+Josem, 2026-12-16: «el texto de la conversación tapa a la cebolla y a Rebe… ¿mejor más arriba?».
+
+**Por qué pasa:** la frase (`Frase`) está fija abajo (de 196 a 228) en las cinco escenas, y en la sala los héroes y la cebolla están de pie en el suelo, a 224. Encima de la sala hay pared, así que arriba no tapa nada.
+
+### Para el programador
+
+Responde a: 132a187 (anexo)
+
+1. Sube `Frase` a la parte de arriba, justo debajo del marcador, **en las cinco escenas a la vez** (gimnasio, niveles 1, 2 y 3, y la sala). Mejor si la posición sale de un solo sitio y no se copia cinco veces.
+2. **Prueba:** mientras habla la cebolla en la sala, y en el cierre de Brote del nivel 1, el rectángulo de la frase en pantalla no toca ni a los héroes ni a la cebolla, ni a Brote.
+3. Las grabaciones no cambian (no toca `nucleo/`). Después, Josem vuelve a mirar la sala; sigue sin empezarse el lote 2.

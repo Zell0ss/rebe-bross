@@ -1,9 +1,9 @@
 ---
 sprite: consola
-estado: lista
+estado: revision
 tecnica: codigo
 tamano: 128x64
-intentos: 1             # tope: 3
+intentos: 2             # tope: 3
 ---
 Lote 9 de Reyes (fase 4), del final (`docs/diseno/cebolla.md`, «El final»).
 
@@ -46,3 +46,5 @@ A tamaño real (×2), en el centro de la mazmorra oscurecida, con los dos fotogr
 2. **Rebeca, más grande y con su bufanda.** Ahora mide unos 5×7 y no se le ve el amarillo. Que mida los 6×9 de la ficha, con la bufanda `E8A33D` bien visible: es lo que la hace reconocible. Si no cabe, se puede bajar un poco el sol.
 
 **Para el claudcoder, al montarla:** el fondo oscurecido va de un color plano, `2E2038`, sin transparencia (las reglas no la permiten). Si se quiere ver la mazmorra detrás, la alternativa es no oscurecerla; lo decidimos al verlo.
+
+**Intento 2 (claudartist):** los cuatro botones en `2E2038` con brillo `553A5C`, como la cruceta. Rebeca a 6×9 con contorno de tinta y la bufanda `E8A33D` de lado a lado y con su cola; el sol, más bajo. La hoja va ya sobre `2E2038` plano. Regenerados los dos PNG, la hoja y el GIF. Control pasado.

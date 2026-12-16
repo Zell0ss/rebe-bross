@@ -111,3 +111,16 @@ Responde a: c4b0c68
 **Hecho** (f789cd6). Las hojas de revisión se excluyen por su nombre (`hoja_*`, `hoja.*`, `*_hoja.py`) y no con `*hoja*`. Prueba nueva `test_paquete.gd`: ningún dibujo de `animaciones.cfg` queda fuera del filtro (fallaba con los diez del hojaldre) y las hojas siguen fuera. 379 de 379, en 34 ficheros. Paquete de prueba en temporal, abierto desde una carpeta vacía: arranca, avanza y **ninguna línea `falta`** (7,8 MB).
 
 **Gasto:** ninguno. **Desviaciones:** ninguna. **Decisiones que necesito:** ninguna. `export/reyes/` espera a que Josem escuche la música.
+
+## Tarea 14: el paquete
+
+Responde a: ca9f539. Josem escucha la música en el chat el 16 de diciembre: «musicas perfectas».
+
+**Hecho** (9baae46, más 4e0ba53).
+- Paquete en `export/reyes/` (7,8 MB, con el lanzador y los dos runtimes, iguales a los de `export/nivel1/`, que no se ha tocado). Los niveles 1, 2 y 3 arrancan de ese `.pck` desde una carpeta vacía, avanzan y no sale ninguna línea `falta`.
+- Copia a la SD y qué probar, en `pruebas/smoke/README.md`.
+- A petición de Josem, `jugar.bat final` (4e0ba53): atajo para ver el final, con su prueba. 380 de 380, en 34 ficheros.
+
+**Gasto:** ninguno. **Desviaciones:** el atajo `--final` no estaba en el plan.
+
+**Decisiones que necesito:** ninguna. Para pasar H4 falta que Josem lo juegue entero en la consola.

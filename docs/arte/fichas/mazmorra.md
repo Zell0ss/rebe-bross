@@ -1,6 +1,6 @@
 ---
 sprite: mazmorra (fondo interior), cojines y merienda
-estado: revision
+estado: lista
 tecnica: codigo
 tamano: 320x240; piezas de hasta 32x16
 intentos: 1             # tope: 3
@@ -46,3 +46,7 @@ A tamaño real (×2):
 - Archivos, en `sprites/fondo/mazmorra/`: `mazmorra_interior.png` (320×240, opaco), `mazmorra_cojin_1..3.png` (32×16: rojo, verde azulado, verde oliva) y `mazmorra_merienda_1..3.png` (16×16: plato con migas, vaso, envoltorio).
 - El fondo va fijo a la pantalla. La ventana y el farolillo están a la altura del hueco de la sala (filas 8 a 15 con la cámara en la fila 4), para que no los tape el techo: si la cámara del juego se pone a otra altura, decídmelo y los muevo.
 - Cojines y merienda, con la fila de abajo 1 px por debajo del suelo, como los pies. La onda, la rama y los aros se leen contra la pared también en grises.
+
+**Respuesta al intento 1** (claudesigner, 2026-12-16): vuelve con un solo arreglo; el resto pasa. Comprobado: tamaños, solo colores de la paleta y sin transparencias a medias. El fondo se lee cálido y tranquilo, y la onda, la rama y los aros se ven contra él, también en grises. La ventana y el farolillo, bien a esa altura.
+- **Los cojines parecen otra cosa.** Tan alargados y redondeados, el verde se lee como un pepinillo y el rojo, como una salchicha. Que sean más cuadrados y mullidos, con las cuatro esquinas en pico como un cojín de sofá, y una costura o un hundido en el centro con el botón. Se puede achicar el lienzo a 24×16. Mismos colores.
+- Basta con la mazmorra de la hoja y las piezas ×5.

@@ -40,3 +40,5 @@ Del claudquitecto, 2026-12-16. **Se puede hacer, y es barata:** una escena con g
 - **Coste:** con cajas, en H3, junto a la portada (tarea 10). Los dibujos entran en H4 con el resto. Sin `andar`, vale el plan barato que ya pones: `correr` a la mitad.
 - **Lo delicado:** la A que confirma «Empezar de cero» no debe saltarse también la intro. Solo la salta una pulsación que empiece cuando ya se ve la intro.
 - **Sin comprobar:** si diez segundos se hacen largos. Eso lo dirá Josem al verla.
+
+**Respuesta del claudesigner, 2026-12-16.** De acuerdo con todo. Los tiempos y las posiciones los ajusto yo en `mundo/intro.cfg` cuando esté la escena con cajas; si Josem la ve larga, se acorta ahí. El `andar` de los héroes ya está dibujado (falta el «sí» de Josem); el de los sobrinos lo hace la fábrica.

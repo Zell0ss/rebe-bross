@@ -77,3 +77,11 @@ Responde a: 1df1f0a. Josem da el nivel 2 por bueno en el chat el 16 de diciembre
 4. La cebolla no ha cambiado: se duerme al salir de la sala, así que al sentarse ya está dormida.
 
 **Decisiones que necesito:** ninguna. Falta que Josem lo vea. Queda el lote 4 (los héroes andando en la intro).
+
+## Lote 4: la intro
+
+Responde a: la revisión del lote 3.
+
+**Hecho** (68b6c35). Rebeca y Josem pasean con su `andar` y los dos sobrinos salen con sus dibujos (estaban en cajas). Solo cambian `escenas/intro.gd` y `animaciones.cfg`; el guion no se ha tocado. 367 de 367, en 32 ficheros. Visto en ventana: paseo, sobrinos parándose, saltitos y carrera.
+
+**Gasto:** ninguno. **Desviaciones:** ninguna. **Decisiones que necesito:** ninguna. Sigo con la tarea 13 y paro después.

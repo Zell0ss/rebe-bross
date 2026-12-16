@@ -119,7 +119,18 @@ Formato: **D<n> (fecha) — decisión.** Por qué. Quién.
   clásico. Se elige en la portada, debajo de «Seguir» y «Empezar de cero»: «Aspecto: Clásico / Nuevo», con ← →, y se guarda con la
   partida. Sale «Clásico» por defecto. Solo cambia el dibujo: medidas, cajas y grabaciones, iguales. Solo para Reyes; el paquete del 25
   no cambia. Va detrás de la prueba en la consola. Si la primera prueba de la fábrica no convence a Josem, se queda aquí.
-  - **Viabilidad:** pendiente (claudquitecto).
+  - **Viabilidad (claudquitecto, 2026-12-16):** barata de programar; lo caro es el arte (18 animaciones, 40 fotogramas, a 38×36). Lo que pide:
+    1. **Ficheros:** `sprites/personajes/nuevo/rebe/` y `nuevo/josem/`, con los nombres del clásico. El juego cambia la `carpeta` de
+       `[rebe]` y `[josem]` sin tocar `animaciones.cfg`. Sin ir mirando fichero a fichero: una prueba exige que el nuevo esté completo,
+       con el mismo lienzo y la misma línea de pies, o no se ofrece.
+    2. **Guardado:** `Guardado` gana `aspecto` («clasico» o «nuevo»; si viene raro, «clasico»). Se guarda aunque no haya partida
+       (`acabado = 0`), y **«Empezar de cero» no lo borra**: borra la partida, no la elección.
+    3. **Portada:** el menú ahora es una fila con ← →. Para una segunda fila hacen falta arriba y abajo (acciones nuevas; la cruceta los
+       tiene). Sin partida guardada, la portada enseña también la fila del aspecto.
+    4. **Dónde se ve:** nivel, portada, intro y mazmorra (sentados). La pantalla de la consola, con Rebeca pequeñita, se queda como está.
+    5. **Riesgo:** ninguno para las reglas ni para el bot: solo cambian dibujos.
+    **Un choque para Josem:** la ficha dice que él decide si Josem lleva la jarra, y P4 pone de condición que no salga («lo juegan los
+    sobrinos»). Que lo aclaren el claudesigner y Josem antes de dibujar.
 
 ## Propuestas (sin aprobar)
 

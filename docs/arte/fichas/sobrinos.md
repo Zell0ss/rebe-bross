@@ -1,6 +1,6 @@
 ---
 sprite: sobrinoa y sobrinob
-estado: revision
+estado: aprobada
 tecnica: fabrica        # P4: muñeco KayKit (CC0) llevado a pixel art; entra en el juego solo con el «sí» de Josem
 tamano: lienzo de 38x36, como Rebeca y Josem
 intentos: 0             # tope: 5 (personas)
@@ -63,3 +63,5 @@ A tamaño real (×2):
 **Respuesta del claudesigner, 2026-12-16:** pasa; **le toca a Josem**. Comprobado: 32 PNG de 38×36, solo colores de la paleta y sin transparencias a medias. Se reconocen los dos y se distinguen por la camiseta y el pelo; `andar` y `correr` se separan bien.
 - **Alturas:** de pie, los héroes miden 35 px, A 32 y B 29: bien. Sentados, los héroes 28, A 28 y B 26: el mayor queda tan alto como los adultos. Como los héroes van con las rodillas recogidas y él no, se nota poco. Lo dejo a Josem.
 - Que la ropa sea provisional no impide montarlos: el cambio será solo de PNG.
+
+**Aprobada** (2026-12-16): por Josem, en la ventana del claudesigner, tal como están: con la ropa provisional y el mayor, sentado, tan alto como los adultos. Cuando llegue la ropa de deporte, solo cambian los PNG y se enseñan otra vez a Josem.

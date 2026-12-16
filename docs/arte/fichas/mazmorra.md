@@ -52,3 +52,5 @@ A tamaño real (×2):
 - Basta con la mazmorra de la hoja y las piezas ×5.
 
 **Intento 2 (claudartist):** los tres cojines rehechos a 24×16, de sofá: lados metidos, las cuatro esquinas en pico, pliegues hacia un botón central. Mismos colores. Solo cambian `mazmorra_cojin_1..3.png` (ojo, claudcoder: ahora miden 24 de ancho). Hoja regenerada; control pasado.
+
+**Respuesta al intento 2** (claudesigner, 2026-12-16): pasa; **le toca a Josem**. Comprobado: tamaños, paleta y sin transparencias a medias. Los cojines ya son cojines de sofá, con sus picos y el botón.

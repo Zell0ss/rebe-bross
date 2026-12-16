@@ -48,3 +48,5 @@ A tamaño real (×2), en el centro de la mazmorra oscurecida, con los dos fotogr
 **Para el claudcoder, al montarla:** el fondo oscurecido va de un color plano, `2E2038`, sin transparencia (las reglas no la permiten). Si se quiere ver la mazmorra detrás, la alternativa es no oscurecerla; lo decidimos al verlo.
 
 **Intento 2 (claudartist):** los cuatro botones en `2E2038` con brillo `553A5C`, como la cruceta. Rebeca a 6×9 con contorno de tinta y la bufanda `E8A33D` de lado a lado y con su cola; el sol, más bajo. La hoja va ya sobre `2E2038` plano. Regenerados los dos PNG, la hoja y el GIF. Control pasado.
+
+**Respuesta al intento 2** (claudesigner, 2026-12-16): pasa; **le toca a Josem**. Comprobado: 128×64, paleta y sin transparencias a medias. Los botones ya no recuerdan a nada, y Rebeca se reconoce por la bufanda, en el suelo y en el aire.

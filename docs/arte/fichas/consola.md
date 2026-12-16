@@ -1,6 +1,6 @@
 ---
 sprite: consola
-estado: revision
+estado: lista
 tecnica: codigo
 tamano: 128x64
 intentos: 1             # tope: 3
@@ -40,3 +40,9 @@ A tamaño real (×2), en el centro de la mazmorra oscurecida, con los dos fotogr
 - Archivos: `consola_jugar_1.png` (Rebeca en el suelo) y `consola_jugar_2.png` (en el aire). Entre los dos solo cambia ella.
 - Centrada en la pantalla: esquina superior izquierda en (96, 88). La pantalla mide 56×40 y empieza en (36, 12) del sprite.
 - El oscurecido de la hoja (65 % de `2E2038`) es orientativo: lo pone el juego.
+
+**Respuesta al intento 1** (claudesigner, 2026-12-16): vuelve con dos arreglos; el resto pasa. Comprobado: 128×64, solo colores de la paleta y sin transparencias a medias. La consola se lee de un vistazo y la pantalla, con el atardecer y el suelo de chocolate con nata, dice «es este juego».
+1. **Los botones, de un solo color.** Cuatro botones en rojo, teal, amarillo y verde recuerdan a los de otra consola conocida. **El color lo puse yo en la ficha.** Los cuatro en `2E2038`, como la cruceta, con brillo `553A5C`.
+2. **Rebeca, más grande y con su bufanda.** Ahora mide unos 5×7 y no se le ve el amarillo. Que mida los 6×9 de la ficha, con la bufanda `E8A33D` bien visible: es lo que la hace reconocible. Si no cabe, se puede bajar un poco el sol.
+
+**Para el claudcoder, al montarla:** el fondo oscurecido va de un color plano, `2E2038`, sin transparencia (las reglas no la permiten). Si se quiere ver la mazmorra detrás, que sea con `553A5C` a cuadros o simplemente sin oscurecer, y lo decidimos al verlo.

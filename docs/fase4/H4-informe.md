@@ -85,3 +85,21 @@ Responde a: la revisión del lote 3.
 **Hecho** (68b6c35). Rebeca y Josem pasean con su `andar` y los dos sobrinos salen con sus dibujos (estaban en cajas). Solo cambian `escenas/intro.gd` y `animaciones.cfg`; el guion no se ha tocado. 367 de 367, en 32 ficheros. Visto en ventana: paseo, sobrinos parándose, saltitos y carrera.
 
 **Gasto:** ninguno. **Desviaciones:** ninguna. **Decisiones que necesito:** ninguna. Sigo con la tarea 13 y paro después.
+
+## Tarea 13: música y sonidos
+
+Responde a: la revisión del lote 3.
+
+**Hecho** (178ab48).
+- Música: «Children's March» en el nivel 2 y el camino del 3; «OMG the big bad has awakened» con la puerta de la sala cerrada (al volver al banco vuelve la del camino); «Apple Cider» desde que la cebolla se rinde y hasta «FIN». Qué suena en cada momento sale de tres rutas en cada escena.
+- D27: `herramientas/reducir_musica.gd` deja la de 30 MB en 3,8 MB (86 s, mono, 22 050 Hz), importada con QOA y bucle hacia delante.
+- Sonidos propios para `donut`, `hojaldre_tiembla` y `hojaldre_cae`, que sonaban con uno prestado (se quita `SUENA_COMO`). `sonidos.py --comprobar` pasa.
+- 377 de 377, en 33 ficheros; prueba nueva `test_musica_reyes.gd`.
+
+**Gasto:** ninguno.
+
+**Desviaciones:** la música del final entra al abrirse la salida, con la cebolla recién rendida, y no al pisar la mazmorra. Y no se calla en la pantalla de «FIN».
+
+**Sin comprobar:** cómo suena. No puedo oír: ni el bucle de «Apple Cider», ni los cambios de canción, ni los tres sonidos nuevos. Lo dice Josem.
+
+**Decisiones que necesito:** ninguna. Paro aquí hasta que Josem la escuche. La tarea 14 sigue sin empezar.

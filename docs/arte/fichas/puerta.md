@@ -1,9 +1,9 @@
 ---
 sprite: puerta_sala y puerta_salida
-estado: lista
+estado: revision
 tecnica: codigo
 tamano: 16x48 (3 tiles de alto)
-intentos: 0             # tope: 3
+intentos: 1             # tope: 3
 ---
 Lote 7 de Reyes (fase 4), del nivel 3 (`niveles/N3.txt`, `docs/diseno/niveles/N3.md`).
 
@@ -43,3 +43,10 @@ A tamaño real (×2), la sala de `niveles/N3.txt` entera (columnas 81 a 100), co
 1. Los héroes entrando con la reja abierta; luego, cerrada detrás de ellos.
 2. La cebolla en su sitio con la salida cerrada detrás; luego, con la cebolla rendida a un lado y la salida abierta.
 3. En grises: la reja se distingue de la pared y del bizcocho, y la salida, de la pared.
+
+## Revisión
+**Intento 1 (claudartist).** Hoja: `sprites/objetos/puerta/hoja_puertas.png` (la sala de N3 en los tres momentos, en color y en grises, y los fotogramas ×4). Fuente: `dibujar.py`, todo por código. Control pasado (16×48, paleta).
+- Archivos: `puerta_sala_abierta_1.png`, `puerta_sala_cerrar_1..3.png`, `puerta_sala_cerrada_1.png`, `puerta_salida_cerrada_1.png`, `puerta_salida_abrir_1..3.png` y `puerta_salida_abierta_1.png`.
+- Colocación (la de la hoja): esquina superior izquierda en la columna de la puerta, a `13·16 + 1` px, o sea, las tres celdas `|` o `X` bajadas 1 px: la fila de abajo entra 1 px en el suelo.
+- `cerrar`: la reja baja hasta las filas 14, 27 y 40, y después entra `cerrada`. `abrir`: salta el cerrojo y la hoja sube 18 y 34 px sobre la luz; después, `abierta`.
+- En `cerrada`, los huecos de la reja son transparentes: se ve lo que haya detrás.

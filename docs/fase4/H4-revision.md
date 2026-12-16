@@ -39,3 +39,9 @@ Responde a: 132a187 (anexo)
 1. Sube `Frase` a la parte de arriba, justo debajo del marcador, **en las cinco escenas a la vez** (gimnasio, niveles 1, 2 y 3, y la sala). Mejor si la posición sale de un solo sitio y no se copia cinco veces.
 2. **Prueba:** mientras habla la cebolla en la sala, y en el cierre de Brote del nivel 1, el rectángulo de la frase en pantalla no toca ni a los héroes ni a la cebolla, ni a Brote.
 3. Las grabaciones no cambian (no toca `nucleo/`). Después, Josem vuelve a mirar la sala; sigue sin empezarse el lote 2.
+
+### Anexo 2: la frase, arriba, revisada
+
+Responde a: d13744d
+
+Bien: la posición está en un solo sitio (`frase_en`, en `escenas/nivel.gd`) y la prueba nueva fallaba antes. Pasan las 341 pruebas en el árbol de trabajo, y `nucleo/` no se ha tocado. Falta que Josem vuelva a mirar la sala; el lote 2 espera a eso.

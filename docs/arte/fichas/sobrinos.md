@@ -5,24 +5,24 @@ tecnica: fabrica        # P4: muñeco KayKit (CC0) llevado a pixel art; entra en
 tamano: lienzo de 38x36, como Rebeca y Josem
 intentos: 0             # tope: 5 (personas)
 ---
-Lote 6 de Reyes (fase 4), en «Fichas que faltan» de `docs/fase4/PLAN.md`. Los hace la fábrica de personajes (P4) a partir de la prueba que Josem vio en la sesión de la fábrica: cabeza Knight, pelo corto con flequillo, giro de 30°, sin retoque. Esa prueba está fuera del repo (`D:\data\character-factory\spike\cf\output\sobrinos_x2.png`) y aquí no cuenta como aprobada hasta que Josem lo diga en esta ventana.
+Lote 6 de Reyes (fase 4), en «Fichas que faltan» de `docs/fase4/PLAN.md`. Los hace la fábrica de personajes (P4) a partir de la prueba que Josem vio en la sesión de la fábrica: cabeza Knight, pelo corto con flequillo, giro de 30°, sin retoque. Esa prueba está fuera del repo (`D:\data\character-factory\spike\cf\output\sobrinos_x2.png`). **Josem aprueba su cara tal como sale, sin retoque** (2026-12-16, en la ventana del claudesigner).
 
 ## Para qué sirve
-El final del juego (`docs/diseno/cebolla.md`, «El final»): detrás de la puerta de la cebolla, los dos sobrinos están sentados en el suelo de la mazmorra, de espaldas, jugando a la Penny Arcade. Al llegar Rebeca y Josem, giran la cabeza y hablan sin soltar la consola. Tienen que leerse como dos niños deportistas, distintos entre sí y de los héroes.
+El final del juego (`docs/diseno/cebolla.md`, «El final»): detrás de la puerta de la cebolla, los dos sobrinos están sentados en el suelo de la mazmorra, de lado y un poco de frente, mirando a la izquierda, jugando a la Penny Arcade. Al llegar Rebeca y Josem por la izquierda, levantan la cabeza y hablan sin soltar la consola. Tienen que leerse como dos niños deportistas, distintos entre sí y de los héroes.
 
 ## Rasgos
 1. Niños, más bajos que Rebeca y Josem, con la cabeza grande de la prueba.
 2. Pelo negro corto con flequillo. **A** (11 años), más levantado por arriba; **B** (9 años), más aplastado.
 3. Ropa de deporte: camiseta de color liso, pantalón corto y zapatillas blancas. Sin dorsales, ni letras ni escudos.
-4. La consola en las manos: un rectángulo pequeño con la pantalla encendida, que se ve por encima del hombro.
+4. La consola en el regazo, en las manos: un rectángulo pequeño con la pantalla encendida. Este juego en su pantalla no se ve a este tamaño: va en la ficha `consola`, en primer plano.
 
 ## Animaciones
 Solo las que pide la escena. Las de `quieto` y `correr` de la prueba no se usan.
 
 | Nombre | Fotogramas | Velocidad | Qué se ve |
 |---|---|---|---|
-| `jugar` | 2 | 3 por segundo | Sentado en el suelo con las piernas cruzadas, de espaldas, con la consola delante. Entre fotogramas se mueven los codos y la pantalla cambia de brillo |
-| `hablar` | 2 | 4 por segundo | Igual, pero con la cabeza girada a la izquierda, hacia donde llegan los héroes, y la boca abierta y cerrada. La consola sigue en las manos |
+| `jugar` | 2 | 3 por segundo | Sentado en el suelo, de lado y un poco de frente (tres cuartos), mirando a la izquierda y hacia abajo, a la consola del regazo. Entre fotogramas se mueven los codos y la pantalla cambia de brillo |
+| `hablar` | 2 | 4 por segundo | Igual, pero con la cabeza levantada hacia la izquierda, hacia donde llegan los héroes, y la boca abierta y cerrada. La consola sigue en el regazo |
 
 - Miran a la izquierda en `hablar` y no se voltean nunca, como la cebolla: son la excepción a «todo mira a la derecha».
 - Sentados, la fila de abajo del cuerpo va 1 px por debajo del suelo, como los pies de los héroes. Centrados en el lienzo, a lo ancho.
@@ -37,10 +37,10 @@ Piel de las personas (D21): `FBD9A8`, sombra `F6B680`, luz `FFF4DC`. Pelo `4A2A1
 | Pantalón corto | rampa teal: `23585C`, sombra `16343A`, luz `3C8582` | rampa uva: `553A5C`, sombra `2E2038`, luz `85607F` |
 | Consola | cuerpo `85607F`, pantalla `FBD9A8` y `E88A5A` (el cielo del juego) | igual |
 
-Son los colores de la prueba. Se ven de espaldas, así que la camiseta es lo que más pesa: roja y naranja, nada parecidas al morado del abrigo de Rebeca ni al teal de Josem.
+Son los colores de la prueba. La camiseta es lo que más pesa: roja y naranja, nada parecidas al morado del abrigo de Rebeca ni al teal de Josem.
 
 ## Boceto
-La prueba de la fábrica. Para sentarlos de espaldas, no hay boceto: la postura sale del muñeco.
+La prueba de la fábrica. Las piernas cruzadas no se notan a este tamaño: da igual cómo las ponga. **Cambio del 2026-12-16 (Josem, opción B):** de espaldas, la cabeza tapaba la consola y no se veía la boca; por eso van de tres cuartos, mirando a la izquierda.
 
 ## Prueba
 A tamaño real (×2):

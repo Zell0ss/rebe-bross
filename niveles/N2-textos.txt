@@ -9,5 +9,5 @@ cosas 0: Se dejaron más cosas, ¿eh?
 cosas 1: Os falta alguna cosa, ¿eh?
 cosas 2: Os falta alguna cosa, ¿eh?
 cosas 3: ¡Cómo corren esos dos!
-; PROVISIONAL (el diseño no dice qué sigue): el nivel 3 sigue sin existir.
-final: Continuará...
+; Al nombre del nivel 3, se añade «final: Sigue: <nombre>» (aprobado por Josem el 2026-12-16).
+final: ¡Bien hecho!

@@ -10,5 +10,5 @@ cosas 0: Por cierto, perdieron cosas.
 cosas 1: Aún les faltan cosas, ¿eh?
 cosas 2: Aún les faltan cosas, ¿eh?
 cosas 3: ¡Y lleváis todas sus cosas!
-final: Continuará...
-final: ...en Reyes
+final: ¡Bien hecho!
+final: Sigue: La puerta de la cebolla

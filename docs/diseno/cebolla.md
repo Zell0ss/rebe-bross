@@ -63,7 +63,7 @@ Frases de 30 letras como mucho, con el mismo sistema que Brote.
 Se juega andando; no es un vídeo.
 
 1. Detrás de la puerta, la mazmorra: cojines, restos de merienda y una luz cálida.
-2. **Los dos sobrinos,** de espaldas y sentados en el suelo, jugando a la Penny Arcade. En su pantalla se ve este mismo juego.
+2. **Los dos sobrinos,** sentados en el suelo, de lado y un poco de frente, mirando hacia la izquierda, jugando a la Penny Arcade en el regazo. Que en su pantalla se vea este mismo juego va en un primer plano aparte (ficha `consola`): a su tamaño no se reconocería. Antes estaban de espaldas; Josem eligió el cambio el 2026-12-16, porque de espaldas la cabeza tapaba la consola y no se les veía la boca.
 3. Alrededor, las cosas perdidas que se hayan encontrado.
 4. Al llegar, hablan sin soltar la consola:
    - ¿Ya? ¡Una partida más!
@@ -71,7 +71,7 @@ Se juega andando; no es un vídeo.
 5. Rebeca y Josem se sientan con ellos. Detrás, la cebolla se queda dormida por fin, tapada con el mantel del banco.
 6. «Fin», y los nombres de los cuatro si Josem quiere ponerlos.
 
-**Los sobrinos:** son dos, de 9 y 11 años, muy deportistas. Los dibuja Josem. Para esta escena bastan dos posturas de cada uno: sentado jugando, con 2 fotogramas, y girando la cabeza para hablar.
+**Los sobrinos:** son dos, de 9 y 11 años, muy deportistas. Los dibuja Josem. Para esta escena bastan dos posturas de cada uno: sentado jugando, con 2 fotogramas, y levantando la cabeza hacia los héroes para hablar. Los hace la fábrica de personajes (P4); Josem aprobó su cara sin retoque el 2026-12-16.
 
 ## Originalidad
 

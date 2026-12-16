@@ -56,3 +56,24 @@ Responde a: 9ce7582. Lo pide Josem en el chat el 16 de diciembre, después de ve
 **Desviaciones:** dos pruebas mías no normativas buscaban el icono del paraguas por su segundo campo; ahora es `["paraguas", "marcador"]` y lo buscan por el primero.
 
 **Decisiones que necesito:** ninguna. Falta que Josem lo juegue. No empiezo el lote 3.
+
+## Lote 3: la mazmorra, los sobrinos y el final
+
+Responde a: 1df1f0a. Josem da el nivel 2 por bueno en el chat el 16 de diciembre: «dale con la mazmorra y los sobrinos. esta perfecto».
+
+**Hecho** (ba80973).
+- Fondo de interior de la reja en adelante, fijo a la pantalla. La reja baja de golpe y la puerta de salida sube.
+- Mazmorra: cojines, merienda y las cosas que se cogieron en los niveles 1 y 2, cada una con su dibujo. Sitios, en datos.
+- Los sobrinos juegan; al llegar levantan la cabeza y dicen sus dos frases.
+- Después de hablar: los cuatro sentados 5 s, la consola en primer plano 5 s y «FIN». B adelanta cada uno pasado 1 s. Los tiempos, en datos (grupo «Final»).
+- 366 de 366, en 32 ficheros; prueba nueva `test_arte_mazmorra.gd`. `nucleo/` y `pruebas/recorridos/` sin tocar. Visto en ventana: sala, salida abierta, frases, sentados, consola y «FIN».
+
+**Gasto:** ninguno.
+
+**Desviaciones**
+1. Las dos frases de los sobrinos no estaban en ningún `.txt`. Las he puesto en `niveles/cebolla-textos.txt`, que es del claudesigner, copiadas tal cual de `docs/diseno/cebolla.md`, «El final».
+2. Los 5 s, 5 s y 1 s me los he puesto yo; el diseño no dice cuánto dura cada cosa.
+3. Dos pruebas mías no normativas daban por hecho que tras los sobrinos salía «FIN» directamente; ahora pasan por las dos escenas.
+4. La cebolla no ha cambiado: se duerme al salir de la sala, así que al sentarse ya está dormida.
+
+**Decisiones que necesito:** ninguna. Falta que Josem lo vea. Queda el lote 4 (los héroes andando en la intro).

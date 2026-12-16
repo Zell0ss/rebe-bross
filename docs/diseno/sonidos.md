@@ -29,3 +29,5 @@ Propuesta del claudesigner, 2026-12-16. Tres candidatas por momento, todas de Op
 | La mazmorra y el final | Calma y cariño: por fin juntos | [Apple Cider Juiced!](https://opengameart.org/content/apple-cider-juiced) (del autor de Flowerbed Fields, la del nivel 1) · [Happy Lullaby](https://opengameart.org/content/happy-lullaby-song17) · [Snow Theme](https://opengameart.org/content/snow-theme) |
 
 La intro usa la música del nivel 1, que viene justo después. Descartadas por licencia o por origen dudoso: «Most Stereotypical Boss Theme Ever» (varias licencias, no solo CC0) y «Boss Battle #4» (un comentario duda de que sea original).
+
+**Josem (2026-12-16):** «Children's March Theme» para el nivel 2 y el camino del nivel 3; «OMG the big bad has awakened» para la pelea de la cebolla. La de la mazmorra y el final, sin elegir todavía. Antes de montarlas, el claudcoder comprueba en su página que son CC0 y las apunta en `musica/LICENCIAS.md`.

@@ -25,4 +25,4 @@ func test_los_textos_de_la_sala_de_la_cebolla() -> void:
 	assert_eq(t.de_la_cebolla("cebolla_entra").size(), 3)
 	assert_eq(t.de_la_cebolla("cebolla_vuelve"), PackedStringArray(["Digo... ¡fuera!"]), "al volver, solo esa")
 	assert_eq(t.de_la_cebolla("cebolla_rinde").size(), 3)
-	assert_eq(t.finales, PackedStringArray(["FIN"]))
+	assert_eq(t.finales, PackedStringArray(["FIN", "...¡nos vemos en Arias Bros!"]))

@@ -45,7 +45,7 @@ func test_la_escena_abre_sin_errores_y_con_sus_textos() -> void:
 	assert_eq(n.errores.size(), 0, str(n.errores))
 	assert_eq(n.partida.mapa.nombre, "La siesta de la cebolla")
 	assert_eq(n.partida.mapa.cosas.size(), 0)
-	assert_eq(n.textos.finales, PackedStringArray(["FIN"]))
+	assert_eq(n.textos.finales, PackedStringArray(["FIN", "...¡nos vemos en Arias Bros!"]))
 
 
 func test_con_la_puerta_cerrada_la_camara_se_queda_en_la_sala() -> void:

@@ -33,3 +33,7 @@ Responde a: 73e7312
 1. H3 está bien. Lo que diga Josem al jugar irá en un anexo de este fichero.
 2. No empieces H4 hasta que Josem haya jugado: te lo diré con un anexo.
 3. Si llega la consola, su prueba pasa delante, en `fase3-graficos`.
+
+## Anexo: sin nombres
+
+Josem, 2026-12-16: después de los sobrinos sale solo «FIN», sin nombres. Es como está ya; no hay nada que cambiar.

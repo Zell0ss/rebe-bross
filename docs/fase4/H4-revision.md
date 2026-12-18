@@ -176,7 +176,7 @@ Responde a: 38b5677
 
 **Aprobado, sin nada que corregir.** En una copia limpia de `38b5677`: 398 de 398 pruebas, en 36 ficheros, y las cuatro grabaciones, iguales. `Guardado` cumple: las preferencias van aparte, `empezar_de_cero()` no las toca y un fichero de antes conserva la partida. Bien el detalle de respetar la música con un fichero roto. Aceptadas las dos desviaciones. Falta que Josem lo pruebe: Intro para la pausa, y ← →.
 
-## Anexo: quitar la música también en el paquete del 25
+## Anexo: quitar la música también en el paquete del 25 (ANULADO, ver abajo)
 
 Josem, 2026-12-18: «¿me lo pones en el export de Navidad?». Es D30 en la rama `fase3-graficos`, la del nivel del 25 (D25). Allí no hay `Guardado`, así que se hace la versión pequeña.
 
@@ -192,3 +192,13 @@ Responde a: 4d8a56e
 4. **El paquete:** `export/nivel1/` de nuevo, desde esa rama, y comprobado desde una carpeta vacía, sin líneas `falta`. `export/reyes/` no se toca.
 5. **De vuelta en `fase4-reyes`:** cuando Josem pase de un paquete al otro, el fichero del 25 solo tendrá `[preferencias]`. `Guardado.leer` tiene que tomarlo como partida vacía **sin error** y con su música. Prueba: un fichero con solo `[preferencias] musica=false` da `acabado = 0`, sin errores y sin música.
 6. Informe en este mismo fichero (`docs/fase4/H4-informe.md`), en un anexo. Los commits de la versión del 25 van en `fase3-graficos`, y el del punto 5, en `fase4-reyes`.
+
+## Anexo: anulado el del paquete del 25
+
+Josem, 2026-12-18: «¡perdón! En el de Reyes quería decir». El paquete de Reyes ya lo lleva (`export/reyes/`, rehecho en `5eaa75d`). **No se toca `fase3-graficos`** y el anexo anterior queda sin efecto, también su punto 5.
+
+### Para el programador
+
+Responde a: 417a035
+
+1. Anulado el encargo del paquete del 25: no hagas nada en `fase3-graficos` ni crees la carpeta aparte. Si ya habías empezado, deja la rama como estaba y dímelo.

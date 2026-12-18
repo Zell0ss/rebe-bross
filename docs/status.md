@@ -63,7 +63,6 @@ Josem dio el nivel 2 por bueno. Lote 3 (puertas, mazmorra, sobrinos, consola y f
 Intro con los cuatro dibujados (lote 4) y música de Reyes (tarea 13), montadas y revisadas, con 377 pruebas. El paquete dejaba fuera el hojaldre (filtro `*hoja*`): arreglado y revisado, con 379 pruebas.
 Josem aprueba la música. Paquete de Reyes en `export/reyes/` (tarea 14), revisado: arranca desde una carpeta vacía sin que falte nada. La partida se guarda en `ports/rebebros/conf/` de la SD.
 La música se quita desde la pausa (D30), revisado con 398 pruebas; el paquete de `export/reyes/` ya lo lleva. Rampa azul en la paleta (D28), montada. D29 (aspecto nuevo de los héroes) espera a la consola y a la fábrica.
-Josem quiere quitar la música también en el paquete del 25: encargado en `fase3-graficos`, trabajando en otra carpeta (`git worktree`).
 Siguiente: **Josem** juega el juego entero en la consola (`pruebas/smoke/README.md`, «El juego entero»). Para el 25 se copia `export/nivel1/`; el de Reyes lo sustituye.
 El código de Reyes va en la rama `fase4-reyes`. El nivel del 25 se queda en `fase3-graficos`.
 

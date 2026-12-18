@@ -85,6 +85,7 @@ enum Tono {
 @export var parpadeo_pasos := 4              # pasos visible y pasos invisible
 @export_group("Consola")
 @export var auto_s := 3.0                    # lo que corre con --auto
+@export_file("*.txt") var ruta_medida := "res://pruebas/recorridos/N1.txt"   # lo que rejuega «-- --medir»
 @export var informe_fps_s := 5.0             # cada cuánto escribe los fps en el registro
 @export_group("Sonido")
 @export var voces_por_sonido := 4            # veces que puede sonar a la vez consigo mismo
@@ -120,6 +121,10 @@ var _sala_cerrandose := -1                  # pasos desde que bajó la reja; -1,
 var _salida_abriendose := -1                # lo mismo con la puerta de salida
 var _salida: Vector2                        # dónde empezó el modo automático
 var _pasos_auto: int
+var _medida: Array[String] = []             # con «--medir»: una línea de botones por paso
+var _paso_medida := 0
+var _medidos := 0                           # fotogramas y microsegundos de toda la medida
+var _medidos_us := 0
 var _fotogramas: int                        # desde el último informe de fps
 var _reloj_us: int
 var _peor_us: int
@@ -163,6 +168,8 @@ var _caidos := {}                           # celdas de hojaldre que no estaban 
 
 func _ready() -> void:
 	automatico = "--auto" in OS.get_cmdline_user_args()
+	if "--medir" in OS.get_cmdline_user_args():
+		poner_medida(FileAccess.get_file_as_string(ruta_medida))
 	_cargar_sonidos()
 	_cargar_dibujos()
 	_frase_label.position = frase_en.position
@@ -311,7 +318,26 @@ func _cambiar_la_musica(izquierda: bool, derecha: bool) -> void:
 		musica_cambiada.emit(la_musica_suena())
 
 
+## «-- --medir»: en vez de los botones, la grabación del bot (la de pruebas/recorridos, "20 ds" = 20 pasos).
+func poner_medida(texto: String) -> void:
+	_medida.clear()
+	_paso_medida = 0
+	for linea in texto.split("\n", false):
+		var l := linea.strip_edges()
+		var botones := l.get_slice(" ", 1) if " " in l else ""
+		for i in int(l.get_slice(" ", 0)):
+			_medida.append(botones)
+
+
+func medida_acabada() -> bool:
+	return not _medida.is_empty() and _paso_medida >= _medida.size()
+
+
 func leer_entrada() -> Entrada:
+	if not _medida.is_empty():
+		var l := _medida[mini(_paso_medida, _medida.size() - 1)]
+		_paso_medida += 1
+		return Entrada.de(int("d" in l) - int("i" in l), "s" in l, "c" in l, "r" in l)
 	if automatico:
 		return Entrada.de(1)
 	var direccion := int(Input.is_action_pressed("derecha")) - int(Input.is_action_pressed("izquierda"))
@@ -365,6 +391,8 @@ func _process(_delta: float) -> void:
 		_fotogramas += 1
 		_reloj_us += ahora - _previo_us
 		_peor_us = maxi(_peor_us, ahora - _previo_us)
+		_medidos += 1
+		_medidos_us += ahora - _previo_us
 	_previo_us = ahora
 	if _reloj_us >= informe_fps_s * 1e6:
 		print("NIVEL fps=%.1f peor_ms=%.1f" % [_fotogramas * 1e6 / _reloj_us, _peor_us / 1000.0])
@@ -375,6 +403,10 @@ func _process(_delta: float) -> void:
 
 func _physics_process(_delta: float) -> void:
 	if quiere_salir():
+		get_tree().quit()
+		return
+	if medida_acabada() or (not _medida.is_empty() and partida != null and partida.fin):   # la grabación acaba en Brote
+		print("NIVEL medida fps=%.1f fotogramas=%d" % [_medidos * 1e6 / maxi(_medidos_us, 1), _medidos])
 		get_tree().quit()
 		return
 	if automatico:

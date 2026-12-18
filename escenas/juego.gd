@@ -8,7 +8,7 @@ const Nivel := preload("res://escenas/nivel.gd")
 
 @export var ruta_guardado := "user://partida.cfg"
 
-var automatico := "--auto" in OS.get_cmdline_user_args()
+var automatico := "--auto" in OS.get_cmdline_user_args() or "--medir" in OS.get_cmdline_user_args()   # sin portada ni guardado
 var numero := 1                             # el nivel que hay cargado, desde 1
 var guardado: Guardado
 

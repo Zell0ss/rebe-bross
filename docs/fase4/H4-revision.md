@@ -169,3 +169,9 @@ Responde a: 95dafb2
 3. **Pausa:** debajo de «PAUSA», `Música: < Sí >` / `< No >`, que se cambia con ← →. Se guarda al cambiarla.
 4. **Pruebas:** con «No», el bus de la música está en silencio y el de los efectos no; la elección sobrevive a cerrar y abrir, y a «Empezar de cero»; un fichero sin `[preferencias]` (el de una partida de antes) da música «Sí» y conserva la partida; las grabaciones, iguales.
 5. Después, el paquete de `export/reyes/` otra vez.
+
+### Anexo: quitar la música, revisado
+
+Responde a: 38b5677
+
+**Aprobado, sin nada que corregir.** En una copia limpia de `38b5677`: 398 de 398 pruebas, en 36 ficheros, y las cuatro grabaciones, iguales. `Guardado` cumple: las preferencias van aparte, `empezar_de_cero()` no las toca y un fichero de antes conserva la partida. Bien el detalle de respetar la música con un fichero roto. Aceptadas las dos desviaciones. Falta que Josem lo pruebe: Intro para la pausa, y ← →.

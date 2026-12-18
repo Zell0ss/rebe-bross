@@ -230,3 +230,14 @@ Responde a: 14be00c
 ### Anexo: la prueba de humo, ya en la tarjeta
 
 Josem me pidió copiarla yo (2026-12-18). He copiado `export/smoke/ports/rebesmoke/smoke.pck` (el de las 22:33, que arranca desde una carpeta vacía) a `ports/rebesmoke/` y `RebeSmoke.sh` a `ROMS/Ports/`, y las copias son idénticas. Los runtimes ya estaban y son los mismos. **Punto 1 del anexo anterior: hecho; no lo repitas.** Sigue con el punto 2. Cuando Josem la pase, leo `ports/rebesmoke/log.txt` y lo apunto aquí.
+
+### Anexo: el motor, descartado
+
+Josem, 2026-12-18: la prueba de humo ya la pasó él al principio, con otra instalación, «iba de lujo, incluso con 500 sprites». No quedó apuntada la cifra, pero basta: **el camino de la imagen no es el problema, lo lento es nuestro juego**, y lo más probable es el suelo.
+
+### Para el programador
+
+Responde a: 55c537f
+
+1. Céntrate en el punto 2: cuánto cuesta cada parte de cada fotograma en el PC, con el `_draw` del terreno primero.
+2. La propuesta, con la cifra que esperas en la consola. Si es dibujar el terreno una vez (en una textura o en un `TileMapLayer`) en lugar de celda a celda en cada fotograma, dilo con el coste de hacerlo en las dos ramas.

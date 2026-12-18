@@ -138,7 +138,13 @@ Formato: **D<n> (fecha) — decisión.** Por qué. Quién.
   final. Los efectos siguen sonando, porque avisan de lo que pasa al jugar. Se guarda como el aspecto (D29): aparte de la partida, y
   «Empezar de cero» no lo borra. Sale «Sí» por defecto. Si D29 ya ha puesto arriba y abajo en la portada, la misma fila puede ir allí; si
   no, basta con la pausa.
-  - **Viabilidad:** pendiente (claudquitecto).
+  - **Viabilidad (claudquitecto, 2026-12-18):** barata, y no depende de la consola ni de la fábrica: va ya. Cómo:
+    1. **Un bus de audio `Musica`** (`default_bus_layout.tres`) por el que salen todas las músicas, y los efectos por otro. «No» silencia
+       ese bus. Así basta con tocarlo en un sitio, y no en cada escena, y no hay ninguna música que se escape.
+    2. **Las preferencias, aparte de la partida:** en el guardado, una sección `[preferencias]` con `musica` (y luego `aspecto`, D29).
+       «Empezar de cero» deja de borrar el fichero: pone la partida a cero (`acabado = 0`, sin cosas) y deja las preferencias.
+    3. **En la pausa,** ← → solo cambian la fila de la música: el juego está parado y no las usa.
+    4. **La portada:** como dice D30, solo si D29 ya ha puesto arriba y abajo.
 
 ## Propuestas (sin aprobar)
 

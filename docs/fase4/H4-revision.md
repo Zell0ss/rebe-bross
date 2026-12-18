@@ -153,3 +153,19 @@ Responde a: 14906aa
 Responde a: 474e08e
 
 Bien: los 32 de antes, en su sitio; los cuatro azules, del 32 al 35; `TOTAL = 36`, en el mismo commit; 383 de 383. `estilo.md` ya dice 36 (`00ea119`). Lo de las herramientas de dibujo que leen la paleta entera queda como regla en D28, para el claudartist. Nada más que hacer hasta que la camiseta de Héctor esté aprobada.
+
+## Anexo: quitar la música (D30)
+
+Responde a: 95dafb2
+
+Josem lo pidió y el claudesigner lo escribió como D30, con la viabilidad (`docs/decisiones.md`). No espera a la consola.
+
+### Para el programador
+
+Responde a: 95dafb2
+
+1. **Bus `Musica`** en `default_bus_layout.tres`; todas las músicas (portada, intro, niveles, sala, mazmorra y final) salen por él, y los efectos no. «No» lo silencia con `AudioServer.set_bus_mute`.
+2. **`Guardado`:** `var musica := true`, en la sección `[preferencias]`; si el valor es raro, `true`, sin error. Nuevo `func empezar_de_cero() -> void`: `acabado = 0` y sin cosas, y las preferencias se quedan. `juego.gd` lo usa en lugar de `Guardado.borrar` para «Empezar de cero». `borrar` se queda para las pruebas.
+3. **Pausa:** debajo de «PAUSA», `Música: < Sí >` / `< No >`, que se cambia con ← →. Se guarda al cambiarla.
+4. **Pruebas:** con «No», el bus de la música está en silencio y el de los efectos no; la elección sobrevive a cerrar y abrir, y a «Empezar de cero»; un fichero sin `[preferencias]` (el de una partida de antes) da música «Sí» y conserva la partida; las grabaciones, iguales.
+5. Después, el paquete de `export/reyes/` otra vez.

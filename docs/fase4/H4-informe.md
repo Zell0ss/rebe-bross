@@ -134,3 +134,22 @@ Responde a: 28908ae
 **Lo que pedías mirar:** ni en `herramientas/` ni en los `.py` de `sprites/` hay un 32 escrito. Lo que hay es que leen la paleta entera (`len(PAL)`), que es el riesgo que ya pone D28: por ejemplo `sprites/personajes/hoja.py:76`, `sprites/personajes/rebe/dibujar.py:155`, `sprites/terreno/hoja.py:142` y `sprites/fondo/hoja.py:79`. No los he tocado. `docs/estilo.md` tampoco.
 
 **Gasto:** ninguno. **Desviaciones:** ninguna. **Decisiones que necesito:** ninguna. `export/reyes/` se rehará cuando la camiseta de Héctor esté aprobada.
+
+## Anexo: quitar la música (D30)
+
+Responde a: 95dafb2
+
+**Hecho** (5eaa75d), los cinco puntos del encargo.
+1. Bus `Musica` en `default_bus_layout.tres`; toda la música sale por él (`voz_en_bucle`) y los efectos, no. «No» lo silencia con `AudioServer.set_bus_mute`.
+2. `Guardado.musica`, en `[preferencias]`; un valor raro es «Sí», sin error, y un fichero de antes sin la sección conserva la partida. `empezar_de_cero()` pone la partida a cero y deja las preferencias; `juego.gd` lo usa y escribe el fichero, y `borrar` se queda para las pruebas.
+3. Pausa: «PAUSA» y debajo `Música: < Sí >` / `< No >`, que cambian ← →. Se guarda al cambiarla y el juego la aplica al abrirse. Visto en ventana.
+4. Pruebas: `test_musica_apagable.gd` (nuevo), seis en `test_guardado.gd` y una en `test_portada.gd`. 398 de 398, en 36 ficheros. `nucleo/` y las grabaciones, sin tocar.
+5. `export/reyes/` rehecho: arranca desde una carpeta vacía, sin líneas `falta`, y el bus `Musica` existe dentro del `.pck`.
+
+**Un detalle que añadí:** si el fichero de la partida está roto, la partida empieza de cero pero se respeta lo que se eligió de la música (con prueba).
+
+**Desviaciones**
+1. `test_portada.gd` (mía, no normativa) afirmaba que tras «Empezar de cero» el fichero no existía; con D30 sí existe, con la partida a cero. Cambiada esa línea.
+2. No he tocado la portada: D30 dice que solo va allí si D29 ya ha puesto arriba y abajo.
+
+**Gasto:** ninguno. **Decisiones que necesito:** ninguna. El paquete se rehará otra vez con la camiseta de Héctor cuando esté aprobada.

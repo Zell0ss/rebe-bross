@@ -190,3 +190,16 @@ Responde a: 0407acf (encargo de 14be00c y 55c537f: medir el juego en el PC por p
 **Desviaciones:** ninguna.
 
 **Gasto:** ninguno. **Decisiones que necesito:** (1) ¿paso 0 (medido en consola) antes de tocar nada?; (2) ¿pasos 1 y 2 en `fase4-reyes`, y portar el 1 a `fase3-graficos` para el 25?
+
+## Anexo: el lanzador «medir» y el paquete para el «antes»
+
+Responde a: 110e4af (D31, punto 1 del programador)
+
+**Hecho**
+- `port/Rebe Bross (medir).sh`: igual que el otro, con `-- --medir` y su registro en **`log_medir.txt`** (no pisa `log.txt`, que lleva lo jugado).
+- `-- --auto` **no servía** para esto: corre 3 s a la derecha y sale antes del primer informe de fps (cada 5 s). Añadido `--medir` en `nivel.gd`: rejuega la grabación del bot del N1 (la misma que en el PC, ~89 s), sin portada ni guardado, escribe `NIVEL fps=… peor_ms=…` cada 5 s y, al llegar a Brote, `NIVEL medida fps=<media> fotogramas=<n>` y sale con 0.
+- La grabación `pruebas/recorridos/N1.txt` (2 KB) ahora va en el paquete (el filtro excluía `pruebas/*`; ahora excluye solo `unidad`, `smoke`, los `.guion` y las demás grabaciones). Prueba en `test_medir_consola.gd`. Suite 402/402; grabaciones intactas.
+- `export/reyes/` rehecho (pck 7 852 396 B): lleva D30, D28 y los sobrinos del intento 2 (aprobados, commit 8a5f890). Verificado desde carpeta vacía: `--medir` acaba con exit 0 (`medida fps=144.9` en este PC, sin vsync), `--auto` arranca N1 (avance=162), 0 líneas `falta`.
+- Para copiar: `export/reyes/ports/` con los **dos** `.sh` y `rebebros/`. Josem lanza «Rebe Bross (medir)» una vez y trae `ports/rebebros/log_medir.txt`.
+
+**Desviaciones:** `--medir` y `log_medir.txt` en vez de `--auto` y `log.txt` (motivos arriba). **Gasto:** ninguno. **Decisiones que necesito:** ninguna. Sigo con los trozos de terreno (D31 punto 2) mientras tanto.

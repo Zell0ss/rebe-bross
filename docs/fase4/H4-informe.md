@@ -153,3 +153,40 @@ Responde a: 95dafb2
 2. No he tocado la portada: D30 dice que solo va allí si D29 ya ha puesto arriba y abajo.
 
 **Gasto:** ninguno. **Decisiones que necesito:** ninguna. El paquete se rehará otra vez con la camiseta de Héctor cuando esté aprobada.
+
+## Anexo: la primera prueba en la consola
+
+Responde a: 0407acf (encargo de 14be00c y 55c537f: medir el juego en el PC por partes, proponer, **sin arreglar nada**)
+
+**Hecho**
+
+1. `herramientas/medir_fotograma.gd` (nueva). Rejuega una grabación del bot en una ventana real, mide con relojes de µs cada `_dibujar_*` y cada parte del paso de física, y cuenta llamadas de dibujo. No toca el juego: genera una copia instrumentada de `nivel.gd` y la borra al acabar. Uso: `godot --path . -s herramientas/medir_fotograma.gd -- niveles/N1.txt pruebas/recorridos/N1.txt escenas/nivel1.tscn`. Grabaciones y tests, sin cambios.
+2. Cifras en el PC (AMD Radeon 780M, ventana real), µs por fotograma:
+
+| Parte | N1 media | N1 p95 | N2 media | N3 media |
+|---|---|---|---|---|
+| `_draw` entero | 1800 | 2483 | 1893 | 2088 |
+| · terreno (`solido` celda a celda) | 1094 | 1642 | 1051 | 1326 |
+| · caramelo/burbujas | 461 | 740 | 490 | 475 |
+| · objetos, fondo, franja, piezas, héroe, resto | ~245 | | ~350 | ~290 |
+| paso de física entero | 287 | 414 | 321 | 296 |
+| llamadas de dibujo | 98 (máx. 143) | | 83 | 118 (máx. 157) |
+
+   Terreno + caramelo son ~75 % del tiempo de script (≈1,55 de ≈2,1 ms). La física (`partida.paso`, ~0,18 ms) no es el problema.
+3. Micro-medida sin dibujar (300 posiciones de cámara del N1): `Terreno.solido` + textura = **~750 µs** por fotograma (63 piezas); el barrido de caramelo/burbuja = **~260 µs**, para ~0,9 celdas de caramelo de media. Es decir, **~1 ms de GDScript recalculando un terreno que casi nunca cambia**.
+4. Encaje con la consola: 15 fps = 66 ms. Con ~2,2 ms en el PC, la H700 es **~30× más lenta** que este PC con este código (no 10×). La prueba de humo (550 sprites, 115 fps) tiene casi cero script por sprite; por eso va de lujo y el juego no: el coste es el GDScript por celda, no los sprites ni la imagen.
+5. `terreno.gd` es idéntico byte a byte en `fase3-graficos` y `fase4-reyes`; `_dibujar_terreno`/`_dibujar_caramelo` tienen la misma forma en las dos, pero `nivel.gd` difiere mucho, así que el arreglo hay que portarlo a mano.
+6. Tomo nota de tu anexo de la prueba de humo: sin vsync (115 fps). El juego debe limitarse a 60 él mismo (`Engine.max_fps = 60` o equivalente); lo comprobaré al arreglar. Hoy en el PC el juego va a 75 Hz de la pantalla, no a pelo.
+
+**Propuesta (nada hecho; espero tu decisión)**
+
+- **Paso 0: medir el «antes» en la consola.** Un paquete «medido» que rejuega N1 y escribe las mismas líneas MEDIR en `log.txt`. Sin él, cualquier cifra de mejora en la H700 sería de oídas (CLAUDE.md pide antes/después en la consola). Coste: ~1 h mía + un viaje de Josem a la consola. Aviso: la herramienta necesita ventana; en la consola habrá que adaptarla a su pantalla.
+- **Paso 1: memorizar el terreno.** Guardar por celda el resultado de `Terreno.solido` (invalidando las vecinas cuando se rompe un bizcocho, `partida.rotos_ahora`) y recorrer solo las celdas de caramelo de la vista, precalculadas. ~30 líneas, sin cambio visual, el bot y los tests intactos. Quita ~1 ms del PC. **Cifra esperada en la consola:** ~⅔ del script fuera → de 15 a **~25–30 fps**, no 60.
+- **Paso 2 (si el 1 no basta): terreno horneado en trozos de textura** (≈21 trozos en N1, ~10 MB RGBA; se rehace un trozo al romper un bizcocho). Quita ~60 de las ~98 llamadas de dibujo; el caramelo sigue dinámico. **Esperado:** el script queda en ~0,4 ms de PC → **~50–60 fps** si el resto escala igual. Coste: ~medio día y memoria; riesgo de memoria en la H700 a vigilar.
+- Para 60 hace falta bajar el script en la consola a ≲16 ms, o sea ÷4 sobre los 66 ms de ahora; el paso 1 solo no lo logra, los pasos 1+2 sí deberían.
+
+**Coste en las dos ramas.** `terreno.gd` no cambia. El cambio vive en `nivel.gd`, que es distinto en cada rama: portar el paso 1 a `fase3-graficos` son ~1–2 h y un paquete nuevo del 25; el N1 del 25 usa el mismo motor y, por tanto, **tendría el mismo 15 fps**. Si se arregla solo en `fase4-reyes`, el regalo de Navidad va lento. Tu decisión y la de Josem: si se toca `fase3-graficos`, yo no he tocado esa rama ni creado worktree.
+
+**Desviaciones:** ninguna.
+
+**Gasto:** ninguno. **Decisiones que necesito:** (1) ¿paso 0 (medido en consola) antes de tocar nada?; (2) ¿pasos 1 y 2 en `fase4-reyes`, y portar el 1 a `fase3-graficos` para el 25?

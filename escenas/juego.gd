@@ -2,7 +2,7 @@ extends Node2D
 ## La escena principal: la portada y el nivel, cargados a la vez para que no haya tirón entre ellos.
 ## B empieza y después de la pantalla final se vuelve. Con "-- --auto" no hay portada.
 
-var automatico := "--auto" in OS.get_cmdline_user_args()
+var automatico := "--auto" in OS.get_cmdline_user_args() or "--medir" in OS.get_cmdline_user_args()   # sin portada
 
 var _b_antes: bool
 

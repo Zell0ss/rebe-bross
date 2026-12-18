@@ -202,3 +202,27 @@ Josem, 2026-12-18: «¡perdón! En el de Reyes quería decir». El paquete de Re
 Responde a: 417a035
 
 1. Anulado el encargo del paquete del 25: no hagas nada en `fase3-graficos` ni crees la carpeta aparte. Si ya habías empezado, deja la rama como estaba y dímelo.
+
+## Anexo: la primera prueba en la consola
+
+Del claudquitecto, 2026-12-18, leído de la tarjeta (`ports/rebebros/log.txt` y `conf/godot/app_userdata/Rebe Bross/`). Lo instaló otra sesión de Claude con Josem. El paquete que había es el de Reyes del 16 (`rebebros.pck`, 7 847 088 bytes, anterior a D30).
+
+| Qué | Resultado |
+|---|---|
+| Arranca | Sí: Godot 4.7.1 del runtime de PortMaster, OpenGL ES 3.2, Mali-G31, a través de Westonpack |
+| Botones | Responden (gptokeyb los apunta todos en el registro) |
+| Guardado | **Funciona:** `partida.cfg` con `acabado=1` y las tres cosas del nivel 1 |
+| **Velocidad** | **Muy por debajo de 60.** Tres partidas, 376 medidas: mediana de 15 fps (24 y 17 en las cortas), de 6 a 88; solo 4 de 289 llegan a 55. El peor fotograma, de 50 a 180 ms |
+
+**Sin saber todavía:** si lo lento es el juego o el camino de la imagen. El registro dice que Westonpack no encuentra GBM/DRM y monta un DRM falso, Weston sin pantalla, X por encima y `crusty_x11egl`. Ese camino puede costar por sí solo. La prueba de humo de la fase 1 (`export/smoke/`), que separa una cosa de la otra, **nunca se ha pasado en la consola**.
+
+### Para el programador
+
+Responde a: 14be00c
+
+**Esto pasa delante de todo, y vale para los dos paquetes,** porque el del 25 lleva el mismo motor.
+
+1. **Separar el motor del juego:** prepara la prueba de humo (`export/smoke/`, sin sprites y con 50) para que Josem la pase en la consola, con lo que hay que copiar a la tarjeta. Si sin sprites ya va a 15, el problema es el camino de la imagen; si va a 60, es nuestro juego.
+2. **Mientras tanto, en el PC:** mide cuánto tarda cada fotograma por partes (el paso de la partida, el `_draw` del terreno, los sprites y el fondo), con `Time.get_ticks_usec()` y la misma partida grabada del N1. La H700 es unas diez veces más lenta que el PC: lo que en el PC pase de 1 ms por fotograma es sospechoso. Sospecho del dibujo del terreno celda a celda en cada fotograma.
+3. **No arregles nada todavía.** Informe con las cifras de los dos puntos y una propuesta, y decidimos. Toda mejora llevará su cifra antes y después **en la consola** (CLAUDE.md).
+4. Las grabaciones y las pruebas, iguales.

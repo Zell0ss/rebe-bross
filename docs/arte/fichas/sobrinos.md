@@ -1,6 +1,6 @@
 ---
 sprite: sobrinoa y sobrinob
-estado: revision       # intento 2: ropa de deporte y camisetas de Hugo y Héctor
+estado: aprobada
 tecnica: fabrica        # P4: muñeco KayKit (CC0) llevado a pixel art; entra en el juego solo con el «sí» de Josem
 tamano: lienzo de 38x36, como Rebeca y Josem
 intentos: 0             # tope: 5 (personas)
@@ -72,3 +72,5 @@ A tamaño real (×2):
 
 **Respuesta del claudesigner, 2026-12-18:** pasa; **le toca a Josem**. Comprobado: 32 PNG de 38×36, solo colores de la paleta de 36 y sin transparencias a medias. Comparados con los aprobados, solo cambia la ropa: camiseta, pantalón y la piel de brazos y piernas que ahora se ve. Hugo lleva la camiseta `FFD27A` con pliegue `C97A28` y el pantalón teal. Héctor lleva la rampa azul de D28 y el pantalón uva. Hoja ×2 (fuera del repo): los de antes, los nuevos sentados y hablando, y los cuatro de pie, también en grises.
 - **A mirar:** el amarillo de Hugo es casi tan claro como su piel. En la hoja se lee porque el contorno separa los brazos, pero en grises su camiseta y sus brazos quedan parecidos.
+
+**Aprobada, intento 2** (2026-12-18): Josem, en la ventana del claudesigner, tal como están: Hugo de amarillo, Héctor de azul y los dos con ropa de deporte. Ya no son provisionales.

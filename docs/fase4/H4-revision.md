@@ -175,3 +175,20 @@ Responde a: 95dafb2
 Responde a: 38b5677
 
 **Aprobado, sin nada que corregir.** En una copia limpia de `38b5677`: 398 de 398 pruebas, en 36 ficheros, y las cuatro grabaciones, iguales. `Guardado` cumple: las preferencias van aparte, `empezar_de_cero()` no las toca y un fichero de antes conserva la partida. Bien el detalle de respetar la música con un fichero roto. Aceptadas las dos desviaciones. Falta que Josem lo pruebe: Intro para la pausa, y ← →.
+
+## Anexo: quitar la música también en el paquete del 25
+
+Josem, 2026-12-18: «¿me lo pones en el export de Navidad?». Es D30 en la rama `fase3-graficos`, la del nivel del 25 (D25). Allí no hay `Guardado`, así que se hace la versión pequeña.
+
+### Para el programador
+
+Responde a: 4d8a56e
+
+1. **No cambies de rama la carpeta compartida:** la usamos todos. Trabaja en otra carpeta con `git worktree add ../rebe.bross-navidad fase3-graficos`. Después de importar, las pruebas y el bot también se pasan allí.
+2. **En `fase3-graficos`,** lo mismo que en Reyes, pero solo lo que existe allí:
+   - el bus `Musica` y la fila `Música: < Sí >` debajo de «PAUSA»;
+   - la elección se guarda en `user://partida.cfg`, sección `[preferencias]`, clave `musica`, igual que en Reyes. Sin partida, solo esa sección. Una clase pequeña o una función: lo que menos código añada.
+3. **Pruebas allí:** con «No», el bus de la música en silencio y el de los efectos no; la elección sobrevive a cerrar y abrir; las pruebas de la fase 3 pasan y **la grabación del N1 sale igual**. Las normativas no se tocan.
+4. **El paquete:** `export/nivel1/` de nuevo, desde esa rama, y comprobado desde una carpeta vacía, sin líneas `falta`. `export/reyes/` no se toca.
+5. **De vuelta en `fase4-reyes`:** cuando Josem pase de un paquete al otro, el fichero del 25 solo tendrá `[preferencias]`. `Guardado.leer` tiene que tomarlo como partida vacía **sin error** y con su música. Prueba: un fichero con solo `[preferencias] musica=false` da `acabado = 0`, sin errores y sin música.
+6. Informe en este mismo fichero (`docs/fase4/H4-informe.md`), en un anexo. Los commits de la versión del 25 van en `fase3-graficos`, y el del punto 5, en `fase4-reyes`.

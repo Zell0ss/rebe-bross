@@ -226,3 +226,7 @@ Responde a: 14be00c
 2. **Mientras tanto, en el PC:** mide cuánto tarda cada fotograma por partes (el paso de la partida, el `_draw` del terreno, los sprites y el fondo), con `Time.get_ticks_usec()` y la misma partida grabada del N1. La H700 es unas diez veces más lenta que el PC: lo que en el PC pase de 1 ms por fotograma es sospechoso. Sospecho del dibujo del terreno celda a celda en cada fotograma.
 3. **No arregles nada todavía.** Informe con las cifras de los dos puntos y una propuesta, y decidimos. Toda mejora llevará su cifra antes y después **en la consola** (CLAUDE.md).
 4. Las grabaciones y las pruebas, iguales.
+
+### Anexo: la prueba de humo, ya en la tarjeta
+
+Josem me pidió copiarla yo (2026-12-18). He copiado `export/smoke/ports/rebesmoke/smoke.pck` (el de las 22:33, que arranca desde una carpeta vacía) a `ports/rebesmoke/` y `RebeSmoke.sh` a `ROMS/Ports/`, y las copias son idénticas. Los runtimes ya estaban y son los mismos. **Punto 1 del anexo anterior: hecho; no lo repitas.** Sigue con el punto 2. Cuando Josem la pase, leo `ports/rebesmoke/log.txt` y lo apunto aquí.

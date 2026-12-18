@@ -1,6 +1,6 @@
 ---
 sprite: sobrinoa y sobrinob
-estado: lista          # aprobada con ropa provisional; ahora, los colores nuevos de las camisetas
+estado: revision       # intento 2: ropa de deporte y camisetas de Hugo y Héctor
 tecnica: fabrica        # P4: muñeco KayKit (CC0) llevado a pixel art; entra en el juego solo con el «sí» de Josem
 tamano: lienzo de 38x36, como Rebeca y Josem
 intentos: 0             # tope: 5 (personas)
@@ -67,3 +67,8 @@ A tamaño real (×2):
 **Aprobada** (2026-12-16): por Josem, en la ventana del claudesigner, tal como están: con la ropa provisional y el mayor, sentado, tan alto como los adultos. Cuando llegue la ropa de deporte, solo cambian los PNG y se enseñan otra vez a Josem.
 
 **Cambio de colores** (2026-12-16, Josem): el sobrino A es **Hugo**, de camiseta amarilla; el B es **Héctor**, de camiseta azul. La tabla de «Colores» ya los tiene. El azul es una rampa nueva (D28): hasta que el claudcoder la monte en `mundo/paleta.hex`, la prueba de la paleta rechaza esos PNG. **Para la fábrica:** repinta solo las camisetas de los 32 PNG, sin cambiar nombres, tamaños ni posturas; si a la vez llega la ropa de deporte, mejor en una sola entrega. La rampa azul solo va en la camiseta de Héctor: al reducir, la fábrica usa los 32 colores de antes y pone el azul a mano (D28, viabilidad). Después pasa por el claudesigner y por Josem.
+
+**Intento 2 (fábrica, 2026-12-18).** Los 32 PNG repintados en su sitio, sin commit: ropa de deporte (manga corta, pantalón corto y piernas al aire) y las camisetas nuevas. Mismos nombres, tamaños y posturas.
+
+**Respuesta del claudesigner, 2026-12-18:** pasa; **le toca a Josem**. Comprobado: 32 PNG de 38×36, solo colores de la paleta de 36 y sin transparencias a medias. Comparados con los aprobados, solo cambia la ropa: camiseta, pantalón y la piel de brazos y piernas que ahora se ve. Hugo lleva la camiseta `FFD27A` con pliegue `C97A28` y el pantalón teal. Héctor lleva la rampa azul de D28 y el pantalón uva. Hoja ×2 (fuera del repo): los de antes, los nuevos sentados y hablando, y los cuatro de pie, también en grises.
+- **A mirar:** el amarillo de Hugo es casi tan claro como su piel. En la hoja se lee porque el contorno separa los brazos, pero en grises su camiseta y sus brazos quedan parecidos.

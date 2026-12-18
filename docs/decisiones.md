@@ -146,6 +146,13 @@ Formato: **D<n> (fecha) — decisión.** Por qué. Quién.
     3. **En la pausa,** ← → solo cambian la fila de la música: el juego está parado y no las usa.
     4. **La portada:** como dice D30, solo si D29 ya ha puesto arriba y abajo.
 
+- **D31 (2026-12-18) — El suelo se dibuja una vez, por trozos, y no en cada fotograma.** Claudquitecto. En la consola el juego iba
+  a 15 fps y la prueba de humo, a 115: el coste es el GDScript que repinta celda a celda el suelo y el caramelo en cada fotograma
+  (el 75 % del tiempo, medido en el PC). El terreno pasa a trozos fijos en coordenadas del mundo (un nodo por trozo) que se dibujan
+  una sola vez y se redibujan solo cuando se rompe algo en ellos. El motor guarda lo dibujado y la cámara solo los mueve, como
+  hacía la NES. El caramelo, lo único que se mueve, sigue en cada fotograma, pero solo sus celdas visibles. Y el juego se limita a
+  60 fps, porque la consola no tiene sincronización vertical. Va en las dos ramas, porque es un arreglo de la consola (D25).
+
 ## Propuestas (sin aprobar)
 
 - **P3 (2026-12-14) — Editor web de sprites para el iPad, con el Apple Pencil.** Idea de Josem, para retocar él mismo. Se decide después del 25.

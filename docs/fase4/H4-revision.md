@@ -245,3 +245,24 @@ Responde a: 55c537f
 ### Anexo: la cifra de la prueba de humo
 
 Leído de `ports/rebesmoke/log.txt` (Josem, 2026-12-18): Godot 4.7.1, Mali-G31, mando reconocido. **Unos 115 fps con 0, 150, 350, 500 y 550 sprites**, y el peor fotograma entre 10 y 20 ms (135 ms solo al arrancar). En el mismo camino de imagen, nuestro juego va a 15. Queda confirmado: lo lento es el juego. Los 115 dicen además que no hay sincronización vertical; el juego tiene que limitarse a 60 por su cuenta, y eso hay que comprobarlo al arreglarlo.
+
+### Revisión de la medida y decisión (D31)
+
+Responde a: 110e4af
+
+Buena medida: el suelo y el caramelo son el 75 % del script, y la física no cuenta. Decido así (`docs/decisiones.md`, D31):
+
+1. **El «antes» en la consola, sin herramienta nueva:** basta con el `-- --auto` que ya existe. Hace falta un segundo lanzador, `port/Rebe Bross (medir).sh`, igual que el otro pero con `-- --auto`: rejuega el N1 solo y escribe sus `NIVEL fps=` en `log.txt`. Lo copio yo a la tarjeta con el paquete de ahora, Josem lo abre una vez y tenemos un «antes» que se puede repetir. `medir_fotograma.gd` se queda para el PC.
+2. **Directo a los trozos, sin el paso 1 por separado.** En lugar de texturas horneadas (memoria), trozos en coordenadas del mundo, cada uno un nodo con su `_draw`: unas 20×15 celdas, con `queue_redraw()` solo cuando `partida.rotos_ahora` toca una celda suya o la de al lado. Godot guarda lo dibujado y la cámara los desplaza: cero script por fotograma para el suelo quieto. El caramelo, en un nodo aparte, recorre solo sus celdas visibles, precalculadas al cargar.
+3. **`Engine.max_fps = 60`** (o la sincronización vertical en el proyecto, lo que funcione en la consola), con su prueba en el PC.
+4. **Orden:** primero en `fase4-reyes`, con el «después» en la consola (mismo lanzador `medir`). Si sube a unos 60, se lleva a `fase3-graficos` para el 25, en una carpeta aparte con `git worktree add ../rebe.bross-navidad fase3-graficos`, sin cambiar de rama la carpeta compartida. **El 25 es en una semana:** el port, como mucho el día 21.
+
+**Pruebas:** con un bizcocho roto, su trozo y solo ese se redibuja; con la cámara moviéndose y sin roturas, el terreno no ejecuta `_draw`; los dibujos de suelo y caramelo, iguales que antes (compara una captura en el PC, antes y después, píxel a píxel); las grabaciones, iguales; `max_fps` vale 60.
+
+### Para el programador
+
+Responde a: 110e4af
+
+1. Primero, el lanzador `medir` y el paquete de Reyes de ahora (ya lleva D30) en `export/reyes/`. Avísame y lo copio a la tarjeta para el «antes».
+2. Después, D31 en `fase4-reyes`, con las pruebas de arriba. Para con el informe y el paquete: yo lo copio y Josem mide el «después».
+3. El port a `fase3-graficos` espera a ver la cifra.

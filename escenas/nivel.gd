@@ -2,6 +2,7 @@ extends Node2D
 ## Cualquier nivel: lee botones, llama a Partida.paso() y dibuja. Las reglas están en nucleo/ (D15).
 ## Con "-- --auto" corre solo hacia la derecha y sale con 0 (hay partida y avanza) o 1.
 
+signal musica_cambiada(suena: bool)       # desde la pausa; quien guarda lo apunta
 signal llegado                              # a Brote o a los sobrinos, antes de que hablen
 signal terminado                             # tras la pantalla final, con el nivel ya como nuevo
 
@@ -16,6 +17,7 @@ const SONIDOS: Array[StringName] = [
 	&"aviso", &"ataque", &"capa", &"paraguas", &"paraguas_roto",
 	&"donut", &"hojaldre_tiembla", &"hojaldre_cae",
 ]
+const BUS_MUSICA := &"Musica"              # toda la música sale por él y los efectos no (default_bus_layout.tres)
 const PANTALLA := Vector2(320, 240)
 const TILE := Mapa.TILE
 const ERRORES_A_LA_VISTA := 6
@@ -139,6 +141,8 @@ var _soltar_b: bool                         # tras reiniciar, B no vale hasta qu
 var _hay_que_avisar: bool                   # de que ha terminado
 var _reloj: int                             # pasos jugados, para lo que se mueve solo en el dibujo
 var _pausa_antes: bool
+var _izquierda_antes: bool
+var _derecha_antes: bool
 var _reiniciar_antes: bool
 var _saltando: bool                         # hay un salto midiéndose
 var _despegue: Vector2
@@ -246,6 +250,7 @@ func callar() -> void:
 ## Un reproductor de una canción que no acaba. Si falta el fichero, se queda mudo.
 static func voz_en_bucle(ruta: String, volumen_db: float) -> AudioStreamPlayer:
 	var voz := AudioStreamPlayer.new()
+	voz.bus = BUS_MUSICA
 	voz.volume_db = volumen_db
 	if not ruta.is_empty() and ResourceLoader.exists(ruta):
 		voz.stream = _cancion_en_bucle(ruta)
@@ -282,6 +287,28 @@ func _sonar_musica() -> void:
 		musica.stop()
 	elif not musica.playing and musica.stream and not automatico:   # sola, no la oye nadie
 		musica.play()
+
+
+## D30: se quita y se pone callando el bus de la música.
+static func poner_la_musica(suena: bool) -> void:
+	var bus := AudioServer.get_bus_index(BUS_MUSICA)
+	if bus >= 0:
+		AudioServer.set_bus_mute(bus, not suena)
+
+
+static func la_musica_suena() -> bool:
+	var bus := AudioServer.get_bus_index(BUS_MUSICA)
+	return bus < 0 or not AudioServer.is_bus_mute(bus)
+
+
+## En la pausa, ← → cambian la fila de la música; el juego está parado y no las usa.
+func _cambiar_la_musica(izquierda: bool, derecha: bool) -> void:
+	var pulsa := (izquierda and not _izquierda_antes) or (derecha and not _derecha_antes)
+	_izquierda_antes = izquierda
+	_derecha_antes = derecha
+	if pulsa and _pausado:
+		poner_la_musica(not la_musica_suena())
+		musica_cambiada.emit(la_musica_suena())
 
 
 func leer_entrada() -> Entrada:
@@ -365,6 +392,7 @@ func _physics_process(_delta: float) -> void:
 		return
 	if pulsa_pausa:
 		_pausado = not _pausado
+	_cambiar_la_musica(Input.is_action_pressed("izquierda"), Input.is_action_pressed("derecha"))
 	if pulsa_reiniciar:
 		partida.reiniciar()
 		_empezar_de_nuevo()
@@ -682,7 +710,7 @@ func _escribir() -> void:
 		if errores.size() > ERRORES_A_LA_VISTA:
 			_aviso.text += "\ny %d mas" % (errores.size() - ERRORES_A_LA_VISTA)
 		return
-	_aviso.text = "PAUSA" if _pausado else "\n".join(_lineas_finales())
+	_aviso.text = "PAUSA\nMúsica: < %s >" % ("Sí" if la_musica_suena() else "No") if _pausado else "\n".join(_lineas_finales())
 	if hablan:
 		_frase_label.text = _frases[_frase]
 		_frase_label.visible_characters = _a_la_vista

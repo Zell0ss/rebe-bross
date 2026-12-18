@@ -6,9 +6,12 @@ const SECCION := "partida"
 const CLAVE_ACABADO := "acabado"
 const SECCION_COSAS := "cosas"
 const CLAVE_NIVEL := "nivel%d"
+const SECCION_PREFERENCIAS := "preferencias"   # lo que se elige, aparte de la partida (D30)
+const CLAVE_MUSICA := "musica"
 
 var acabado: int                            # de 0 (ninguno) a NIVELES
 var cogidas: Dictionary                     # nivel -> Array[bool], en el orden de mapa.cosas
+var musica := true                          # suena la música; una preferencia, no de la partida
 var errores: PackedStringArray              # vacío si se leyó bien o no había fichero
 
 
@@ -19,7 +22,9 @@ static func leer(ruta: String) -> Guardado:
 		return g
 	var error := g._leer(ruta)
 	if not error.is_empty():
+		var eligio := g.musica                  # la partida está mal, no lo que se eligió
 		g = Guardado.new()
+		g.musica = eligio
 		g.errores.append("%s: %s" % [ruta, error])
 		printerr("GUARDADO ", g.errores[0])
 	return g
@@ -31,6 +36,8 @@ func _leer(ruta: String) -> String:
 	var error := archivo.load(ruta)
 	if error != OK:
 		return "no se puede leer: " + error_string(error)
+	var quiere: Variant = archivo.get_value(SECCION_PREFERENCIAS, CLAVE_MUSICA, true)   # raro: sí
+	musica = quiere if typeof(quiere) == TYPE_BOOL else true
 	if not archivo.has_section_key(SECCION, CLAVE_ACABADO):
 		return "falta " + CLAVE_ACABADO
 	var valor: Variant = archivo.get_value(SECCION, CLAVE_ACABADO)
@@ -63,9 +70,16 @@ func apuntar(nivel: int, cogidas_del_nivel: Array[bool]) -> void:
 func escribir(ruta: String) -> Error:
 	var archivo := ConfigFile.new()
 	archivo.set_value(SECCION, CLAVE_ACABADO, acabado)
+	archivo.set_value(SECCION_PREFERENCIAS, CLAVE_MUSICA, musica)
 	for nivel in cogidas:
 		archivo.set_value(SECCION_COSAS, CLAVE_NIVEL % nivel, cogidas[nivel])
 	return archivo.save(ruta)
+
+
+## «Empezar de cero»: la partida a cero y las preferencias, como estaban.
+func empezar_de_cero() -> void:
+	acabado = 0
+	cogidas = {}
 
 
 static func borrar(ruta: String) -> void:

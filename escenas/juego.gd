@@ -4,6 +4,8 @@ extends Node2D
 
 const NIVELES: Array[String] = ["res://escenas/nivel1.tscn", "res://escenas/nivel2.tscn", "res://escenas/nivel3.tscn"]
 
+const Nivel := preload("res://escenas/nivel.gd")
+
 @export var ruta_guardado := "user://partida.cfg"
 
 var automatico := "--auto" in OS.get_cmdline_user_args()
@@ -17,6 +19,7 @@ var guardado: Guardado
 
 func _ready() -> void:
 	guardado = Guardado.leer(ruta_guardado)
+	Nivel.poner_la_musica(guardado.musica)
 	_escuchar()
 	portada.preparar(nivel)
 	if automatico or nivel.partida == null:     # con errores, el nivel los enseña
@@ -67,6 +70,13 @@ func poner_nivel(cual: int) -> void:
 func _escuchar() -> void:
 	nivel.llegado.connect(_apuntar)
 	nivel.terminado.connect(_al_terminar)
+	nivel.musica_cambiada.connect(_guardar_la_musica)
+
+
+func _guardar_la_musica(suena: bool) -> void:
+	guardado.musica = suena
+	if not automatico:
+		guardado.escribir(ruta_guardado)
 
 
 func _apuntar() -> void:
@@ -103,6 +113,6 @@ func _physics_process(_delta: float) -> void:
 			poner_nivel(mini(guardado.acabado + 1, NIVELES.size()))
 			empezar()
 		&"de_cero":
-			Guardado.borrar(ruta_guardado)
-			guardado = Guardado.new()
+			guardado.empezar_de_cero()
+			guardado.escribir(ruta_guardado)
 			_contar_la_intro()

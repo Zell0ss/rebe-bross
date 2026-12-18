@@ -106,3 +106,63 @@ func test_una_lista_con_algo_que_no_es_si_o_no_da_vacio_y_su_error() -> void:
 func test_un_fichero_a_medio_escribir_da_vacio_y_su_error() -> void:
 	_roto("[partida]\nacabado=")
 	assert_engine_error_count(1)
+
+
+# --- Preferencias (D30): aparte de la partida ---
+
+func test_la_musica_suena_por_defecto() -> void:
+	assert_true(Guardado.new().musica)
+	assert_true(Guardado.leer(RUTA).musica, "sin fichero")
+
+
+func test_quitar_la_musica_sobrevive_a_cerrar_y_abrir() -> void:
+	var g := Guardado.new()
+	g.apuntar(1, _bools([true, false, false]))
+	g.musica = false
+	assert_eq(g.escribir(RUTA), OK)
+	var leido := Guardado.leer(RUTA)
+	assert_false(leido.musica)
+	assert_eq(leido.acabado, 1)
+
+
+func test_un_fichero_de_antes_sin_preferencias_da_musica_y_conserva_la_partida() -> void:
+	var f := ConfigFile.new()
+	f.set_value("partida", "acabado", 2)
+	f.set_value("cosas", "nivel1", [true, true, false])
+	f.save(RUTA)
+	var g := Guardado.leer(RUTA)
+	assert_eq(g.errores.size(), 0, str(g.errores))
+	assert_true(g.musica)
+	assert_eq(g.acabado, 2)
+	assert_eq(g.cogidas[1], _bools([true, true, false]))
+
+
+func test_un_valor_raro_de_la_musica_es_si_y_sin_error() -> void:
+	var f := ConfigFile.new()
+	f.set_value("partida", "acabado", 1)
+	f.set_value("preferencias", "musica", "tal vez")
+	f.save(RUTA)
+	var g := Guardado.leer(RUTA)
+	assert_true(g.musica)
+	assert_eq(g.errores.size(), 0)
+	assert_eq(g.acabado, 1)
+
+
+func test_empezar_de_cero_borra_la_partida_y_deja_las_preferencias() -> void:
+	var g := Guardado.new()
+	g.apuntar(2, _bools([true, true, true]))
+	g.musica = false
+	g.empezar_de_cero()
+	assert_eq(g.acabado, 0)
+	assert_eq(g.cogidas, {})
+	assert_false(g.musica)
+
+
+func test_un_guardado_roto_no_cambia_lo_que_se_eligio_de_la_musica() -> void:
+	var f := ConfigFile.new()
+	f.set_value("preferencias", "musica", false)
+	f.set_value("partida", "acabado", 9)
+	f.save(RUTA)
+	var g := Guardado.leer(RUTA)
+	assert_eq(g.errores.size(), 1)
+	assert_false(g.musica, "la partida está mal, la preferencia no")

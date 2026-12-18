@@ -274,7 +274,24 @@ func test_empezar_de_cero_y_a_borra_y_abre_el_1() -> void:
 	_salta_la_intro()
 	assert_false(juego.portada.visible)
 	assert_eq(_mapa(), "La merienda perdida")
-	assert_false(FileAccess.file_exists(RUTA))
+	var g := Guardado.leer(RUTA)               # el fichero se queda, con la partida a cero (D30)
+	assert_eq(g.acabado, 0)
+	assert_eq(g.cogidas, {})
+
+
+func test_empezar_de_cero_no_vuelve_a_poner_la_musica() -> void:
+	_guardado_con(2)
+	var g := Guardado.leer(RUTA)
+	g.musica = false
+	g.escribir(RUTA)
+	_abre()
+	_pulsa("derecha")
+	_pulsa("carga")
+	_pulsa("carga")
+	_salta_la_intro()
+	assert_false(Guardado.leer(RUTA).musica)
+	assert_true(AudioServer.is_bus_mute(AudioServer.get_bus_index("Musica")))
+	AudioServer.set_bus_mute(AudioServer.get_bus_index("Musica"), false)
 
 
 func test_mantener_a_no_confirma_el_borrado() -> void:

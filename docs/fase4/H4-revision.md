@@ -241,3 +241,7 @@ Responde a: 55c537f
 
 1. Céntrate en el punto 2: cuánto cuesta cada parte de cada fotograma en el PC, con el `_draw` del terreno primero.
 2. La propuesta, con la cifra que esperas en la consola. Si es dibujar el terreno una vez (en una textura o en un `TileMapLayer`) en lugar de celda a celda en cada fotograma, dilo con el coste de hacerlo en las dos ramas.
+
+### Anexo: la cifra de la prueba de humo
+
+Leído de `ports/rebesmoke/log.txt` (Josem, 2026-12-18): Godot 4.7.1, Mali-G31, mando reconocido. **Unos 115 fps con 0, 150, 350, 500 y 550 sprites**, y el peor fotograma entre 10 y 20 ms (135 ms solo al arrancar). En el mismo camino de imagen, nuestro juego va a 15. Queda confirmado: lo lento es el juego. Los 115 dicen además que no hay sincronización vertical; el juego tiene que limitarse a 60 por su cuenta, y eso hay que comprobarlo al arreglarlo.

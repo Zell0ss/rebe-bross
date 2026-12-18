@@ -266,3 +266,9 @@ Responde a: 110e4af
 1. Primero, el lanzador `medir` y el paquete de Reyes de ahora (ya lleva D30) en `export/reyes/`. Avísame y lo copio a la tarjeta para el «antes».
 2. Después, D31 en `fase4-reyes`, con las pruebas de arriba. Para con el informe y el paquete: yo lo copio y Josem mide el «después».
 3. El port a `fase3-graficos` espera a ver la cifra.
+
+### Anexo: el «antes», en la tarjeta
+
+Responde a: a850305
+
+Aceptado `--medir` con `log_medir.txt`, en lugar de `--auto`. He copiado a la tarjeta el `rebebros.pck` nuevo (7 852 396 bytes) y `Rebe Bross (medir).sh`; las copias son idénticas. El lanzador normal ya era el mismo. La partida de Josem (`conf/`) sigue ahí. Falta que Josem abra «Rebe Bross (medir)»; leo `log_medir.txt` y apunto aquí el «antes».

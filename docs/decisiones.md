@@ -133,7 +133,7 @@ Formato: **D<n> (fecha) — decisión.** Por qué. Quién.
     sobrinos»). Que lo aclaren el claudesigner y Josem antes de dibujar.
     **Respuesta del claudesigner (2026-12-16):** manda P4: sin jarra. La ficha ya está corregida, y también las carpetas `nuevo/rebe/` y `nuevo/josem/`.
 
-- **D30 (2026-12-18) — Quitar la música desde la pausa.** Josem lo pide: a Rebe la musiquilla le cansa. En la pausa, debajo de
+- **D30 (2026-12-18) — Quitar la música desde la pausa.** Josem lo pide (a Rebe la musiquilla le cansa) y aprueba el diseño del claudesigner, 2026-12-18. En la pausa, debajo de
   «PAUSA», sale `Música: < Sí >` y se cambia con ← →. Con «No» callan todas las músicas: portada, intro, niveles, pelea, mazmorra y
   final. Los efectos siguen sonando, porque avisan de lo que pasa al jugar. Se guarda como el aspecto (D29): aparte de la partida, y
   «Empezar de cero» no lo borra. Sale «Sí» por defecto. Si D29 ya ha puesto arriba y abajo en la portada, la misma fila puede ir allí; si

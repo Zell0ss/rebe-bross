@@ -11,7 +11,7 @@ Medidas fijadas en el gimnasio (§7, D18). 1 tile = 16 px; los héroes miden 2 d
 | B | Saltar. Más alto cuanto más se mantiene |
 | A | Carga, solo con Josem |
 | R1 | Cambiar de héroe |
-| Start | Pausa |
+| Start | Pausa. Dentro, ← → quita o pone la música (D30) |
 
 ## 2. Los dos héroes
 

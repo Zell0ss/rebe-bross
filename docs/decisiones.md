@@ -42,7 +42,7 @@ Formato: **D<n> (fecha) — decisión.** Por qué. Quién.
   - **Lotes:** todos los sprites de un reto juntos, para ver si encajan. Rebeca y Josem, primero y aparte.
   - **Música y sonido:** sin quinto rol, que sería mucho para tan poco trabajo. El claudesigner hace la lista, el claudcoder genera y
     monta, y Josem elige de oído. Si hace falta, se buscan sonidos y músicas de fuera, solo CC0 o dominio público.
-- **D12 (2026-12-14) — Dos entregas: un nivel para el 25 de diciembre y tres o cuatro en total para Reyes.** Josem.
+- **D12 (2026-12-14, sustituida por D32) — Dos entregas: un nivel para el 25 de diciembre y tres o cuatro en total para Reyes.** Josem.
   Concreta el alcance de `docs/vision.md`. El primer nivel mide cuánto cuesta cada uno y decide si en Reyes son
   tres o cuatro. La consola aún no ha llegado (se espera esta semana), así que la prueba técnica de D8 sigue pendiente.
 - **D13 (2026-12-14) — Historia: el rescate de los sobrinos** (antes P1). Idea y aprobación de Josem. Cumple el pilar «Somos nosotros».
@@ -152,6 +152,13 @@ Formato: **D<n> (fecha) — decisión.** Por qué. Quién.
   una sola vez y se redibujan solo cuando se rompe algo en ellos. El motor guarda lo dibujado y la cámara solo los mueve, como
   hacía la NES. El caramelo, lo único que se mueve, sigue en cada fotograma, pero solo sus celdas visibles. Y el juego se limita a
   60 fps, porque la consola no tiene sincronización vertical. Va en las dos ramas, porque es un arreglo de la consola (D25).
+
+- **D32 (2026-12-19) — El juego entero se regala el 25; lo de después es una actualización para Reyes.** Josem, a propuesta del
+  claudesigner. Sustituye a D12. Los tres niveles funcionan en la consola y vamos una semana por delante, así que el paquete «solo
+  el nivel 1» deja de hacer falta, y la rama `fase3-graficos` se cierra sin entrega propia. Para el 25 entra solo lo que ya está en
+  marcha y se prueba en la consola: la música desde la pausa (D30), los sobrinos de Hugo y Héctor y el suelo por trozos (D31). El
+  aspecto nuevo de los héroes (D29) va después, como actualización para Reyes: se copia el `.pck` nuevo y la partida guardada sigue.
+  Antes de regalarla, se borra `ports/rebebros/conf/`.
 
 ## Propuestas (sin aprobar)
 

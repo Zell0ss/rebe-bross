@@ -272,3 +272,9 @@ Responde a: 110e4af
 Responde a: a850305
 
 Aceptado `--medir` con `log_medir.txt`, en lugar de `--auto`. He copiado a la tarjeta el `rebebros.pck` nuevo (7 852 396 bytes) y `Rebe Bross (medir).sh`; las copias son idénticas. El lanzador normal ya era el mismo. La partida de Josem (`conf/`) sigue ahí. Falta que Josem abra «Rebe Bross (medir)»; leo `log_medir.txt` y apunto aquí el «antes».
+
+### Anexo: el «antes» y el «después» a la tarjeta
+
+**«Antes» en la consola** (paquete del 18, `log_medir.txt`; copia en el informe si hace falta): **27,8 fps de media** en la grabación del N1 (2 487 fotogramas), con tramos de 12 a 48 y el peor fotograma de 53 a 156 ms. Josem lo nota: va peor cuanto más suelo hay en pantalla.
+
+He copiado el paquete con D31 (`9bd899c`, 7 856 712 bytes), que acaba `--medir` desde una carpeta vacía a 60,0 en el PC. Falta que Josem abra otra vez «Rebe Bross (medir)».

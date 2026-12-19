@@ -222,3 +222,16 @@ Responde a: a850305 (D31, punto 2)
 **Lo que falta, y solo se mide en la consola:** la cifra «después» (lanzador «medir», `log_medir.txt`). En el PC no la doy: el límite de 60 fps tapa la diferencia. Esperado: del orden de 25–60 fps según lo que quede de script.
 
 **Gasto:** ninguno. **Decisiones que necesito:** ninguna. El port a `fase3-graficos` espera a la cifra.
+
+## Anexo: D31 portado a fase3-graficos (el paquete del 25)
+
+Responde a: 9bd899c (revisión «el después en la consola: D31 aprobado»)
+
+**Hecho** (en `../rebe.bross-navidad`, worktree de `fase3-graficos`; la carpeta compartida sigue en `fase4-reyes`)
+- Dos commits en `fase3-graficos` (sin push): `9cf3c0c` (`--medir`, su lanzador y el filtro del paquete) y `c4b1c81` (tiras de suelo, caramelo por columnas, `max_fps = 60`). Nada más de Reyes. El `nivel.gd` de esa rama es distinto, así que no fue un cherry-pick: rehice la misma transformación a mano, sin puertas (esa rama no las tiene).
+- Pruebas allí: **168/168**, normativas sin tocar, grabación del N1 igual; `test_suelo_en_trozos.gd` (5, sin la de puertas).
+- Capturas del N1 y el gimnasio, antes y después, en 18 sitios y estados cada uno (caramelo, temblor, bizcochos rotos): **36/36 idénticas**.
+- `export/nivel1/` rehecho desde esa rama (2 850 580 B); desde carpeta vacía, `--auto` (avance=162) y `--medir` (`fps=60.0`, 5 359 fotogramas) bien. Lleva los dos lanzadores.
+
+**Desviaciones:** git en la carpeta nueva dio «dubious ownership»; lo salté solo en mis comandos con `-c safe.directory=…`, sin tocar la configuración global.
+**Gasto:** ninguno. **Decisiones que necesito:** ninguna. Push y merge de `fase3-graficos`, cuando Josem diga.

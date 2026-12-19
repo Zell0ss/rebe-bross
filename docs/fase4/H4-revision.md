@@ -308,3 +308,7 @@ En una copia limpia de `c4b1c81` (`fase3-graficos`): 168 de 168 pruebas, las nor
 En la tarjeta: el `rebebros.pck` del 25 (2 850 580 bytes, copia idéntica) en lugar del de Reyes, que se vuelve a copiar desde `export/reyes/` cuando haga falta. Los lanzadores ya eran los mismos. El registro de Reyes, renombrado a `log_medir_reyes.txt`. Falta que Josem lo mida.
 
 **Push y merge de `fase3-graficos`:** de Josem, cuando quiera. No hay remoto.
+
+### Anexo: el paquete del 25, jugado en la consola
+
+Josem lo ha jugado (19 dic, `log.txt`): unos 95 s a **60,0 fps** en todos los tramos (59,9 el peor) y el peor fotograma de 18 a 40 ms. «Medir» no se abrió, pero con esto basta. Creyó que se había reiniciado al pasar del nivel 1 al 2: en el paquete del 25 no hay nivel 2, y después de «Continuará... ...en Reyes» se vuelve a la portada, como debe. **El paquete del 25 está listo.**

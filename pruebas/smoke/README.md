@@ -13,7 +13,7 @@ Desde esta carpeta, con el Godot 4.7.2 de consola:
 | De `export/smoke/` | A la SD |
 |---|---|
 | `ports/rebesmoke/` | `ports/rebesmoke/` |
-| `ports/RebeSmoke.sh` | `ROMS/Ports/` (por confirmar el nombre de la carpeta en la consola) |
+| `ports/RebeSmoke.sh` | `ROMS/Ports/` (esta carpeta hay que crearla a mano; ver `docs/rutinas/instalar-muos-y-smoke.md`) |
 | `PortMaster-libs/*.squashfs` | `MUOS/PortMaster/libs/` |
 
 El lanzador y `ports/rebesmoke/` van en la **misma tarjeta**: PortMaster deduce la ruta del juego a partir

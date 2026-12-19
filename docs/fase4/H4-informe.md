@@ -203,3 +203,22 @@ Responde a: 110e4af (D31, punto 1 del programador)
 - Para copiar: `export/reyes/ports/` con los **dos** `.sh` y `rebebros/`. Josem lanza «Rebe Bross (medir)» una vez y trae `ports/rebebros/log_medir.txt`.
 
 **Desviaciones:** `--medir` y `log_medir.txt` en vez de `--auto` y `log.txt` (motivos arriba). **Gasto:** ninguno. **Decisiones que necesito:** ninguna. Sigo con los trozos de terreno (D31 punto 2) mientras tanto.
+
+## Anexo: D31, el suelo en trozos
+
+Responde a: a850305 (D31, punto 2)
+
+**Hecho**
+- `escenas/trozos.gd`: el suelo en tiras de 8 columnas que Godot guarda dibujadas; la cámara solo mueve el nodo. Una tira se rehace solo si cambia una celda suya o de al lado (bizcocho roto, puertas de la sala). Las de la vista se dibujan en el mismo fotograma; las de alrededor (2 por lado), de una en una. Nacen ocultas: un nodo visible se dibuja al entrar en el árbol, y eso habría pintado las 52 tiras de golpe al cargar.
+- `nivel.gd`: el dibujo en tres capas con el mismo orden de antes (cielo/fondo/objetos → suelo → resto). Para eso `draw_*` pasa a ir por `_c`, el nodo sobre el que se dibuja. El caramelo recorre solo las columnas que tiene (precalculadas al cargar).
+- `project.godot`: `run/max_fps=60`. Con `--medir` en el PC sale `fps=60.0`.
+- **Desviación:** tiras de 8 columnas a toda altura (no 20×15) para que cada una cueste poco al dibujarse; así un golpe de dibujo al entrar una tira es ~50 ms en la consola, no ~120.
+
+**Pruebas:** `test_suelo_en_trozos.gd` (6): un bizcocho roto redibuja solo su tira; en el borde, esa y la vecina; la sala cerrada, la de su puerta; cámara moviéndose sin roturas, ninguna ya dibujada se rehace; caramelo por columnas = recorrido entero; `max_fps` = 60. Suite 408/408, grabaciones sin tocar.
+**Píxel a píxel:** 60 capturas (N1, N2, N3 y sala de la cebolla; caramelo, temblor, bizcochos rotos, puertas) antes y después: **60/60 idénticas**.
+
+**Paquete:** `export/reyes/` rehecho (7 856 712 B); desde carpeta vacía `--auto` (avance=162) y `--medir` acaban bien.
+
+**Lo que falta, y solo se mide en la consola:** la cifra «después» (lanzador «medir», `log_medir.txt`). En el PC no la doy: el límite de 60 fps tapa la diferencia. Esperado: del orden de 25–60 fps según lo que quede de script.
+
+**Gasto:** ninguno. **Decisiones que necesito:** ninguna. El port a `fase3-graficos` espera a la cifra.

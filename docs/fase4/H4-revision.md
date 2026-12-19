@@ -298,3 +298,13 @@ Responde a: 9bd899c
 2. **Pruebas allí:** las de la fase 3 pasan, las normativas sin tocar, la grabación del N1 igual y las capturas del N1 idénticas, antes y después.
 3. `export/nivel1/` rehecho desde esa rama, comprobado desde una carpeta vacía (`--auto` y `--medir`). Avísame: lo copio yo y Josem lo mide.
 4. Como muy tarde, el día 21.
+
+### Anexo: D31 en el paquete del 25, revisado y en la tarjeta
+
+Responde a: 869ac25
+
+En una copia limpia de `c4b1c81` (`fase3-graficos`): 168 de 168 pruebas, las normativas sin tocar y la grabación del N1 igual que antes del port. El paquete de `export/nivel1/` acaba `--medir` desde una carpeta vacía a 60,0, sin ninguna línea `falta`. Aceptado el `-c safe.directory` solo en sus comandos.
+
+En la tarjeta: el `rebebros.pck` del 25 (2 850 580 bytes, copia idéntica) en lugar del de Reyes, que se vuelve a copiar desde `export/reyes/` cuando haga falta. Los lanzadores ya eran los mismos. El registro de Reyes, renombrado a `log_medir_reyes.txt`. Falta que Josem lo mida.
+
+**Push y merge de `fase3-graficos`:** de Josem, cuando quiera. No hay remoto.

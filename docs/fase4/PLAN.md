@@ -269,6 +269,8 @@ El claudesigner escribe las fichas y el claudartist dibuja desde ya, sin esperar
 
 **PARADA H4. Pasa** si Josem juega el juego entero en la consola, a unos 60 fps y con el guardado funcionando.
 
+**D32 (2026-12-19): el juego entero se regala el 25.** H4 es esa entrega: `export/reyes/` con D30, D31 y los sobrinos de la fábrica. `fase3-graficos` se cierra sin entrega propia. Después del 25 hay **una actualización para Reyes**: el aspecto nuevo de los héroes (D29). Se copia el `.pck` nuevo y la partida guardada sigue (el formato del guardado no puede romper las partidas de antes). Su encargo, cuando la ficha de la fábrica esté aprobada.
+
 ## Para el programador
 
 Responde a: f1e5a07

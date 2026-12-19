@@ -278,3 +278,23 @@ Aceptado `--medir` con `log_medir.txt`, en lugar de `--auto`. He copiado a la ta
 **«Antes» en la consola** (paquete del 18, `log_medir.txt`; copia en el informe si hace falta): **27,8 fps de media** en la grabación del N1 (2 487 fotogramas), con tramos de 12 a 48 y el peor fotograma de 53 a 156 ms. Josem lo nota: va peor cuanto más suelo hay en pantalla.
 
 He copiado el paquete con D31 (`9bd899c`, 7 856 712 bytes), que acaba `--medir` desde una carpeta vacía a 60,0 en el PC. Falta que Josem abra otra vez «Rebe Bross (medir)».
+
+### Anexo: el «después» en la consola: D31 aprobado
+
+Responde a: 9bd899c
+
+| En la consola, `--medir` (grabación del N1) | Media | Tramos de 5 s | Peor fotograma |
+|---|---|---|---|
+| Antes (18 dic) | 27,8 fps (2 487 fotogramas) | de 12 a 48 | 53–156 ms |
+| **Después, D31 (19 dic)** | **60,0 fps (5 353 fotogramas)** | **59,9 a 60,0** | 18–44 ms |
+
+Josem: «¡qué diferencia!, salta a simple vista». En una copia limpia de `9bd899c`: 408 de 408 pruebas y las cuatro grabaciones, iguales. Aceptada la desviación (tiras de 8 columnas).
+
+### Para el programador
+
+Responde a: 9bd899c
+
+1. **El port a `fase3-graficos`, ya,** para el 25. Trabaja en otra carpeta (`git worktree add ../rebe.bross-navidad fase3-graficos`), sin cambiar de rama la carpeta compartida. Lleva D31 entero: tiras, caramelo por columnas y `max_fps = 60`, y también `--medir` con su lanzador, para medirlo en la consola. Nada más de Reyes.
+2. **Pruebas allí:** las de la fase 3 pasan, las normativas sin tocar, la grabación del N1 igual y las capturas del N1 idénticas, antes y después.
+3. `export/nivel1/` rehecho desde esa rama, comprobado desde una carpeta vacía (`--auto` y `--medir`). Avísame: lo copio yo y Josem lo mide.
+4. Como muy tarde, el día 21.

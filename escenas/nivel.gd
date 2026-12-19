@@ -121,6 +121,11 @@ var _sala_cerrandose := -1                  # pasos desde que bajó la reja; -1,
 var _salida_abriendose := -1                # lo mismo con la puerta de salida
 var _salida: Vector2                        # dónde empezó el modo automático
 var _pasos_auto: int
+var trozos: Trozos                          # D31: el suelo, ya dibujado, en tiras
+var _detras: Node2D                         # lo que va por debajo del suelo; el nivel dibuja lo de encima
+var _c: CanvasItem                          # sobre qué se está dibujando ahora
+var _caramelo_en := {}                      # columna -> filas de caramelo, de una vez al cargar
+var _puertas_vistas := [false, false]       # sala cerrada, salida abierta: cambian el suelo
 var _medida: Array[String] = []             # con «--medir»: una línea de botones por paso
 var _paso_medida := 0
 var _medidos := 0                           # fotogramas y microsegundos de toda la medida
@@ -178,6 +183,13 @@ func _ready() -> void:
 	musica = voz_en_bucle(ruta_musica, musica_db)
 	_ruta_sonando = ruta_musica
 	add_child(musica)
+	_c = self
+	_detras = Node2D.new()
+	_detras.show_behind_parent = true
+	_detras.draw.connect(_dibujar_detras)
+	add_child(_detras)
+	trozos = Trozos.new()
+	_detras.add_child(trozos)
 	cargar(ruta_mapa, load(RUTA_PARAMETROS) as Parametros, ruta_textos)
 	if "--final" in OS.get_cmdline_user_args():
 		ir_al_final()
@@ -216,11 +228,12 @@ func cargar(mapa_ruta: String, parametros: Parametros, textos_ruta := "") -> voi
 		_corazones_enteros = parametros.corazones
 		_salida = partida.pos
 	_pausado = false
+	_preparar_suelo()
 	_empezar_de_nuevo()
 	for etiqueta in [_marcador, _aviso, _frase_label]:
 		etiqueta.add_theme_color_override("font_color", _color(Tono.BORDE))
 	_escribir()
-	queue_redraw()
+	_redibujar()
 
 
 ## Los números de la cebolla solo importan si el mapa la tiene.
@@ -247,7 +260,7 @@ func empezar() -> void:
 	_peor_us = 0
 	musica.stop()
 	_escribir()
-	queue_redraw()
+	_redibujar()
 
 
 func callar() -> void:
@@ -399,6 +412,7 @@ func _process(_delta: float) -> void:
 		_fotogramas = 0
 		_reloj_us = 0
 		_peor_us = 0
+	_actualizar_suelo()
 
 
 func _physics_process(_delta: float) -> void:
@@ -451,7 +465,7 @@ func _physics_process(_delta: float) -> void:
 	if partida:
 		_vista = _vista.move_toward(camara(), pan_px)
 	_escribir()
-	queue_redraw()
+	_redibujar()
 	if _hay_que_avisar:                     # al final del paso: quien escuche puede parar el nivel
 		_hay_que_avisar = false
 		terminado.emit()
@@ -638,6 +652,9 @@ func _empezar_de_nuevo() -> void:
 	_caidos.clear()
 	_sala_cerrandose = -1
 	_salida_abriendose = -1
+	if trozos:
+		trozos.ensuciar_todo()
+		_puertas_vistas = [false, false]
 	postura.reiniciar()
 	_vivos.clear()
 	if partida:
@@ -755,25 +772,15 @@ func _escribir() -> void:
 # --- Dibujo ---
 
 func _draw() -> void:
+	_c = self
 	if partida == null or _cierre == Cierre.PANTALLA:
-		draw_rect(Rect2(Vector2.ZERO, PANTALLA), _color(Tono.FRANJA))
+		_c.draw_rect(Rect2(Vector2.ZERO, PANTALLA), _color(Tono.FRANJA))
 		return
-	draw_rect(Rect2(Vector2.ZERO, PANTALLA), _color(Tono.CIELO))
-	var origen := _vista
 	if _cierre == Cierre.CONSOLA:
 		_dibujar_consola()
 		return
-	Fondo.pintar(self, sprites, origen, PANTALLA)
-	_dibujar_interior(origen)
-	if _temblor > 0:
-		origen.x += temblor_px if _temblor % 2 == 0 else -temblor_px
-	draw_set_transform(-origen)
+	_c.draw_set_transform(-_origen_con_temblor())
 	var hundiendose := partida.quemandose > 0
-	_dibujar_marcas(origen)
-	_dibujar_objetos()                      # detrás del héroe, para no taparle la cara
-	if hundiendose:
-		_dibujar_heroe()                    # detrás de todo lo que hay abajo, para que se hunda
-	_dibujar_terreno(origen)
 	_dibujar_hojaldres()
 	_dibujar_puertas()
 	_dibujar_piezas()
@@ -783,7 +790,7 @@ func _draw() -> void:
 	elif not hundiendose:
 		_dibujar_heroe()                    # por delante: el dibujo es más ancho que la caja
 	_dibujar_peligros()
-	_dibujar_caramelo(origen)
+	_dibujar_caramelo(_origen_con_temblor())
 	for c in partida.croissants:
 		if c.vivo:
 			_dibujar_croissant(c)
@@ -797,20 +804,52 @@ func _draw() -> void:
 		if e.has("pies"):
 			_pintar_apoyado(textura, e.pies, e.direccion)
 		else:
-			draw_texture(textura, (e.pos + e.get("vuelo", Vector2.ZERO) * e.edad).round())
-	draw_set_transform(Vector2.ZERO)
+			_c.draw_texture(textura, (e.pos + e.get("vuelo", Vector2.ZERO) * e.edad).round())
+	_c.draw_set_transform(Vector2.ZERO)
 	_dibujar_franja()
 	if _cierre == Cierre.FRASES or _charla:
 		_caja(_frase_label.get_rect(), Tono.FRANJA)
 
 
 ## Líneas fijas al mapa: en el gimnasio sirven para calcular distancias.
+## Lo que va por debajo del suelo: cielo, fondo, interior, marcas, objetos y quien se hunde.
+func _dibujar_detras() -> void:
+	if partida == null or _cierre == Cierre.PANTALLA or _cierre == Cierre.CONSOLA:
+		return
+	_c = _detras
+	_c.draw_rect(Rect2(Vector2.ZERO, PANTALLA), _color(Tono.CIELO))
+	Fondo.pintar(_c, sprites, _vista, PANTALLA)
+	_dibujar_interior(_vista)
+	var origen := _origen_con_temblor()
+	_c.draw_set_transform(-origen)
+	_dibujar_marcas(origen)
+	_dibujar_objetos()                      # detrás del héroe, para no taparle la cara
+	if partida.quemandose > 0:
+		_dibujar_heroe()                    # detrás de todo lo que hay abajo, para que se hunda
+	_c.draw_set_transform(Vector2.ZERO)
+	_c = self
+
+
+func _origen_con_temblor() -> Vector2:
+	var origen := _vista
+	if _temblor > 0:
+		origen.x += temblor_px if _temblor % 2 == 0 else -temblor_px
+	return origen
+
+
+## Dibuja los dos nodos: el nivel y lo de por debajo. El suelo, no: se guarda y solo se rehace si cambia.
+func _redibujar() -> void:
+	queue_redraw()
+	if _detras:
+		_detras.queue_redraw()
+
+
 func _dibujar_marcas(origen: Vector2) -> void:
 	if marcas_cielo_tiles <= 0:
 		return
 	var cada := marcas_cielo_tiles * TILE
 	for i in range(ceili(origen.x / cada), ceili((origen.x + PANTALLA.x) / cada)):
-		draw_rect(Rect2(i * cada, origen.y, 1, PANTALLA.y), _color(Tono.MARCA))
+		_c.draw_rect(Rect2(i * cada, origen.y, 1, PANTALLA.y), _color(Tono.MARCA))
 
 
 ## Las casillas que se ven, con una de margen.
@@ -824,41 +863,82 @@ func _celda_dibujo(x: int, y: int) -> String:
 	return partida.celda(clampi(x, 0, partida.mapa.ancho - 1), clampi(y, 0, partida.mapa.alto - 1))
 
 
-func _dibujar_terreno(origen: Vector2) -> void:
-	var vista := _casillas(origen)
-	for y in range(vista.position.y, vista.end.y):
-		for x in range(vista.position.x, vista.end.x):
+## Una tira del suelo (la llama Trozos al dibujarla): las celdas de las columnas desde..hasta, de arriba abajo.
+func dibujar_suelo(lienzo: CanvasItem, desde: int, hasta: int) -> void:
+	_c = lienzo
+	for y in range(-1, partida.mapa.alto + 1):
+		for x in range(desde, hasta):
 			for pieza in Terreno.solido(_celda_dibujo, x, y):
 				_dibujar_casilla(pieza, Vector2(x * TILE, y * TILE))
+	_c = self
+
+
+func _preparar_suelo() -> void:
+	_caramelo_en.clear()
+	if partida == null:
+		return
+	trozos.preparar(self, partida.mapa.ancho)
+	for x in range(-1, partida.mapa.ancho + 1):
+		for y in range(-1, partida.mapa.alto + 2):
+			if Terreno.caramelo(_celda_dibujo, x, y, 0, sprites).size() > 0:
+				if not _caramelo_en.has(x):
+					_caramelo_en[x] = []
+				_caramelo_en[x].append(y)
+
+
+## Cada fotograma: lo que ha cambiado del suelo (bizcochos rotos, puertas) y dónde está la cámara.
+func _actualizar_suelo() -> void:
+	if partida == null or trozos == null:
+		return
+	for celda in partida.rotos_ahora:
+		trozos.ensuciar_celda(celda)
+	var ahora := [partida.sala_cerrada, partida.salida_abierta]
+	if ahora != _puertas_vistas:
+		for i in 2:
+			if ahora[i] != _puertas_vistas[i]:
+				for celda in (partida.mapa.puerta_sala if i == 0 else partida.mapa.puerta_salida):
+					trozos.ensuciar_celda(celda)
+		_puertas_vistas = ahora
+	trozos.actualizar(_origen_con_temblor(), PANTALLA, TILE)
+
+
+## Las celdas de caramelo de esas casillas (la fila de más abajo incluida, como al dibujar), sin mirar las demás.
+func caramelos_en(vista: Rect2i) -> Array[Vector2i]:
+	var r: Array[Vector2i] = []
+	for x in range(vista.position.x, vista.end.x):
+		for y: int in _caramelo_en.get(x, []):
+			if y >= vista.position.y and y <= vista.end.y:
+				r.append(Vector2i(x, y))
+	return r
 
 
 ## Aparte y después del héroe: el líquido va por delante de quien se hunde. Las burbujas, encima.
 func _dibujar_caramelo(origen: Vector2) -> void:
-	var vista := _casillas(origen)
 	var burbujas := []
-	for y in range(vista.position.y, vista.end.y + 1):
-		for x in range(vista.position.x, vista.end.x):
-			var pieza := Terreno.caramelo(_celda_dibujo, x, y, _reloj, sprites)
-			if pieza.is_empty():
-				continue
-			_dibujar_casilla(pieza, Vector2(x * TILE, y * TILE))
-			var k := Terreno.burbuja(_celda_dibujo, x, y, _reloj, sprites)
-			if k >= 0:
-				burbujas.append([k, Vector2(x * TILE, y * TILE - TILE / 2)])
+	for celda in caramelos_en(_casillas(origen)):
+		var x := celda.x
+		var y := celda.y
+		var pieza := Terreno.caramelo(_celda_dibujo, x, y, _reloj, sprites)
+		if pieza.is_empty():
+			continue
+		_dibujar_casilla(pieza, Vector2(x * TILE, y * TILE))
+		var k := Terreno.burbuja(_celda_dibujo, x, y, _reloj, sprites)
+		if k >= 0:
+			burbujas.append([k, Vector2(x * TILE, y * TILE - TILE / 2)])
 	for b in burbujas:
 		var textura := sprites.textura("caramelo", "burbuja", b[0])
 		if textura:
-			draw_texture(textura, b[1])
+			_c.draw_texture(textura, b[1])
 
 
 func _dibujar_casilla(pieza: Array, sitio: Vector2) -> void:
 	var textura := sprites.textura(pieza[0], pieza[1], pieza[2])
 	if textura:
-		draw_texture(textura, sitio)
+		_c.draw_texture(textura, sitio)
 		return
 	if pieza[1] == "interior" or pieza[1] == "superficie":
 		var tonos := {"suelo": Tono.SUELO, "bizcocho": Tono.BIZCOCHO, "caramelo": Tono.CARAMELO}
-		draw_rect(Rect2(sitio, Vector2(TILE, TILE)), _color(tonos[pieza[0]]))
+		_c.draw_rect(Rect2(sitio, Vector2(TILE, TILE)), _color(tonos[pieza[0]]))
 
 
 ## Esquina de un dibujo que se apoya en el suelo: centrado en los pies y con su última fila 1 px más abajo.
@@ -869,7 +949,7 @@ static func esquina_apoyada(medida: Vector2, pies: Vector2) -> Vector2:
 ## Dibujados mirando a la derecha; con un ancho negativo, Godot los voltea en su sitio.
 func _pintar_apoyado(textura: Texture2D, pies: Vector2, direccion: int) -> void:
 	var medida := textura.get_size()
-	draw_texture_rect(textura, Rect2(esquina_apoyada(medida, pies), Vector2(medida.x * direccion, medida.y)), false)
+	_c.draw_texture_rect(textura, Rect2(esquina_apoyada(medida, pies), Vector2(medida.x * direccion, medida.y)), false)
 
 
 ## Dónde va el paraguas que se lleva. Con el ancho negativo, volteado.
@@ -889,7 +969,7 @@ func _dibujar_heroe() -> void:
 	if partida.paraguas:                    # detrás de él
 		var paraguas := sprites.textura("paraguas", "espalda")
 		if paraguas:
-			draw_texture_rect(paraguas, rect_de_espalda(), false)
+			_c.draw_texture_rect(paraguas, rect_de_espalda(), false)
 	var nombre: String = NOMBRES[partida.heroe]
 	var n := sprites.fotograma(nombre, postura.animacion, postura.pasos)
 	var textura := sprites.textura(nombre, postura.animacion, n)
@@ -945,7 +1025,7 @@ func _dibujar_hojaldres() -> void:
 			continue
 		var textura := sprites.textura(dibujo[0], dibujo[1], dibujo[2])
 		if textura:
-			draw_texture(textura, Vector2(h * TILE))
+			_c.draw_texture(textura, Vector2(h * TILE))
 		else:
 			_caja(Rect2(Vector2(h * TILE), Vector2.ONE * TILE), Tono.TARTA)
 
@@ -969,7 +1049,7 @@ func _dibujar_donut(d: Donut) -> void:
 	var dibujo := dibujo_de_donut(d)
 	var textura := sprites.textura(dibujo[0], dibujo[1], dibujo[2])
 	if textura:
-		draw_texture_rect(textura, rect_de_donut(d), false)
+		_c.draw_texture_rect(textura, rect_de_donut(d), false)
 	else:
 		_caja(d.caja(), Tono.CORAZON)
 
@@ -985,14 +1065,14 @@ func _dibujar_croissant(c: Croissant) -> void:
 
 func _caja(r: Rect2, tono: Tono) -> void:
 	var entera := Rect2(r.position.round(), r.size)
-	draw_rect(entera, _color(Tono.CONTORNO))
-	draw_rect(entera.grow(-1), _color(tono))
+	_c.draw_rect(entera, _color(Tono.CONTORNO))
+	_c.draw_rect(entera.grow(-1), _color(tono))
 
 
 ## Un ojo en el lado hacia el que mira.
 func _ojo(r: Rect2, direccion: int) -> void:
 	var x := r.end.x - 5 if direccion > 0 else r.position.x + 2
-	draw_rect(Rect2(Vector2(x, r.position.y + 5).round(), Vector2(3, 3)), _color(Tono.BORDE))
+	_c.draw_rect(Rect2(Vector2(x, r.position.y + 5).round(), Vector2(3, 3)), _color(Tono.BORDE))
 
 
 ## Qué va en la franja y dónde (marcador/dibujar.py): [sprite, animación, esquina]. Corazones a la izquierda,
@@ -1014,16 +1094,16 @@ func piezas_del_marcador() -> Array:
 
 
 func _dibujar_franja() -> void:
-	draw_rect(Rect2(0, 0, PANTALLA.x, TILE), _color(Tono.FRANJA))
+	_c.draw_rect(Rect2(0, 0, PANTALLA.x, TILE), _color(Tono.FRANJA))
 	for pieza in piezas_del_marcador():
 		if _pintar_en([pieza[0], pieza[1]], pieza[2]):
 			continue
 		match pieza[1]:
-			"corazon": draw_rect(Rect2(pieza[2] + Vector2(2, 2), Vector2(8, 8)), _color(Tono.CORAZON))
-			"cosa_vacia": draw_circle(pieza[2] + Vector2(6, 6), 4, _color(Tono.BORDE))
+			"corazon": _c.draw_rect(Rect2(pieza[2] + Vector2(2, 2), Vector2(8, 8)), _color(Tono.CORAZON))
+			"cosa_vacia": _c.draw_circle(pieza[2] + Vector2(6, 6), 4, _color(Tono.BORDE))
 			"marcador":
-				draw_rect(Rect2(pieza[2] + Vector2(1, 2), Vector2(10, 4)), _color(Tono.CORAZON))
-				draw_rect(Rect2(pieza[2] + Vector2(5, 6), Vector2(2, 6)), _color(Tono.BORDE))
+				_c.draw_rect(Rect2(pieza[2] + Vector2(1, 2), Vector2(10, 4)), _color(Tono.CORAZON))
+				_c.draw_rect(Rect2(pieza[2] + Vector2(5, 6), Vector2(2, 6)), _color(Tono.BORDE))
 
 
 # --- Cajas del nivel ---
@@ -1040,9 +1120,9 @@ func _dibujar_objetos() -> void:
 			centro.y += roundf(sin(_reloj * 0.08) * 1.5)
 			if i < nombres_cosas.size() and _pintar_en(["cosa", nombres_cosas[i]], centro - Vector2.ONE * TILE / 2):
 				continue
-			draw_circle(centro, 7, _color(Tono.CONTORNO))
-			draw_circle(centro, 6, _color(Tono.BORDE))
-			draw_circle(centro, 4, _color(Tono.COSA))
+			_c.draw_circle(centro, 7, _color(Tono.CONTORNO))
+			_c.draw_circle(centro, 6, _color(Tono.BORDE))
+			_c.draw_circle(centro, 4, _color(Tono.COSA))
 	if m.brote != Mapa.NINGUNA:
 		_dibujar_brote(m.brote)
 	if m.paraguas != Mapa.NINGUNA and partida.paraguas_suelo:
@@ -1131,7 +1211,7 @@ func _dibujar_mazmorra() -> void:
 	for i in cosas.size():
 		var textura := sprites.textura("cosa", _cosas_guardadas[i])
 		if textura:
-			draw_texture(textura, cosas[i].position.round())
+			_c.draw_texture(textura, cosas[i].position.round())
 		else:
 			_caja(cosas[i], Tono.COSA)
 	var sitios := cajas_de_sobrinos()
@@ -1160,16 +1240,16 @@ func _dibujar_interior(origen: Vector2) -> void:
 	var r := rect_de_interior(origen)
 	var textura := sprites.textura("mazmorra", "interior")
 	if r.has_area() and textura:
-		draw_set_transform(Vector2.ZERO)
-		draw_texture_rect_region(textura, r, r)
+		_c.draw_set_transform(Vector2.ZERO)
+		_c.draw_texture_rect_region(textura, r, r)
 
 
 func _dibujar_consola() -> void:
-	draw_set_transform(Vector2.ZERO)
-	draw_rect(Rect2(Vector2.ZERO, PANTALLA), _color(Tono.FRANJA))
+	_c.draw_set_transform(Vector2.ZERO)
+	_c.draw_rect(Rect2(Vector2.ZERO, PANTALLA), _color(Tono.FRANJA))
 	var textura := sprites.textura("consola", "jugar", sprites.fotograma("consola", "jugar", _reloj))
 	if textura:
-		draw_texture(textura, ((PANTALLA - textura.get_size()) / 2).floor())
+		_c.draw_texture(textura, ((PANTALLA - textura.get_size()) / 2).floor())
 
 
 ## Sin dibujo: un sombrero rojo sobre un palo.
@@ -1177,7 +1257,7 @@ func _dibujar_paraguas(celda: Vector2i) -> void:
 	var p := _pies(celda)
 	if _pintar_en_el_suelo(["paraguas", "suelo"], p):
 		return
-	draw_rect(Rect2(p + Vector2(-1, -12), Vector2(2, 12)), _color(Tono.CONTORNO))
+	_c.draw_rect(Rect2(p + Vector2(-1, -12), Vector2(2, 12)), _color(Tono.CONTORNO))
 	_caja(Rect2(p + Vector2(-8, -17), Vector2(16, 7)), Tono.CORAZON)
 
 
@@ -1194,7 +1274,7 @@ func _dibujar_cartel(celda: Vector2i, numero: int) -> void:
 	var suelo := _pies(celda)
 	if numero < CARTELES.size() and _pintar_en_el_suelo(["cartel", CARTELES[numero]], suelo):
 		return
-	draw_rect(Rect2(suelo + Vector2(-1, -12), Vector2(3, 12)), _color(Tono.TINTA))
+	_c.draw_rect(Rect2(suelo + Vector2(-1, -12), Vector2(3, 12)), _color(Tono.TINTA))
 	_caja(Rect2(suelo + Vector2(-15, -28), Vector2(30, 17)), Tono.BORDE)
 	var centro := suelo + Vector2(0, -20)
 	match numero:
@@ -1211,14 +1291,14 @@ func _dibujar_cartel(celda: Vector2i, numero: int) -> void:
 
 
 func _boton(centro: Vector2, letra: String, tono: Tono) -> void:
-	draw_circle(centro, 6.5, _color(tono))
+	_c.draw_circle(centro, 6.5, _color(tono))
 	_letra(centro, letra, Tono.BORDE)
 
 
 func _letra(centro: Vector2, letra: String, tono: Tono) -> void:
 	var fuente := ThemeDB.fallback_font
 	var ancho := fuente.get_string_size(letra, HORIZONTAL_ALIGNMENT_LEFT, -1, TAMANO_LETRA - 1).x
-	draw_string(fuente, centro + Vector2(-ancho / 2, 3).round(), letra, HORIZONTAL_ALIGNMENT_LEFT, -1,
+	_c.draw_string(fuente, centro + Vector2(-ancho / 2, 3).round(), letra, HORIZONTAL_ALIGNMENT_LEFT, -1,
 		TAMANO_LETRA - 1, _color(tono))
 
 
@@ -1234,10 +1314,10 @@ func _dibujar_banco(celda: Vector2i, apuntado: bool) -> void:
 	_caja(Rect2(p + Vector2(-4, -9), Vector2(24, 4)), Tono.TINTA)
 	_caja(Rect2(p + Vector2(-4, -16), Vector2(24, 4)), Tono.TINTA)
 	for x in [-1, 14]:
-		draw_rect(Rect2(p + Vector2(x, -5), Vector2(3, 5)), _color(Tono.CONTORNO))
+		_c.draw_rect(Rect2(p + Vector2(x, -5), Vector2(3, 5)), _color(Tono.CONTORNO))
 	if apuntado:
-		draw_rect(Rect2(p + Vector2(7, -34), Vector2(2, 18)), _color(Tono.CONTORNO))
-		draw_colored_polygon(PackedVector2Array([p + Vector2(9, -34), p + Vector2(22, -30), p + Vector2(9, -26)]),
+		_c.draw_rect(Rect2(p + Vector2(7, -34), Vector2(2, 18)), _color(Tono.CONTORNO))
+		_c.draw_colored_polygon(PackedVector2Array([p + Vector2(9, -34), p + Vector2(22, -30), p + Vector2(9, -26)]),
 			_color(Tono.BROTE))
 
 
@@ -1256,9 +1336,9 @@ func _dibujar_brote(celda: Vector2i) -> void:
 		return
 	_caja(Rect2(p + Vector2(-8, -20), Vector2(16, 20)), Tono.BROTE)
 	for lado in [-1, 1]:
-		draw_colored_polygon(PackedVector2Array([p + Vector2(0, -20), p + Vector2(lado * 11, -30), p + Vector2(lado * 3, -20)]),
+		_c.draw_colored_polygon(PackedVector2Array([p + Vector2(0, -20), p + Vector2(lado * 11, -30), p + Vector2(lado * 3, -20)]),
 			_color(Tono.HOJA))
-		draw_rect(Rect2(p + Vector2(lado * 4 - 1, -15), Vector2(3, 3)), _color(Tono.BORDE))
+		_c.draw_rect(Rect2(p + Vector2(lado * 4 - 1, -15), Vector2(3, 3)), _color(Tono.BORDE))
 
 
 ## El sprite y la animación de una tarta o galleta. El lienzo es su caja entera.
@@ -1274,14 +1354,14 @@ func _dibujar_tarta(z: Pieza) -> void:
 		r.position.x += 1 if _reloj % 4 < 2 else -1
 	if not _pintar_en(dibujo_de_pieza(z), r.position):
 		_caja(r, Tono.TARTA)
-		draw_rect(Rect2(r.position + Vector2(1, 1), Vector2(r.size.x - 2, 5)), _color(Tono.BORDE))
+		_c.draw_rect(Rect2(r.position + Vector2(1, 1), Vector2(r.size.x - 2, 5)), _color(Tono.BORDE))
 		for x in range(8, int(r.size.x), TILE):
-			draw_circle(r.position + Vector2(x, 3), 2.5, _color(Tono.CARAMELO))
+			_c.draw_circle(r.position + Vector2(x, 3), 2.5, _color(Tono.CARAMELO))
 	if z.estado == Pieza.Estado.TIEMBLA or z.estado == Pieza.Estado.CAE:
 		for i in migas:
 			var x := z.caja.position.x + 4 + i * (z.caja.size.x - 8) / maxi(migas - 1, 1)
 			var y := z.caja.end.y + (_reloj * 2 + i * 9) % 20
-			draw_rect(Rect2(Vector2(x, y).round(), Vector2.ONE * migas_lado), _color(Tono.BIZCOCHO))
+			_c.draw_rect(Rect2(Vector2(x, y).round(), Vector2.ONE * migas_lado), _color(Tono.BIZCOCHO))
 
 
 func _dibujar_galleta(z: Pieza) -> void:
@@ -1291,14 +1371,14 @@ func _dibujar_galleta(z: Pieza) -> void:
 	_caja(z.caja.grow(-3), Tono.GALLETA)
 	for y in range(9, int(z.caja.size.y) - 4, 11):
 		for x in range(8, int(z.caja.size.x) - 4, 11):
-			draw_circle(z.caja.position + Vector2(x + (y % 2) * 4, y), 2, _color(Tono.TINTA))
+			_c.draw_circle(z.caja.position + Vector2(x + (y % 2) * 4, y), 2, _color(Tono.TINTA))
 
 
 ## Pinta con la esquina de arriba a la izquierda en «sitio». Falso si no hay dibujo.
 func _pintar_en(dibujo: Array, sitio: Vector2) -> bool:
 	var textura := sprites.textura(dibujo[0], dibujo[1], sprites.fotograma(dibujo[0], dibujo[1], _reloj))
 	if textura:
-		draw_texture(textura, sitio.round())
+		_c.draw_texture(textura, sitio.round())
 	return textura != null
 
 
@@ -1378,7 +1458,7 @@ func _dibujar_puertas() -> void:
 			continue
 		var textura := sprites.textura(p[1][0], p[1][1], p[1][2])
 		if textura:
-			draw_texture(textura, esquina_de_puerta(p[0]))
+			_c.draw_texture(textura, esquina_de_puerta(p[0]))
 		elif p[2]:
 			for c: Vector2i in p[0]:
 				_caja(Rect2(c * TILE, Vector2.ONE * TILE), p[3])
@@ -1444,7 +1524,7 @@ func _dibujar_cebolla() -> void:
 	var d := dibujo_de_cebolla()
 	var textura := sprites.textura(d[0], d[1], d[2])
 	if textura:
-		draw_texture(textura, esquina_de_cebolla())
+		_c.draw_texture(textura, esquina_de_cebolla())
 		return
 	var r := c.caja()
 	var tono: Tono = CAPAS[mini(c.capa, CAPAS.size() - 1)]
@@ -1467,13 +1547,13 @@ func _dibujar_cebolla() -> void:
 	var ojos_y := r.position.y + 10
 	for x in [8.0, 22.0]:
 		if dormida:
-			draw_rect(Rect2(Vector2(r.position.x + x, ojos_y + 2).round(), Vector2(6, 1)), _color(Tono.CONTORNO))
+			_c.draw_rect(Rect2(Vector2(r.position.x + x, ojos_y + 2).round(), Vector2(6, 1)), _color(Tono.CONTORNO))
 		else:
-			draw_rect(Rect2(Vector2(r.position.x + x, ojos_y).round(), Vector2(5, 5)), _color(Tono.BORDE))
-			draw_rect(Rect2(Vector2(r.position.x + x, ojos_y + 1).round(), Vector2(2, 3)), _color(Tono.CONTORNO))
+			_c.draw_rect(Rect2(Vector2(r.position.x + x, ojos_y).round(), Vector2(5, 5)), _color(Tono.BORDE))
+			_c.draw_rect(Rect2(Vector2(r.position.x + x, ojos_y + 1).round(), Vector2(2, 3)), _color(Tono.CONTORNO))
 	if c.estado == Cebolla.Estado.BOSTEZO:
 		var boca := 4.0 if c.cierra_la_boca() else 12.0
-		draw_rect(Rect2(Vector2(r.position.x + 12, r.position.y + 22).round(), Vector2(14, boca)), _color(Tono.CONTORNO))
+		_c.draw_rect(Rect2(Vector2(r.position.x + 12, r.position.y + 22).round(), Vector2(14, boca)), _color(Tono.CONTORNO))
 
 
 func _dibujar_peligros() -> void:
@@ -1481,7 +1561,7 @@ func _dibujar_peligros() -> void:
 		return
 	var dibujos := dibujos_de_peligros()
 	for d in dibujos:
-		draw_texture(d.textura, d.esquina)
+		_c.draw_texture(d.textura, d.esquina)
 	if dibujos.is_empty():
 		for peligro in partida.cebolla.peligros:
 			_caja(peligro, Tono.CORAZON)

@@ -6,6 +6,7 @@ config/name="Rebe Bross"
 run/main_scene="res://escenas/juego.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 run/flush_stdout_on_print=true
+run/max_fps=60
 
 [display]
 

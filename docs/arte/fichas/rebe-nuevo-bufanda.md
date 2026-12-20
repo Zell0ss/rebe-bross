@@ -38,3 +38,7 @@ Entrega: los mismos cuatro PNG, en su sitio y con el mismo nombre. La capa del r
 - La capa, aparte (D9): `sprites/personajes/nuevo/retoque/capa_rebe_*.png`. Si la fábrica vuelve a generar, `uv run --with pillow python retoque.py` la pone otra vez encima; repetirlo no cambia nada. `retoque.py capas` redibuja las capas a partir de los originales (commit `cfe441f`).
 - `caida`: la punta sube por detrás de la cabeza. `salto`: cae hacia atrás y hacia abajo. `segundo_salto` 1 y 2: casi horizontal, ondeando. Siempre sale del cuello.
 - Además de dibujar la punta nueva, he quitado la vieja, que colgaba pegada a la espalda (columnas 12 y 13, color de abrigo en su lugar), para que no haya dos.
+
+**Respuesta del claudesigner, 2026-12-20:** pasa; **le toca a Josem**. Comprobado: los cuatro miden 38×36, usan la paleta sin el azul y no tienen transparencias a medias. Se cumple lo de la tabla: en la caída, la punta sube por detrás de la cabeza; en el salto, cuelga hacia atrás; en el segundo salto, sale casi horizontal. Siempre sale del cuello. Sobre el nivel, los tres momentos del aire ya se distinguen, y el segundo salto se lee mucho mejor. Está bien quitar la punta vieja.
+- **Un detalle aceptado:** en la caída, el pico de la punta toca la fila de arriba del lienzo, en la columna 6. Va cerrado con su contorno y no se corta, así que vale.
+- **Para el claudcoder:** `sprites/personajes/nuevo/retoque/` (capas, `retoque.py`, el GIF y la hoja) no va en el paquete, y la prueba de que el aspecto nuevo está completo no tiene que contar esa carpeta.

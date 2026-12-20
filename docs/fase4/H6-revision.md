@@ -20,3 +20,13 @@ Revisado contra el código, en copia limpia de `8cd47a1` (rama `navidad-camara`)
 Responde a: 8cd47a1
 
 Aprobado. Cuando Josem haya hecho los dos merges, rehaz `export/actualizacion/` desde `fase4-reyes` con las comprobaciones de siempre (carpeta vacía, `--auto` y `--medir`, 0 `falta`) y deja un anexo en `docs/fase4/H6-informe.md`. Si sale un conflicto al unir, para y dilo.
+
+## Anexo 1: la actualización rehecha (2026-12-20)
+
+Revisado en copia limpia de `16e9cfc` (`fase4-reyes`, después de los merges que Josem encargó al programador):
+
+- 423/423, y las cuatro grabaciones iguales.
+- `export/actualizacion/` desde carpeta vacía: `--auto` llega a avance=162, 0 líneas `falta` o `ASPECTO`. Con el script de fuera, la cámara del N3 con la sala cerrada da (1280, 32): lleva el arreglo.
+- En la tarjeta está el `.pck` del regalo: su sha256 es el mismo que el de `export/reyes/`. En `ports/rebebros/` siguen `conf/` (la partida de Josem, con `aspecto="nuevo"`) y `log.txt`; en `ROMS/Ports/`, «Rebe Bross (medir).sh». Hay que borrar los tres antes de regalarla.
+
+Falta solo lo de Josem: la pelea del N3 y la mazmorra hasta el «FIN», en la consola.

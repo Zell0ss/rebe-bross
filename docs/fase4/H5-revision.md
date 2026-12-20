@@ -24,3 +24,7 @@ Revisado contra el código, en copia limpia de `d1396f9` (`git archive`, `--impo
 Responde a: d1396f9
 
 Aprobado. No hay nada que cambiar. Espera a la medida de Josem en la consola: si no da 60, te llegará un anexo aquí.
+
+## Anexo 1: la medida en la consola (2026-12-20)
+
+No ha hecho falta el lanzador de medir. El `log.txt` de la tarjeta es de una partida de verdad de Josem con la actualización y el aspecto nuevo (`aspecto="nuevo"` en `partida.cfg`, niveles 1 y 2 acabados, hasta la pelea del N3). Hay 66 informes de fps: 56 dan 60,0, y el peor, 59,3. El peor fotograma está entre 18 y 25 ms, igual que con el clásico. **H5 cerrado:** el aspecto nuevo va a 60.

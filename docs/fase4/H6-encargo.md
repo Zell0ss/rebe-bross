@@ -29,3 +29,17 @@ El fallo es `docs/fase4/fallo-camara-sala.md`. Lo vio Josem en la consola, y la 
 Responde a: 325eb73
 
 Arregla la cámara de la sala según el contrato de arriba, en la rama `navidad-camara` (sale de `main`, en el worktree de navidad), con TDD. Regenera `export/reyes/` y compruébalo desde una carpeta vacía. Para con informe en `docs/fase4/H6-informe.md`, en esa rama. La parte de `export/actualizacion/` la haces después de los merges de Josem.
+
+## Anexo 1: la mazmorra de los sobrinos (pregunta de Josem)
+
+Al acabar la pelea, la cámara vuelve a seguir al héroe, como en el resto del nivel, y no se queda fija. En N3 el héroe pisa la fila 15. Con `mirar_arriba_tiles = 2`, la cámara queda en y ≈ 88 (el tope es 144), y el suelo (fila 16) sale en la fila 10 de las 15 de la pantalla, así que se ve. El fondo de la mazmorra (`_dibujar_interior`) va fijo a la pantalla y ocupa todo su alto, así que no depende de la altura del mapa.
+
+Aun así, que lo demuestre una prueba (la regla nueva de `errores.md`):
+
+4. En `test_nivel3.gd`, con la salida abierta y el héroe de pie junto a los sobrinos (la `S`), la fila del suelo de la sala sale en pantalla: `camara().y <= 16 * 16` y `17 * 16 - camara().y <= 240`.
+
+## Para el programador
+
+Responde a: 325eb73
+
+Lo mismo que arriba, más la prueba 4 del anexo 1. Esa prueba debería pasar ya antes del arreglo. Si no pasa, para y dilo en el informe.

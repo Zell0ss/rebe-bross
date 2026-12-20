@@ -160,6 +160,15 @@ Formato: **D<n> (fecha) — decisión.** Por qué. Quién.
   aspecto nuevo de los héroes (D29) va después, como actualización para Reyes: se copia el `.pck` nuevo y la partida guardada sigue.
   Antes de regalarla, se borra `ports/rebebros/conf/`.
 
+- **D33 (2026-12-20) — Solo dos versiones: `main` y `trabajo`.** Josem, a propuesta del claudquitecto. Sustituye a la parte de ramas
+  de D25 y a la de «actualización para Reyes» de D32. `main` es lo último que Josem ha probado en la consola y da por bueno: de ahí sale
+  el único paquete, `export/consola/`, que es el que va en la tarjeta. `trabajo` es lo que está en curso: encargos y arreglos se hacen
+  ahí, y se une a `main` cuando Josem lo prueba en la consola y dice «vale». No hay más ramas ni paquetes, y no se habla de «versión
+  regalo», «de navidad» ni «de Reyes»: solo de `main` y `trabajo`. Lo antiguo (`fase3-graficos`, `fase4-reyes`, `navidad-camara`,
+  `export/reyes/`, `export/actualizacion/`) se queda en git, pero ya no se usa. El aspecto nuevo (D29) entra ya en `main`: el juego que
+  se regala lleva la fila «Aspecto: Clásico / Nuevo» y empieza en Clásico. Las ramas y los paquetes los lleva el claudquitecto; los
+  merges, Josem (o el programador, si Josem se lo pide).
+
 ## Propuestas (sin aprobar)
 
 - **P3 (2026-12-14) — Editor web de sprites para el iPad, con el Apple Pencil.** Idea de Josem, para retocar él mismo. Se decide después del 25.

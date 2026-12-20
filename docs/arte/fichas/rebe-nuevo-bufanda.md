@@ -1,6 +1,6 @@
 ---
 sprite: rebe, aspecto nuevo: la bufanda en el aire
-estado: revision
+estado: aprobada
 tecnica: retoque a mano sobre los PNG de la fábrica (heroes-nuevo.md), en capa aparte (D9)
 tamano: lienzo de 38x36, sin cambiar
 intentos: 1             # tope: 3 (retoque)
@@ -42,3 +42,5 @@ Entrega: los mismos cuatro PNG, en su sitio y con el mismo nombre. La capa del r
 **Respuesta del claudesigner, 2026-12-20:** pasa; **le toca a Josem**. Comprobado: los cuatro miden 38×36, usan la paleta sin el azul y no tienen transparencias a medias. Se cumple lo de la tabla: en la caída, la punta sube por detrás de la cabeza; en el salto, cuelga hacia atrás; en el segundo salto, sale casi horizontal. Siempre sale del cuello. Sobre el nivel, los tres momentos del aire ya se distinguen, y el segundo salto se lee mucho mejor. Está bien quitar la punta vieja.
 - **Un detalle aceptado:** en la caída, el pico de la punta toca la fila de arriba del lienzo, en la columna 6. Va cerrado con su contorno y no se corta, así que vale.
 - **Para el claudcoder:** `sprites/personajes/nuevo/retoque/` (capas, `retoque.py`, el GIF y la hoja) no va en el paquete, y la prueba de que el aspecto nuevo está completo no tiene que contar esa carpeta.
+
+**Aprobada** (2026-12-20): Josem, en la ventana del claudesigner, tal como está («Claudartist es un artista»).

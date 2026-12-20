@@ -459,6 +459,8 @@ func _physics_process(_delta: float) -> void:
 		var antes := partida.pos
 		partida.paso(leer_entrada())
 		sonar(partida.eventos)              # solo tras un paso: reiniciar() no vacía los eventos
+		if trozos and &"reinicio" in partida.eventos:    # aquí y no en _process: un fotograma saltado lo perdería
+			trozos.ensuciar_todo()          # los muros rotos vuelven a estar
 		postura.paso(partida)
 		_medir_salto(antes)
 		_mover_efectos()

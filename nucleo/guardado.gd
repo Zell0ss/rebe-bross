@@ -8,10 +8,13 @@ const SECCION_COSAS := "cosas"
 const CLAVE_NIVEL := "nivel%d"
 const SECCION_PREFERENCIAS := "preferencias"   # lo que se elige, aparte de la partida (D30)
 const CLAVE_MUSICA := "musica"
+const CLAVE_ASPECTO := "aspecto"
+const ASPECTOS := ["clasico", "nuevo"]
 
 var acabado: int                            # de 0 (ninguno) a NIVELES
 var cogidas: Dictionary                     # nivel -> Array[bool], en el orden de mapa.cosas
 var musica := true                          # suena la música; una preferencia, no de la partida
+var aspecto := "clasico"                     # de los héroes (D29): otra preferencia
 var errores: PackedStringArray              # vacío si se leyó bien o no había fichero
 
 
@@ -22,9 +25,10 @@ static func leer(ruta: String) -> Guardado:
 		return g
 	var error := g._leer(ruta)
 	if not error.is_empty():
-		var eligio := g.musica                  # la partida está mal, no lo que se eligió
+		var eligio := g                         # la partida está mal, no lo que se eligió
 		g = Guardado.new()
-		g.musica = eligio
+		g.musica = eligio.musica
+		g.aspecto = eligio.aspecto
 		g.errores.append("%s: %s" % [ruta, error])
 		printerr("GUARDADO ", g.errores[0])
 	return g
@@ -38,6 +42,8 @@ func _leer(ruta: String) -> String:
 		return "no se puede leer: " + error_string(error)
 	var quiere: Variant = archivo.get_value(SECCION_PREFERENCIAS, CLAVE_MUSICA, true)   # raro: sí
 	musica = quiere if typeof(quiere) == TYPE_BOOL else true
+	var cual: Variant = archivo.get_value(SECCION_PREFERENCIAS, CLAVE_ASPECTO, "clasico")
+	aspecto = cual if typeof(cual) == TYPE_STRING and cual in ASPECTOS else "clasico"
 	if not archivo.has_section_key(SECCION, CLAVE_ACABADO):
 		return "falta " + CLAVE_ACABADO
 	var valor: Variant = archivo.get_value(SECCION, CLAVE_ACABADO)
@@ -71,6 +77,7 @@ func escribir(ruta: String) -> Error:
 	var archivo := ConfigFile.new()
 	archivo.set_value(SECCION, CLAVE_ACABADO, acabado)
 	archivo.set_value(SECCION_PREFERENCIAS, CLAVE_MUSICA, musica)
+	archivo.set_value(SECCION_PREFERENCIAS, CLAVE_ASPECTO, aspecto)
 	for nivel in cogidas:
 		archivo.set_value(SECCION_COSAS, CLAVE_NIVEL % nivel, cogidas[nivel])
 	return archivo.save(ruta)

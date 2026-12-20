@@ -5,6 +5,8 @@ extends RefCounted
 
 const CARPETA := "res://sprites/"
 const PASOS_POR_SEGUNDO := 60.0
+const HEROES := ["rebe", "josem"]             # los que tienen dos aspectos (D29)
+const LIENZO_DE_HEROE := Vector2(38, 36)
 const SOLO := "solo"   # la animación de quien no tiene más que una: sus ficheros son <sprite>_<n>.png
 
 var errores: Array[String] = []
@@ -13,18 +15,43 @@ var _texturas := {}    # "sprite/animacion" -> Array de Texture2D
 var _velocidad := {}   # "sprite/animacion" -> fotogramas por segundo
 
 
-static func desde_archivo(ruta: String) -> Sprites:
+static func desde_archivo(ruta: String, aspecto := "clasico") -> Sprites:
 	var s := Sprites.new()
 	var c := ConfigFile.new()
 	if c.load(ruta) != OK:
 		s.errores.append("no se puede leer %s" % ruta)
 		return s
 	for sprite in c.get_sections():
-		var carpeta := CARPETA.path_join(str(c.get_value(sprite, "carpeta", "")))
+		var carpeta := carpeta_de(c, sprite, aspecto)
 		for animacion in c.get_section_keys(sprite):
 			if animacion != "carpeta":
 				s._cargar(carpeta, sprite, animacion, c.get_value(sprite, animacion))
 	return s
+
+
+## La de animaciones.cfg; con el aspecto nuevo, la de los héroes es la misma dentro de personajes/nuevo/.
+static func carpeta_de(c: ConfigFile, sprite: String, aspecto: String) -> String:
+	var carpeta := str(c.get_value(sprite, "carpeta", ""))
+	if aspecto == "nuevo" and sprite in HEROES:
+		carpeta = carpeta.replace("personajes/", "personajes/nuevo/")
+	return CARPETA.path_join(carpeta)
+
+
+## Completo o nada: lo que le falta al aspecto nuevo (o no mide lo que debe). Vacío, se puede ofrecer.
+static func faltan_del_aspecto_nuevo(ruta: String) -> Array[String]:
+	var nuevos := Sprites.new()
+	var c := ConfigFile.new()
+	if c.load(ruta) != OK:
+		return ["no se puede leer %s" % ruta]
+	for sprite in HEROES:
+		for animacion in c.get_section_keys(sprite) if c.has_section(sprite) else PackedStringArray():
+			if animacion != "carpeta":
+				nuevos._cargar(carpeta_de(c, sprite, "nuevo"), sprite, animacion, c.get_value(sprite, animacion))
+	for nombre: String in nuevos._texturas:
+		for textura: Texture2D in nuevos._texturas[nombre]:
+			if textura.get_size() != LIENZO_DE_HEROE:
+				nuevos.errores.append("%s: %s no mide %s" % [nombre, textura.resource_path, LIENZO_DE_HEROE])
+	return nuevos.errores
 
 
 func tiene(sprite: String, animacion: String) -> bool:

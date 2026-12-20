@@ -20,11 +20,18 @@ const PERIODO := 12800.0                    # píxeles tras los que el fondo se 
 @export var marca_si := "> %s <"
 @export var marca_no := "  %s  "
 @export var separacion := "   "
+@export var texto_aspecto_elegido := "Aspecto: < %s >"
+@export var texto_aspecto_suelto := "Aspecto:   %s  "
+@export var nombres_de_aspecto: PackedStringArray = ["Clásico", "Nuevo"]   # en el orden de Guardado.ASPECTOS
+@export_file("*.cfg") var ruta_aspecto := "res://mundo/animaciones.cfg"
 @export_multiline var texto_seguro := "¿Seguro? Se borra lo guardado\nA borrar   B volver"
 
 var con_menu: bool                          # hay partida guardada: «Seguir» y «Empezar de cero» (D26)
 var opcion: int
 var confirmando: bool
+var fila := 0                               # 0, la de siempre; 1, la del aspecto
+var aspecto := "clasico"                    # el elegido; solo cambia si hay_nuevo
+var hay_nuevo: bool                         # el aspecto nuevo está completo (D29)
 var _antes := {}                            # acción -> si estaba pulsada en el paso anterior
 
 var musica: AudioStreamPlayer
@@ -34,12 +41,17 @@ var _pasos: int
 
 @onready var _titulo: Label = $Titulo
 @onready var _pulsa: Label = $Pulsa
+@onready var _aspecto: Label = $Aspecto
 
 
 ## El nivel ya ha cargado los dibujos y la paleta.
 func preparar(nivel: Node2D) -> void:
 	usar(nivel)
-	for etiqueta in [_titulo, _pulsa]:
+	var faltan := Sprites.faltan_del_aspecto_nuevo(ruta_aspecto)
+	hay_nuevo = faltan.is_empty()
+	for falta in faltan:
+		printerr("ASPECTO no se ofrece el nuevo: ", falta)
+	for etiqueta in [_titulo, _pulsa, _aspecto]:
 		etiqueta.add_theme_color_override("font_color", _nivel.color(Nivel.Tono.BORDE))
 		etiqueta.add_theme_color_override("font_outline_color", _nivel.color(Nivel.Tono.CONTORNO))
 	_poner_titulo()
@@ -64,7 +76,8 @@ func abrir(hay_guardado := false) -> void:
 	con_menu = hay_guardado
 	opcion = 0
 	confirmando = false
-	for accion in ["saltar", "carga", "izquierda", "derecha"]:     # hay que soltarlos antes
+	fila = 0
+	for accion in ["saltar", "carga", "izquierda", "derecha", "arriba", "abajo"]:     # hay que soltarlos antes
 		_antes[accion] = Input.is_action_pressed(accion)
 	_pulsa.visible = true
 	_escribir()
@@ -83,7 +96,12 @@ func texto() -> String:
 	return _pulsa.text
 
 
-## Un paso de la portada. Devuelve lo que se ha elegido: &"empezar", &"seguir", &"de_cero", o nada todavía.
+## La fila de abajo; vacía si no hay dos aspectos que elegir.
+func texto_aspecto() -> String:
+	return _aspecto.text if _aspecto.visible else ""
+
+
+## Un paso de la portada. Devuelve lo que se ha elegido: &"empezar", &"seguir", &"de_cero", &"aspecto", o nada todavía.
 func paso() -> StringName:
 	_pasos += 1
 	_pulsa.visible = con_menu or (_pasos / parpadeo_pasos) % 2 == 0
@@ -94,7 +112,14 @@ func paso() -> StringName:
 		pulsa[accion] = ahora and not _antes[accion]
 		_antes[accion] = ahora
 	var elegido := &""
-	if not con_menu:
+	if not confirmando and hay_nuevo and (pulsa.arriba or pulsa.abajo):
+		fila = 1 if pulsa.abajo else 0
+	elif fila == 1 and (pulsa.izquierda or pulsa.derecha):
+		var cual: String = Guardado.ASPECTOS[1 if pulsa.derecha else 0]
+		if cual != aspecto:
+			aspecto = cual
+			elegido = &"aspecto"
+	elif not con_menu:
 		if pulsa.saltar:
 			elegido = &"empezar"
 	elif confirmando:
@@ -102,6 +127,8 @@ func paso() -> StringName:
 			confirmando = false
 		elif pulsa.carga:
 			elegido = &"de_cero"
+	elif fila == 1:
+		pass                                # en la del aspecto, A no elige nada
 	elif pulsa.izquierda or pulsa.derecha:
 		opcion = 1 if pulsa.derecha else 0
 	elif pulsa.carga:
@@ -114,6 +141,9 @@ func paso() -> StringName:
 
 
 func _escribir() -> void:
+	_aspecto.visible = hay_nuevo and not confirmando
+	var plantilla := texto_aspecto_elegido if fila == 1 else texto_aspecto_suelto
+	_aspecto.text = plantilla % nombres_de_aspecto[Guardado.ASPECTOS.find(aspecto)]
 	if not con_menu:
 		_pulsa.text = texto_empezar
 	elif confirmando:
@@ -121,7 +151,7 @@ func _escribir() -> void:
 	else:
 		var partes := PackedStringArray()
 		for i in opciones.size():
-			partes.append((marca_si if i == opcion else marca_no) % opciones[i])
+			partes.append((marca_si if i == opcion and fila == 0 else marca_no) % opciones[i])
 		_pulsa.text = separacion.join(partes)
 
 

@@ -111,6 +111,7 @@ var musica: AudioStreamPlayer
 var silabas := 0                            # las que ha dicho Brote en este final
 var automatico: bool
 var sprites: Sprites                        # los dibujos; lo que falte sale como caja
+var aspecto := "clasico"                    # el de los héroes (D29)
 var postura := Postura.new()
 var efectos: Array[Dictionary] = []         # se animan una vez: {sprite, animacion, edad} y pos, o pies y direccion
 
@@ -483,8 +484,17 @@ func _cargar_sonidos() -> void:
 		voces[evento] = voz
 
 
+## Desde la portada: los héroes, con el otro aspecto. Nada más cambia.
+func poner_aspecto(cual: String) -> void:
+	if cual == aspecto:
+		return
+	aspecto = cual
+	_cargar_dibujos()
+	_redibujar()
+
+
 func _cargar_dibujos() -> void:
-	sprites = Sprites.desde_archivo(RUTA_ANIMACIONES)
+	sprites = Sprites.desde_archivo(RUTA_ANIMACIONES, aspecto)
 	for error in sprites.errores:
 		printerr("NIVEL dibujo: ", error)
 

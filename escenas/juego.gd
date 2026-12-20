@@ -22,6 +22,8 @@ func _ready() -> void:
 	Nivel.poner_la_musica(guardado.musica)
 	_escuchar()
 	portada.preparar(nivel)
+	portada.aspecto = guardado.aspecto if portada.hay_nuevo else "clasico"
+	nivel.poner_aspecto(portada.aspecto)
 	if automatico or nivel.partida == null:     # con errores, el nivel los enseña
 		portada.cerrar()
 	else:
@@ -62,6 +64,7 @@ func poner_nivel(cual: int) -> void:
 	nivel.name = "Nivel"
 	add_child(nivel)
 	move_child(nivel, 0)
+	nivel.poner_aspecto(portada.aspecto)
 	nivel.ensenar_mazmorra(guardado)
 	_escuchar()
 	portada.usar(nivel)
@@ -107,6 +110,10 @@ func _physics_process(_delta: float) -> void:
 			empezar()
 		return
 	match portada.paso():
+		&"aspecto":
+			guardado.aspecto = portada.aspecto
+			nivel.poner_aspecto(portada.aspecto)
+			guardado.escribir(ruta_guardado)
 		&"empezar":
 			_contar_la_intro()
 		&"seguir":

@@ -71,3 +71,5 @@ El código de Reyes va en la rama `fase4-reyes`. El nivel del 25 se queda en `fa
 Lo que queda de la fase 1: H3 es la consola: su prueba técnica pasa delante en cuanto llegue.
 
 **2026-12-20, D33:** solo dos versiones, `main` (la que funciona) y `trabajo` (en curso), y un único paquete, `export/consola/`. El aspecto nuevo entra en el juego que se regala. Encargado H7 (`docs/fase4/H7-encargo.md`): el muro roto no se dibujaba al volver a empezar por morir; y el paquete único. Regla nueva en `docs/errores.md`: todo arreglo deja su prueba contra retrocesos. Falta de Josem: `git push origin main trabajo`.
+
+**2026-12-20, H7 aprobado** (`docs/fase4/H7-revision.md`): el muro se vuelve a dibujar al morir, y `export/consola/` ya está en la tarjeta. Falta de Josem: probarlo en la consola y, con su «vale», unir `trabajo` a `main`.

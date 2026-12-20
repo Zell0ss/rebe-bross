@@ -1,9 +1,9 @@
 ---
 sprite: rebe, aspecto nuevo: la bufanda en el aire
-estado: lista
+estado: revision
 tecnica: retoque a mano sobre los PNG de la fábrica (heroes-nuevo.md), en capa aparte (D9)
 tamano: lienzo de 38x36, sin cambiar
-intentos: 0             # tope: 3 (retoque)
+intentos: 1             # tope: 3 (retoque)
 ---
 Retoque de `heroes-nuevo.md`, pedido por Josem al aprobarla (2026-12-20). En el aire, el segundo salto de Rebe nueva se lee poco, porque el abrigo le tapa las rodillas, y el salto y la caída se parecen. La bufanda puede arreglar las dos cosas.
 
@@ -33,3 +33,8 @@ A tamaño real (×2), sobre el principio del nivel 1:
 Entrega: los mismos cuatro PNG, en su sitio y con el mismo nombre. La capa del retoque, aparte (D9), para que no se pierda si la fábrica vuelve a generar.
 
 ## Revisión
+
+**Intento 1 (claudartist).** Hoja: `sprites/personajes/nuevo/retoque/hoja_bufanda.png` (los cuatro fotogramas antes y después; salto, segundo salto y caída sobre el principio de N1, antes y después) y `bufanda.gif` (salto → segundo salto → caída). Control pasado (38×36, paleta, sin transparencias a medias, el retoque no toca el borde).
+- La capa, aparte (D9): `sprites/personajes/nuevo/retoque/capa_rebe_*.png`. Si la fábrica vuelve a generar, `uv run --with pillow python retoque.py` la pone otra vez encima; repetirlo no cambia nada. `retoque.py capas` redibuja las capas a partir de los originales (commit `cfe441f`).
+- `caida`: la punta sube por detrás de la cabeza. `salto`: cae hacia atrás y hacia abajo. `segundo_salto` 1 y 2: casi horizontal, ondeando. Siempre sale del cuello.
+- Además de dibujar la punta nueva, he quitado la vieja, que colgaba pegada a la espalda (columnas 12 y 13, color de abrigo en su lugar), para que no haya dos.

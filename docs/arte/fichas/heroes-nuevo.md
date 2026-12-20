@@ -1,6 +1,6 @@
 ---
 sprite: rebe y josem, aspecto nuevo
-estado: lista
+estado: revision
 tecnica: fabrica        # P4: los muñecos de Rebe y Josem de la fábrica (character-factory.md §9), llevados a pixel art
 tamano: lienzo de 38x36, como el aspecto clásico
 intentos: 0             # tope: 5 (personas)
@@ -52,3 +52,10 @@ Son de partida: si la fábrica necesita otro tono de la paleta para que algo se 
 **Para la fábrica:** entrega en `sprites/personajes/nuevo/rebe/rebe_<anim>_<n>.png` y `sprites/personajes/nuevo/josem/josem_<anim>_<n>.png` (D29, viabilidad), con los mismos nombres que el clásico, para que el juego solo cambie de carpeta. Tienen que estar todas las animaciones, con el mismo lienzo y la misma línea de pies: si falta una, el juego no ofrece el aspecto. No sobrescribe nada de `personajes/rebe/` ni `personajes/josem/`.
 
 ## Revisión
+
+**Intento 1 (fábrica, 2026-12-20).** Las 40 animaciones de una vez, sin la prueba pequeña: 19 PNG en `sprites/personajes/nuevo/rebe/` y 21 en `nuevo/josem/`, sin commit. GIF y hoja ×4 fuera del repo (`D:\data\character-factory\docs\fase3\pruebas\`). La fábrica avisa de tres cosas: el segundo salto de Rebe se lee poco, porque el abrigo le tapa las rodillas; salto y caída se parecen; y en la carga de Josem se ve más la calva que el hombro.
+
+**Respuesta del claudesigner, 2026-12-20:** pasa; **le toca a Josem**. Comprobado:
+- Están los mismos ficheros que en el clásico, ni uno más ni uno menos. Miden 38×36, usan la paleta sin el azul de Héctor y no tienen transparencias a medias. Los pies van en la fila de abajo, como en el clásico, y Josem no lleva jarra.
+- Hoja ×2, fuera del repo: los clásicos, los nuevos y los nuevos junto a los sobrinos, de pie y sentados, también en grises. Rebeca y Josem se distinguen bien entre sí y de los sobrinos, también en grises.
+- **A mirar:** las gafas de Rebeca se leen (una franja violeta), pero las de Josem parecen ojos oscuros. Su barba sale más tostada que gris. Además de las tres cosas que avisa la fábrica.

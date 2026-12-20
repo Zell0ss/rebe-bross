@@ -393,9 +393,17 @@ func sonar(eventos: Array[StringName]) -> void:
 func camara() -> Vector2:
 	var tope := Vector2(partida.mapa.ancho, partida.mapa.alto) * TILE - PANTALLA
 	if partida.sala_cerrada and not partida.salida_abierta:   # la pelea se ve entera, quieta
-		return partida.mapa.sala().position.clamp(Vector2.ZERO, tope)
+		return Vector2(partida.mapa.sala().position.x, _altura_de_la_sala()).clamp(Vector2.ZERO, tope)
 	var centro := partida.caja().get_center() - Vector2(0, mirar_arriba_tiles * TILE)
 	return (centro - PANTALLA / 2).round().clamp(Vector2.ZERO, tope)
+
+
+## La altura con la que el suelo de la sala (la fila de debajo de la última | ) queda en la última fila de la pantalla.
+func _altura_de_la_sala() -> float:
+	var ultima := 0
+	for celda in partida.mapa.puerta_sala:
+		ultima = maxi(ultima, celda.y)
+	return (ultima + 2) * TILE - PANTALLA.y
 
 
 ## Con el reloj de verdad: el `delta` que da Godot viene suavizado y escondería los tirones.

@@ -55,6 +55,49 @@ func test_con_la_puerta_cerrada_la_camara_se_queda_en_la_sala() -> void:
 	assert_eq(n.camara().x, n.partida.mapa.sala().position.x)
 
 
+## H6: el N3 es más alto que la pantalla; con la sala cerrada, el suelo (fila 16) va en la última fila que se ve.
+func test_con_la_puerta_cerrada_el_suelo_de_la_sala_se_ve_abajo() -> void:
+	_escena()
+	n.partida.sala_cerrada = true
+	n.partida.pos = Vector2(95 * 16, 16 * 16)
+	assert_eq(n.camara(), Vector2(n.partida.mapa.sala().position.x, 32))
+
+
+## Anexo 1: junto a los sobrinos la cámara sigue al héroe y el suelo (fila 16) se ve.
+func test_en_la_mazmorra_el_suelo_se_ve() -> void:
+	_escena()
+	n.partida.sala_cerrada = true
+	n.partida.salida_abierta = true
+	var s: Vector2i = n.partida.mapa.sobrinos
+	n.partida.pos = Vector2((s.x - 1) * 16 + 8, (s.y + 1) * 16)
+	var y: float = n.camara().y
+	assert_lte(y, 16.0 * 16)
+	assert_lte(17 * 16 - y, 240.0)
+
+
+## Un mapa de prueba de 40x30 con la sala abajo: la puerta acaba en la fila 21 y el suelo es la 22.
+func _mapa_alto(suelo: int) -> Mapa:
+	var filas: Array[String] = []
+	for y in suelo + 8:
+		var fila := "#" if y >= suelo else "."
+		fila = fila.repeat(40)
+		if y >= suelo - 4 and y < suelo:
+			fila[5] = "|"
+			fila[30] = "X"
+		filas.append(fila)
+	return Mapa.desde_texto("nombre: alto\nmapa:\n" + "\n".join(filas))
+
+
+func test_la_camara_de_la_sala_baja_con_ella_sin_salirse_del_mapa() -> void:
+	_escena()
+	n.partida.sala_cerrada = true
+	n.partida.mapa = _mapa_alto(22)
+	var camara: Vector2 = n.camara()
+	assert_eq(camara, Vector2(5 * 16, 23 * 16 - 240), "la fila 22 es la última de la pantalla")
+	n.partida.mapa = _mapa_alto(8)              # la sala arriba del todo: no se sale por arriba
+	assert_eq(n.camara().y, 0.0)
+
+
 func test_con_la_salida_abierta_la_camara_vuelve_a_seguir() -> void:
 	_escena()
 	n.partida.sala_cerrada = true
